@@ -2,33 +2,42 @@
 // Stratégie : le réseau d'abord, pour avoir toujours la dernière version ;
 // le cache prend le relais quand le réseau manque.
 
-const CACHE = "devdeck-v1"; // à changer si un fichier ci-dessous est supprimé ou renommé
+const CACHE = "devdeck-v2"; // à changer si un fichier ci-dessous est supprimé ou renommé
 
 const FICHIERS = [
   "./",
   "./manifest.json",
   "./data/cards.json",
-  "./assets/css/style.css",
-  "./assets/icons/icon.svg",
+  "./data/languages.json",
+  "./assets/css/animations.css",
+  "./assets/css/base.css",
+  "./assets/css/composants.css",
   "./assets/icons/icon-192.png",
+  "./assets/icons/icon.svg",
   "./assets/js/app.js",
   "./assets/js/dates.js",
   "./assets/js/draw.js",
   "./assets/js/review.js",
   "./assets/js/storage.js",
+  "./assets/js/pages/carte.js",
+  "./assets/js/pages/collection.js",
+  "./assets/js/pages/langage.js",
+  "./assets/js/pages/profil.js",
+  "./assets/js/pages/revision.js",
   "./assets/js/ui/annonce.js",
-  "./assets/js/ui/aujourdhui.js",
   "./assets/js/ui/carte.js",
   "./assets/js/ui/code.js",
-  "./assets/js/ui/collection.js",
   "./assets/js/ui/dom.js",
   "./assets/js/ui/fiche.js",
   "./assets/js/ui/gestes.js",
   "./assets/js/ui/icones.js",
+  "./assets/js/ui/langage.js",
   "./assets/js/ui/libelles.js",
   "./assets/js/ui/motif.js",
-  "./assets/js/ui/profil.js",
-  "./assets/js/ui/revision.js",
+  "./assets/js/ui/particules.js",
+  "./assets/js/ui/quiz.js",
+  "./assets/js/ui/relief.js",
+  "./assets/js/ui/texte.js",
 ];
 
 self.addEventListener("install", (e) => {

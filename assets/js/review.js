@@ -45,4 +45,6 @@ export function noterReponse(etat, id, juste, date) {
     date,
     faites: QUESTIONS_PAR_JOUR - questionsRestantes(etat, date) + 1,
   };
+  etat.quiz.total++;
+  if (juste) etat.quiz.justes++;
 }

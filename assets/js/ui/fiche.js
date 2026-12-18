@@ -1,6 +1,6 @@
-// Fiche d'une carte : panneau qui monte du bas, à fermer d'un glissement.
+// Fiche : panneau qui monte du bas, à fermer d'un glissement. Elle montre une
+// carte ou un langage.
 
-import { details, recto } from "./carte.js";
 import { animationsReduites, focaliser, h } from "./dom.js";
 import { suivreGlissement } from "./gestes.js";
 import { icone } from "./icones.js";
@@ -42,11 +42,12 @@ export function creerFiche({ surFermer, surRetour }) {
   });
 
   return {
-    ouvrir(carte, ctx, profondeur) {
-      contenu.replaceChildren(recto(carte), details(carte, ctx));
+    /** Affiche des éléments. « profondeur » compte les fiches ouvertes l'une depuis l'autre. */
+    ouvrir({ titre, elements, profondeur }) {
+      contenu.replaceChildren(...elements);
       contenu.scrollTop = 0;
       retour.hidden = profondeur < 2;
-      dialogue.setAttribute("aria-label", carte.titre);
+      dialogue.setAttribute("aria-label", titre);
       panneau.style.transform = "";
       if (!dialogue.open) dialogue.showModal();
       focaliser(contenu.querySelector("h2"));

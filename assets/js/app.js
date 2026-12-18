@@ -1,25 +1,31 @@
 // Point d'entrée : charge les données, gère les onglets et l'historique.
 
 import { aujourdhui } from "./dates.js";
+import * as pageCarte from "./pages/carte.js";
+import * as pageCollection from "./pages/collection.js";
+import * as pageLangage from "./pages/langage.js";
+import * as pageProfil from "./pages/profil.js";
+import * as pageRevision from "./pages/revision.js";
 import { cartesARevoir } from "./review.js";
 import { charger, CLE, sauver } from "./storage.js";
 import { annoncer } from "./ui/annonce.js";
-import * as vueAujourdhui from "./ui/aujourdhui.js";
-import * as vueCollection from "./ui/collection.js";
+import { details, recto } from "./ui/carte.js";
 import { animationsReduites, h } from "./ui/dom.js";
 import { creerFiche } from "./ui/fiche.js";
 import { suivreGlissement } from "./ui/gestes.js";
 import { icone } from "./ui/icones.js";
-import * as vueProfil from "./ui/profil.js";
-import * as vueRevision from "./ui/revision.js";
+import { detailsLangage, enteteLangage } from "./ui/langage.js";
+import { activerRelief } from "./ui/relief.js";
 
-const VUES = {
-  aujourdhui: vueAujourdhui,
-  collection: vueCollection,
-  revision: vueRevision,
-  profil: vueProfil,
+// Dans l'ordre de la barre de navigation
+const PAGES = {
+  carte: pageCarte,
+  langage: pageLangage,
+  collection: pageCollection,
+  revision: pageRevision,
+  profil: pageProfil,
 };
-const ONGLETS = Object.keys(VUES);
+const ONGLETS = Object.keys(PAGES);
 
 const racine = document.querySelector("main");
 const navigation = document.querySelector("nav");
@@ -28,21 +34,21 @@ let ongletAffiche = null;
 let dateAffichee = null;
 let stockageSignale = false;
 
-/** Tout ce dont les vues ont besoin. */
+/** Tout ce dont les pages ont besoin. */
 const ctx = {
   cartes: [],
-  parId: new Map(),
+  cartesParId: new Map(),
+  langages: [],
+  langagesParId: new Map(),
   etat: charger(),
   date: aujourdhui,
   annoncer,
   possede: (id) => Object.hasOwn(ctx.etat.collection, id),
+  vu: (id) => Object.hasOwn(ctx.etat.langages, id),
   aller: allerVers,
   rafraichir: afficherOnglet,
-  ouvrirFiche(id) {
-    const profondeur = (history.state?.profondeur ?? 0) + 1;
-    history.pushState({ fiche: id, profondeur }, "");
-    synchroniser();
-  },
+  ouvrirCarte: (id) => empiler({ carte: id }),
+  ouvrirLangage: (id) => empiler({ langage: id }),
   sauver() {
     if (!sauver(ctx.etat) && !stockageSignale) {
       stockageSignale = true;
@@ -62,6 +68,28 @@ const fiche = creerFiche({
   surRetour: () => history.back(),
 });
 
+/** Ouvre une fiche par-dessus la page, avec une entrée dans l'historique. */
+function empiler(cible) {
+  const profondeur = (history.state?.profondeur ?? 0) + 1;
+  history.pushState({ ...cible, profondeur }, "");
+  synchroniser();
+}
+
+/** Met la fiche en accord avec l'historique. */
+function synchroniserFiche() {
+  const { carte: idCarte, langage: idLangage, profondeur } = history.state ?? {};
+  const carte = ctx.possede(idCarte) && ctx.cartesParId.get(idCarte);
+  const langage = ctx.vu(idLangage) && ctx.langagesParId.get(idLangage);
+  if (carte) {
+    fiche.ouvrir({ titre: carte.titre, profondeur, elements: [recto(carte), details(carte, ctx)] });
+  } else if (langage) {
+    fiche.ouvrir({ titre: langage.nom, profondeur,
+      elements: [enteteLangage(langage), detailsLangage(langage, ctx)] });
+  } else {
+    fiche.fermer();
+  }
+}
+
 /* ---------- Onglets ---------- */
 
 function ongletCourant() {
@@ -71,7 +99,7 @@ function ongletCourant() {
 
 /** Signale sur l'onglet Révision le nombre de questions en attente. */
 function majPastille() {
-  const nombre = cartesARevoir(ctx.etat, ctx.parId, ctx.date()).length;
+  const nombre = cartesARevoir(ctx.etat, ctx.cartesParId, ctx.date()).length;
   const pastille = navigation.querySelector(".nombre");
   pastille.hidden = nombre === 0;
   pastille.textContent = nombre;
@@ -79,7 +107,7 @@ function majPastille() {
 
 function afficherOnglet() {
   dateAffichee = ctx.date();
-  VUES[ongletCourant()].afficher(racine, ctx);
+  PAGES[ongletCourant()].afficher(racine, ctx);
   majPastille();
 }
 
@@ -91,6 +119,7 @@ function synchroniser() {
     const sens = ONGLETS.indexOf(onglet) - ONGLETS.indexOf(ongletAffiche);
     const premier = ongletAffiche === null;
     ongletAffiche = onglet;
+    navigation.style.setProperty("--actif", ONGLETS.indexOf(onglet));
     for (const lien of navigation.querySelectorAll("a")) {
       if (lien.hash === `#${onglet}`) lien.setAttribute("aria-current", "page");
       else lien.removeAttribute("aria-current");
@@ -99,17 +128,17 @@ function synchroniser() {
     scrollTo(0, defilements[onglet] ?? 0);
     if (!premier) animerEntree(sens);
   }
-  const { fiche: id, profondeur } = history.state ?? {};
-  if (id && ctx.possede(id) && ctx.parId.has(id)) fiche.ouvrir(ctx.parId.get(id), ctx, profondeur);
-  else fiche.fermer();
+  synchroniserFiche();
 }
 
+/** La nouvelle page arrive du côté où se trouve son onglet. */
 function animerEntree(sens) {
   racine.style.transform = "";
   if (animationsReduites()) return;
   racine.animate(
-    [{ transform: `translateX(${Math.sign(sens) * 48}px)`, opacity: 0 }, { transform: "none", opacity: 1 }],
-    { duration: 220, easing: "cubic-bezier(.2,.8,.3,1)" });
+    [{ transform: `translateX(${Math.sign(sens) * Math.min(innerWidth, 480) * 0.4}px)`, opacity: 0 },
+      { transform: "none", opacity: 1 }],
+    { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
 }
 
 /** Change d'onglet sans remplir l'historique : « retour » quitte l'application. */
@@ -143,10 +172,17 @@ function activerGlissement() {
       // Résistance quand il n'y a pas d'onglet de ce côté
       racine.style.transform = `translateX(${voisin(d) ? d : d / 5}px)`;
     },
-    finir: (_, d, valide) => {
+    finir: async (_, d, valide) => {
       const cible = voisin(d);
-      if (valide && cible) return allerVers(cible);
       const depart = racine.style.transform;
+      if (valide && cible) {
+        if (!animationsReduites()) {
+          await racine.animate(
+            [{ transform: depart }, { transform: `translateX(${Math.sign(d) * innerWidth}px)` }],
+            { duration: 140, easing: "ease-in" }).finished.catch(() => {});
+        }
+        return allerVers(cible);
+      }
       racine.style.transform = "";
       if (!animationsReduites()) {
         racine.animate([{ transform: depart }, { transform: "none" }], { duration: 200, easing: "ease-out" });
@@ -162,31 +198,34 @@ function surveillerDate() {
   if (document.hidden) return;
   if (ctx.date() !== dateAffichee) return afficherOnglet();
   const compte = racine.querySelector("[data-compte-a-rebours]");
-  if (compte) compte.textContent = vueAujourdhui.texteCompteARebours();
+  if (compte) compte.textContent = pageCarte.texteCompteARebours();
 }
 
-async function chargerCartes() {
-  const reponse = await fetch("./data/cards.json", { cache: "no-cache" });
+async function chargerListe(nom) {
+  const reponse = await fetch(`./data/${nom}.json`, { cache: "no-cache" });
   if (!reponse.ok) throw new Error(`Erreur HTTP ${reponse.status}`);
-  return reponse.json();
+  const elements = await reponse.json();
+  return [elements, new Map(elements.map((e) => [e.id, e]))];
 }
 
 async function demarrer() {
   try {
-    ctx.cartes = await chargerCartes();
+    const [cartes, langages] = await Promise.all([chargerListe("cards"), chargerListe("languages")]);
+    [ctx.cartes, ctx.cartesParId] = cartes;
+    [ctx.langages, ctx.langagesParId] = langages;
   } catch (erreur) {
     console.error(erreur);
     racine.replaceChildren(h("div", { class: "repos" },
-      h("h1", {}, "Les cartes n'ont pas pu être chargées"),
+      h("h1", {}, "Le contenu n'a pas pu être chargé"),
       h("p", {}, "Vérifiez votre connexion, puis réessayez."),
       h("button", { class: "bouton principal", type: "button", onclick: () => location.reload() }, "Réessayer")));
     return;
   }
-  ctx.parId = new Map(ctx.cartes.map((c) => [c.id, c]));
   history.scrollRestoration = "manual";
   construireNavigation();
   navigation.hidden = false;
   activerGlissement();
+  activerRelief();
   synchroniser();
 
   addEventListener("popstate", synchroniser);

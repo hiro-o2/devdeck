@@ -3,34 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>DevDeck : une carte d'informatique par jour</title>
-  <meta name="description" content="Tirez une carte par jour, découvrez un sujet informatique inattendu et gardez-le en mémoire.">
+  <title>DevDeck : une carte et un langage par jour</title>
+  <meta name="description" content="Cinq minutes par jour pour apprendre l'informatique avancée : une carte et un langage de programmation.">
 
   <!-- « Ajouter à l'écran d'accueil », y compris en HTTP -->
-  <meta name="theme-color" content="#10151b">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#f7f7f8">
+  <meta name="color-scheme" content="light">
   <meta name="application-name" content="DevDeck">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="DevDeck">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
   <link rel="icon" href="./assets/icons/icon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/composants.css">
+  <link rel="stylesheet" href="./assets/css/animations.css">
   <script type="module" src="./assets/js/app.js"></script>
 </head>
 <body>
   <main>
-    <p class="chargement">Chargement des cartes…</p>
+    <p class="chargement">Chargement…</p>
     <noscript><p class="chargement">DevDeck a besoin de JavaScript pour fonctionner.</p></noscript>
   </main>
 
   <!-- Les icônes sont ajoutées par app.js -->
   <nav aria-label="Navigation principale" hidden>
-    <a href="#aujourdhui"><span>Aujourd'hui</span></a>
+    <a href="#carte"><span>Carte</span></a>
+    <a href="#langage"><span>Langage</span></a>
     <a href="#collection"><span>Collection</span></a>
     <a href="#revision"><span>Révision</span><span class="nombre" hidden></span></a>
     <a href="#profil"><span>Profil</span></a>

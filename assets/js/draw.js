@@ -1,4 +1,4 @@
-// Tirage du jour : déterministe, avec la date (heure de Paris) comme graine.
+// Tirages du jour : déterministes, avec la date (heure de Paris) comme graine.
 
 import { ajouterJours } from "./dates.js";
 import { planifierPremiere } from "./review.js";
@@ -19,23 +19,41 @@ export function hasard(texte) {
 }
 
 /**
- * Choisit la carte d'une date. Chaque carte reçoit un score pseudo-aléatoire
+ * Choisit un élément jamais tiré. Chacun reçoit un score pseudo-aléatoire
  * pondéré par sa rareté ; le plus petit gagne. Contrairement à un index dans
- * la liste, ce choix ne dépend pas de l'ordre des cartes dans le fichier.
+ * la liste, ce choix ne dépend pas de l'ordre des éléments dans le fichier.
  */
-export function choisirCarte(cartes, collection, date) {
-  const jamaisTirees = cartes.filter((c) => !Object.hasOwn(collection, c.id));
-  const candidates = jamaisTirees.length ? jamaisTirees : cartes;
-  const score = (c) => -Math.log(hasard(`${date}:${c.id}`)) / POIDS[c.rarete];
-  return candidates.reduce((a, b) => (score(b) < score(a) ? b : a));
+export function choisir(elements, dejaTires, graine) {
+  const jamaisTires = elements.filter((e) => !Object.hasOwn(dejaTires, e.id));
+  const candidats = jamaisTires.length ? jamaisTires : elements;
+  const score = (e) => -Math.log(hasard(`${graine}:${e.id}`)) / (POIDS[e.rarete] ?? 1);
+  return candidats.reduce((a, b) => (score(b) < score(a) ? b : a));
 }
 
-/** Renvoie le tirage du jour, en le créant s'il n'existe pas encore. */
+const convient = (tirage, elements, date) =>
+  tirage?.date === date && elements.some((e) => e.id === tirage.id);
+
+/** Renvoie la carte du jour, en la tirant si ce n'est pas encore fait. */
 export function tirageDuJour(etat, cartes, date) {
-  const existant = etat.tirage;
-  if (existant?.date === date && cartes.some((c) => c.id === existant.id)) return existant;
-  etat.tirage = { date, id: choisirCarte(cartes, etat.collection, date).id, revelee: false };
+  if (!convient(etat.tirage, cartes, date)) {
+    etat.tirage = { date, id: choisir(cartes, etat.collection, date).id, revelee: false };
+  }
   return etat.tirage;
+}
+
+/** Même principe pour le langage, avec une autre graine. Il est aussitôt « vu ». */
+export function langageDuJour(etat, langages, date) {
+  if (!convient(etat.tirageLangage, langages, date)) {
+    const { id } = choisir(langages, etat.langages, `langage:${date}`);
+    etat.tirageLangage = { date, id };
+  }
+  etat.langages[etat.tirageLangage.id] ??= { vue: date, explore: null };
+  return etat.tirageLangage;
+}
+
+/** Compte ce jour dans la série. */
+function noterJour(etat, date) {
+  if (!etat.jours.includes(date)) etat.jours = [...etat.jours, date].sort();
 }
 
 /** Retourne la carte du jour : elle rejoint la collection. */
@@ -43,7 +61,13 @@ export function reveler(etat) {
   const { tirage } = etat;
   tirage.revelee = true;
   etat.collection[tirage.id] ??= { vue: tirage.date, ...planifierPremiere(tirage.date) };
-  if (!etat.jours.includes(tirage.date)) etat.jours = [...etat.jours, tirage.date].sort();
+  noterJour(etat, tirage.date);
+}
+
+/** Marque un langage comme exploré. */
+export function explorer(etat, id, date) {
+  etat.langages[id].explore = date;
+  noterJour(etat, date);
 }
 
 /** Série de jours consécutifs en cours. Elle tient encore si aujourd'hui reste à faire. */

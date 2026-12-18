@@ -6,8 +6,12 @@ const SEUIL_DISTANCE = 80;   // pixels pour valider le geste
 const SEUIL_VITESSE = 0.5;   // pixels par milliseconde, pour un geste bref
 const MARGE_BORD = 24;       // réservée au geste « retour » du système
 
-/** Vrai si la cible se trouve dans une zone qui défile horizontalement. */
-function dansZoneDefilante(cible, limite) {
+/**
+ * Vrai si la cible garde pour elle les gestes horizontaux : zone qui défile,
+ * ou carte holographique, dont le reflet suit le doigt.
+ */
+function geresParLaCible(cible, limite) {
+  if (cible.closest("[data-sans-glisser]")) return true;
   for (let el = cible; el && el !== limite; el = el.parentElement) {
     if (el.scrollWidth > el.clientWidth && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
   }
@@ -47,7 +51,7 @@ export function suivreGlissement(element, { accepter, bouger, finir }) {
     if (!geste.axe) {
       if (Math.hypot(dx, dy) < SEUIL_DEPART) return;
       const axe = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
-      const bloque = axe === "x" && (geste.auBord || dansZoneDefilante(geste.cible, element));
+      const bloque = axe === "x" && (geste.auBord || geresParLaCible(geste.cible, element));
       if (bloque || !e.cancelable || !accepter(axe, axe === "x" ? dx : dy)) {
         geste = null;
         return;
