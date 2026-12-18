@@ -1,0 +1,3798 @@
+[
+  {
+    "id": "forth",
+    "titre": "Forth",
+    "type": "langage",
+    "rarete": "rare",
+    "annee": 1970,
+    "accroche": "Un langage sans syntaxe, où vous parlez directement à la pile.",
+    "definition": "Forth est un langage à pile : on empile des valeurs, et chaque mot (fonction) consomme et produit des valeurs sur cette pile.",
+    "utilite": "Il tient dans quelques kilo-octets, donc il sert dans l'embarqué et les firmwares. Open Firmware, qui démarrait les Mac PowerPC et les stations Sun, était basé dessus.",
+    "exemple": {
+      "langage": "forth",
+      "code": "\\ ( avant -- après ) décrit l'effet sur la pile\n: carre ( n -- n*n )  dup * ;\n\n\\ On empile 7, on appelle le mot, on affiche\n7 carre .        \\ affiche 49\n\n\\ Les mots se composent sans parenthèses\n: cube ( n -- n^3 )  dup carre * ;\n3 cube .         \\ affiche 27"
+    },
+    "anecdote": "Charles Moore voulait l'appeler « Fourth » (quatrième génération), mais son ordinateur IBM 1130 limitait les noms de fichiers à cinq lettres.",
+    "liens": [
+      "lisp",
+      "brainfuck",
+      "webassembly"
+    ],
+    "quiz": {
+      "question": "En Forth, que fait le mot « dup » ?",
+      "choix": [
+        "Il supprime la valeur au sommet de la pile",
+        "Il échange les deux valeurs du sommet",
+        "Il multiplie la valeur du sommet par deux",
+        "Il copie la valeur au sommet de la pile"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "zig",
+    "titre": "Zig",
+    "type": "langage",
+    "rarete": "rare",
+    "annee": 2016,
+    "accroche": "Le langage qui veut remplacer C sans rien vous cacher.",
+    "definition": "Zig est un langage système sans allocation mémoire cachée, sans macros et sans préprocesseur. Le code peut s'exécuter à la compilation grâce à comptime.",
+    "utilite": "On l'utilise pour des logiciels où chaque octet compte : la base de données financière TigerBeetle et le terminal Ghostty sont écrits en Zig.",
+    "exemple": {
+      "langage": "zig",
+      "code": "const std = @import(\"std\");\n\n// Calculée entièrement pendant la compilation\nfn fib(n: u32) u32 {\n    return if (n < 2) n else fib(n - 1) + fib(n - 2);\n}\n\npub fn main() void {\n    const x = comptime fib(10); // aucun coût à l'exécution\n    std.debug.print(\"{d}\\n\", .{x}); // 55\n}"
+    },
+    "anecdote": "La chaîne d'outils de Zig embarque un compilateur C : beaucoup de gens utilisent « zig cc » pour compiler du C vers d'autres plateformes, sans écrire une ligne de Zig.",
+    "liens": [
+      "rust",
+      "webassembly",
+      "reference-null"
+    ],
+    "quiz": {
+      "question": "À quoi sert « comptime » en Zig ?",
+      "choix": [
+        "À libérer la mémoire automatiquement",
+        "À exécuter du code pendant la compilation",
+        "À lancer du code dans un autre thread",
+        "À mesurer le temps d'exécution du code"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "brainfuck",
+    "titre": "Brainfuck",
+    "type": "langage",
+    "rarete": "epique",
+    "annee": 1993,
+    "accroche": "Huit symboles suffisent pour tout programmer. Et pour perdre la raison.",
+    "definition": "Brainfuck est un langage minimaliste composé de huit instructions qui déplacent un pointeur et modifient des cases mémoire. Il est pourtant Turing-complet.",
+    "utilite": "Personne ne l'utilise en production, mais écrire son interpréteur est un excellent exercice pour comprendre ce qu'est une machine abstraite.",
+    "exemple": {
+      "langage": "brainfuck",
+      "code": "+++++ +++      case 0 vaut 8\n[              tant que la case 0 n'est pas nulle\n  > +++++ +++  ajouter 8 à la case 1\n  < -          retirer 1 à la case 0\n]\n> +            8 fois 8 plus 1 donne 65\n.              affiche le caractère 65 soit A"
+    },
+    "anecdote": "Urban Müller l'a créé pour écrire le plus petit compilateur possible sur Amiga : il tenait en moins d'un kilo-octet.",
+    "liens": [
+      "malbolge",
+      "whitespace",
+      "probleme-arret",
+      "lambda-calcul"
+    ],
+    "quiz": {
+      "question": "Combien d'instructions compte le langage Brainfuck ?",
+      "choix": [
+        "8",
+        "2",
+        "26",
+        "16"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "apl",
+    "titre": "APL",
+    "type": "langage",
+    "rarete": "epique",
+    "annee": 1966,
+    "accroche": "Un programme entier en une ligne de hiéroglyphes.",
+    "definition": "APL est un langage de manipulation de tableaux qui utilise ses propres symboles mathématiques. Une opération s'applique d'un coup à tout un tableau, sans boucle.",
+    "utilite": "Il a servi longtemps en finance et en actuariat. Ses idées vivent dans NumPy, où l'on écrit aussi a + b sur des tableaux entiers.",
+    "exemple": {
+      "langage": "apl",
+      "code": "⍝ Les nombres de 1 à 5\nn ← ⍳5\n\n⍝ Somme : on insère + entre les éléments\n+/n            ⍝ 15\n\n⍝ Moyenne : somme divisée par le nombre d'éléments\nmoyenne ← {(+/⍵)÷≢⍵}\nmoyenne n      ⍝ 3"
+    },
+    "anecdote": "APL est né comme une notation sur papier, dans un livre de Kenneth Iverson paru en 1962. On vendait ensuite des claviers spéciaux pour taper ses symboles.",
+    "liens": [
+      "julia",
+      "lisp",
+      "forth"
+    ],
+    "quiz": {
+      "question": "Quelle idée d'APL retrouve-t-on dans NumPy ?",
+      "choix": [
+        "Appliquer une opération à tout un tableau sans boucle",
+        "Décrire les données avec des balises",
+        "Typer chaque variable avant de l'utiliser",
+        "Compiler le code à la volée pour chaque boucle"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "prolog",
+    "titre": "Prolog",
+    "type": "langage",
+    "rarete": "rare",
+    "annee": 1972,
+    "accroche": "Ne dites pas comment faire. Décrivez le monde, et posez une question.",
+    "definition": "Prolog est un langage logique : on déclare des faits et des règles, puis le moteur cherche toutes les solutions qui les satisfont.",
+    "utilite": "Il sert aux systèmes experts, à l'analyse du langage naturel et aux problèmes de contraintes comme les plannings.",
+    "exemple": {
+      "langage": "prolog",
+      "code": "% Des faits\nparent(alice, bob).\nparent(bob, chloe).\n\n% Une règle : X est grand-parent de Z si...\ngrand_parent(X, Z) :- parent(X, Y), parent(Y, Z).\n\n% Une question posée au moteur\n% ?- grand_parent(Qui, chloe).\n% Qui = alice."
+    },
+    "anecdote": "Cocorico : Prolog est né à Marseille, dans l'équipe d'Alain Colmerauer. Le nom vient de « PROgrammation en LOGique ».",
+    "liens": [
+      "lisp",
+      "sql",
+      "erlang",
+      "tla-plus"
+    ],
+    "quiz": {
+      "question": "Comment programme-t-on en Prolog ?",
+      "choix": [
+        "On enchaîne des instructions qui modifient des cases mémoire",
+        "On envoie des messages à des objets vivants",
+        "On empile des valeurs, puis on appelle des mots",
+        "On déclare des faits et des règles, puis on pose des questions"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "erlang",
+    "titre": "Erlang",
+    "type": "langage",
+    "rarete": "rare",
+    "annee": 1986,
+    "accroche": "« Laissez planter » : la philosophie qui fait tourner les télécoms.",
+    "definition": "Erlang est un langage conçu pour des systèmes concurrents et tolérants aux pannes. Il fait tourner des milliers de petits processus isolés qui s'envoient des messages.",
+    "utilite": "Commutateurs téléphoniques, messageries, jeux en ligne : WhatsApp a tenu des millions de connexions par serveur grâce à lui.",
+    "exemple": {
+      "langage": "erlang",
+      "code": "-module(compteur).\n-export([boucle/1]).\n\n%% Chaque processus garde son état dans ses arguments\nboucle(N) ->\n    receive\n        plus -> boucle(N + 1);       % message simple\n        {lire, Pid} ->               % message avec expéditeur\n            Pid ! {valeur, N},\n            boucle(N)\n    end."
+    },
+    "anecdote": "Né chez Ericsson, son nom rend hommage au mathématicien Agner Krarup Erlang, mais peut aussi se lire « Ericsson Language ».",
+    "liens": [
+      "elixir",
+      "modele-acteur",
+      "gleam"
+    ],
+    "quiz": {
+      "question": "Que recommande la philosophie « let it crash » d'Erlang ?",
+      "choix": [
+        "Ne jamais tester le code avant la mise en production",
+        "Intercepter chaque erreur possible à chaque ligne",
+        "Laisser un processus planter, puis le redémarrer proprement",
+        "Arrêter toute l'application à la première erreur"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "elixir",
+    "titre": "Elixir",
+    "type": "langage",
+    "rarete": "commune",
+    "annee": 2012,
+    "accroche": "La puissance des télécoms, avec une syntaxe qui donne le sourire.",
+    "definition": "Elixir est un langage fonctionnel moderne qui tourne sur la machine virtuelle d'Erlang, la BEAM.",
+    "utilite": "Il excelle pour le temps réel : chats, notifications, tableaux de bord. Discord s'en sert pour distribuer ses messages.",
+    "exemple": {
+      "langage": "elixir",
+      "code": "# Le pipe |> passe le résultat à la fonction suivante\n\"le chat dort\"\n|> String.split(\" \")\n|> Enum.map(&String.capitalize/1)\n|> Enum.join(\" \")\n|> IO.puts()\n# affiche : Le Chat Dort"
+    },
+    "anecdote": "Son créateur, José Valim, était un contributeur majeur de Ruby on Rails, d'où l'air de famille avec Ruby.",
+    "liens": [
+      "erlang",
+      "phoenix-liveview",
+      "rails",
+      "gleam"
+    ],
+    "quiz": {
+      "question": "Sur quelle machine virtuelle tourne Elixir ?",
+      "choix": [
+        "La BEAM, celle d'Erlang",
+        "V8, celle de JavaScript",
+        "La JVM, celle de Java",
+        "La CLR, celle de .NET"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "haskell",
+    "titre": "Haskell",
+    "type": "langage",
+    "rarete": "rare",
+    "annee": 1990,
+    "accroche": "Un langage si paresseux qu'il manipule des listes infinies.",
+    "definition": "Haskell est un langage fonctionnel pur à évaluation paresseuse : une valeur n'est calculée que si quelqu'un en a besoin.",
+    "utilite": "Il sert là où la fiabilité compte, et a inspiré bien d'autres langages. Le convertisseur de documents Pandoc est écrit en Haskell.",
+    "exemple": {
+      "langage": "haskell",
+      "code": "-- La liste infinie des nombres pairs\npairs :: [Integer]\npairs = filter even [1 ..]\n\nmain :: IO ()\nmain = do\n  -- Seuls les 5 premiers sont réellement calculés\n  print (take 5 pairs)   -- [2,4,6,8,10]"
+    },
+    "anecdote": "Il porte le prénom du logicien Haskell Curry. Son nom de famille a lui donné la « curryfication ».",
+    "liens": [
+      "monade",
+      "lambda-calcul",
+      "elm"
+    ],
+    "quiz": {
+      "question": "Que signifie « évaluation paresseuse » ?",
+      "choix": [
+        "Le programme est compilé seulement à l'installation",
+        "Les calculs lents sont déplacés dans un autre thread",
+        "Une expression n'est calculée que si on en a besoin",
+        "Le compilateur ignore les erreurs mineures"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "lisp",
+    "titre": "Lisp",
+    "type": "langage",
+    "rarete": "commune",
+    "annee": 1958,
+    "accroche": "Né en 1958, il a encore des leçons à donner aux langages d'aujourd'hui.",
+    "definition": "Lisp est une famille de langages où le code s'écrit sous forme de listes entre parenthèses. Le code est donc une donnée que l'on peut manipuler.",
+    "utilite": "Ses descendants restent actifs : Clojure en entreprise, Scheme dans l'enseignement, Emacs Lisp pour configurer un éditeur.",
+    "exemple": {
+      "langage": "lisp",
+      "code": ";; L'opérateur vient toujours en premier\n(+ 1 2 3)              ; 6\n\n;; Définir une fonction récursive\n(defun factorielle (n)\n  (if (<= n 1)\n      1\n      (* n (factorielle (- n 1)))))\n\n(factorielle 5)        ; 120"
+    },
+    "anecdote": "John McCarthy pensait sa fonction « eval » comme de la pure théorie. Son étudiant Steve Russell l'a programmée, et Lisp est devenu un vrai interpréteur.",
+    "liens": [
+      "lambda-calcul",
+      "garbage-collector",
+      "closure"
+    ],
+    "quiz": {
+      "question": "Que veut dire « le code est une donnée » en Lisp ?",
+      "choix": [
+        "Le code source est stocké dans une base de données",
+        "Les variables ne contiennent que du texte",
+        "Les fonctions ne peuvent pas renvoyer de valeur",
+        "Un programme est une liste que le programme peut manipuler"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "smalltalk",
+    "titre": "Smalltalk",
+    "type": "langage",
+    "rarete": "rare",
+    "annee": 1972,
+    "accroche": "Ici, même 3 + 4 est une conversation.",
+    "definition": "Smalltalk est un langage où tout est objet, et où tout se fait en envoyant des messages à ces objets.",
+    "utilite": "Il a façonné la programmation objet, les environnements de développement et les interfaces à fenêtres. Pharo en est un descendant actif.",
+    "exemple": {
+      "langage": "smalltalk",
+      "code": "\"On envoie le message + à l'objet 3\"\n3 + 4.\n\n\"Même une condition est un message envoyé à un booléen\"\n(7 > 5)\n    ifTrue: [ Transcript show: 'plus grand' ]\n    ifFalse: [ Transcript show: 'plus petit' ].\n\n\"Répéter : un message envoyé à un entier\"\n3 timesRepeat: [ Transcript show: 'Bonjour'; cr ]."
+    },
+    "anecdote": "En 1979, Steve Jobs découvre au Xerox PARC une interface graphique animée par Smalltalk. Cette visite influencera le Lisa puis le Macintosh.",
+    "liens": [
+      "modele-acteur",
+      "lisp",
+      "closure"
+    ],
+    "quiz": {
+      "question": "Comment s'écrit une condition (if) en Smalltalk ?",
+      "choix": [
+        "Comme un message envoyé à un booléen",
+        "Comme un mot-clé réservé du langage",
+        "Comme une règle logique à satisfaire",
+        "Comme une macro du préprocesseur"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "rust",
+    "titre": "Rust",
+    "type": "langage",
+    "rarete": "commune",
+    "annee": 2015,
+    "accroche": "Le compilateur qui râle aujourd'hui pour vous laisser dormir demain.",
+    "definition": "Rust est un langage système qui garantit la sûreté mémoire sans ramasse-miettes, grâce à des règles de propriété vérifiées à la compilation.",
+    "utilite": "On le trouve dans Firefox, dans le noyau Linux et dans de nombreux outils en ligne de commande rapides.",
+    "exemple": {
+      "langage": "rust",
+      "code": "fn main() {\n    let a = String::from(\"salut\");\n    let b = a; // la propriété passe de a à b\n\n    // println!(\"{a}\"); // refusé : a n'est plus valide\n\n    let c = &b; // un emprunt : b reste propriétaire\n    println!(\"{b} {c}\"); // salut salut\n}"
+    },
+    "anecdote": "Graydon Hoare l'aurait commencé après être tombé sur un ascenseur en panne à cause d'un bug logiciel. Le nom évoque la rouille, un champignon très résistant.",
+    "liens": [
+      "ripgrep",
+      "tauri",
+      "bevy",
+      "garbage-collector",
+      "zig"
+    ],
+    "quiz": {
+      "question": "Comment Rust évite-t-il les erreurs mémoire ?",
+      "choix": [
+        "Par une machine virtuelle qui isole le programme",
+        "Par un redémarrage automatique en cas d'erreur",
+        "Par des règles de propriété vérifiées à la compilation",
+        "Par un ramasse-miettes qui tourne en arrière-plan"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "lua",
+    "titre": "Lua",
+    "type": "langage",
+    "rarete": "commune",
+    "annee": 1993,
+    "accroche": "Vous l'avez sûrement déjà exécuté sans le savoir, en jouant.",
+    "definition": "Lua est un langage de script léger, conçu pour être embarqué dans d'autres logiciels.",
+    "utilite": "Il sert à scripter World of Warcraft, Neovim, Redis ou Nginx. Roblox utilise Luau, un dialecte dérivé.",
+    "exemple": {
+      "langage": "lua",
+      "code": "-- Une seule structure de données : la table\nlocal joueur = { nom = \"Ada\", pv = 10 }\n\nfunction joueur:soigner(n)\n  self.pv = self.pv + n   -- self désigne la table\nend\n\njoueur:soigner(5)\nprint(joueur.pv)          -- 15\n\nlocal fruits = { \"kiwi\", \"figue\" }\nprint(fruits[1])          -- kiwi : les index partent de 1 !"
+    },
+    "anecdote": "Lua vient de l'université PUC de Rio de Janeiro. Son nom signifie « lune » en portugais, un clin d'œil à son ancêtre nommé SOL.",
+    "liens": [
+      "redis",
+      "brainfuck",
+      "elixir"
+    ],
+    "quiz": {
+      "question": "Par quel index commence un tableau en Lua ?",
+      "choix": [
+        "-1",
+        "0",
+        "N'importe lequel, il faut le déclarer",
+        "1"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "julia",
+    "titre": "Julia",
+    "type": "langage",
+    "rarete": "rare",
+    "annee": 2012,
+    "accroche": "Écrire comme en Python, calculer presque comme en C.",
+    "definition": "Julia est un langage de calcul scientifique compilé à la volée, qui choisit la bonne version d'une fonction selon le type de tous ses arguments.",
+    "utilite": "Il sert en simulation, en climatologie et en optimisation, là où l'on prototypait en Python avant de tout réécrire en C++.",
+    "exemple": {
+      "langage": "julia",
+      "code": "# Une fonction écrite comme en maths\nf(x) = 3x^2 + 2x + 1\n\n# Le point applique la fonction à chaque élément\nf.([1, 2, 3])          # [6, 17, 34]\n\n# Deux méthodes, choisies selon les types\ncombiner(a::Number, b::Number) = a + b\ncombiner(a::String, b::String) = a * b  # * concatène\ncombiner(\"dev\", \"deck\")  # \"devdeck\""
+    },
+    "anecdote": "Le nom « Jupyter », celui des carnets de code, vient de trois langages : Julia, Python et R.",
+    "liens": [
+      "apl",
+      "virgule-flottante",
+      "lisp"
+    ],
+    "quiz": {
+      "question": "Quel problème Julia cherche-t-il à résoudre ?",
+      "choix": [
+        "Faire tourner des pages web sans JavaScript",
+        "Programmer des puces sans système d'exploitation",
+        "Prototyper dans un langage lent puis réécrire dans un rapide",
+        "Garantir l'absence totale de bugs par la preuve"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "gleam",
+    "titre": "Gleam",
+    "type": "langage",
+    "rarete": "rare",
+    "annee": 2024,
+    "accroche": "Des types stricts, une mascotte étoile de mer, et zéro null.",
+    "definition": "Gleam est un langage fonctionnel typé statiquement qui se compile vers Erlang ou JavaScript.",
+    "utilite": "Il permet d'écrire des serveurs aussi robustes qu'en Erlang, tout en détectant les erreurs de type avant l'exécution.",
+    "exemple": {
+      "langage": "gleam",
+      "code": "import gleam/io\n\npub fn diviser(a: Int, b: Int) -> Result(Int, String) {\n  case b {\n    0 -> Error(\"division par zéro\") // erreur explicite\n    _ -> Ok(a / b)\n  }\n}\n\npub fn main() {\n  let assert Ok(n) = diviser(10, 2)\n  echo n // 5\n}"
+    },
+    "anecdote": "La version 1.0 est sortie en mars 2024. Sa mascotte, Lucy, est une étoile de mer rose.",
+    "liens": [
+      "erlang",
+      "elixir",
+      "elm",
+      "reference-null"
+    ],
+    "quiz": {
+      "question": "Vers quelles cibles Gleam se compile-t-il ?",
+      "choix": [
+        "Erlang et JavaScript",
+        "C et assembleur",
+        "Python et Ruby",
+        "Java et Kotlin"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "whitespace",
+    "titre": "Whitespace",
+    "type": "langage",
+    "rarete": "epique",
+    "annee": 2003,
+    "accroche": "Un langage dont le code source est parfaitement invisible.",
+    "definition": "Whitespace est un langage où seuls les espaces, les tabulations et les retours à la ligne comptent. Tout le reste est un commentaire.",
+    "utilite": "Aucun usage sérieux, mais on peut cacher un programme Whitespace à l'intérieur du code source d'un autre langage.",
+    "exemple": {
+      "langage": "text",
+      "code": "Empiler le nombre 5, rendu visible :\n(E = espace, T = tabulation, L = retour ligne)\n\nE E      instruction : empiler\nE        signe : positif\nT E T    5 en binaire (101)\nL        fin du nombre"
+    },
+    "anecdote": "Il a été publié un 1er avril. L'un de ses auteurs, Edwin Brady, a ensuite créé Idris, un langage de recherche très sérieux.",
+    "liens": [
+      "brainfuck",
+      "malbolge",
+      "unicode"
+    ],
+    "quiz": {
+      "question": "Que fait Whitespace des lettres et des chiffres du code source ?",
+      "choix": [
+        "Il les ignore, comme des commentaires",
+        "Il affiche une erreur de syntaxe",
+        "Il les exécute comme des instructions",
+        "Il les convertit en binaire"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "malbolge",
+    "titre": "Malbolge",
+    "type": "langage",
+    "rarete": "legendaire",
+    "annee": 1998,
+    "accroche": "Conçu pour être impossible à programmer. Il a fallu deux ans pour y arriver.",
+    "definition": "Malbolge est un langage volontairement infernal : chaque instruction se modifie elle-même après son exécution.",
+    "utilite": "Il ne sert à rien d'utile, mais il pose une vraie question : un langage peut-il être trop complexe pour un humain ?",
+    "exemple": {
+      "langage": "python",
+      "code": "# Après usage, chaque case est « chiffrée ».\n# Version simplifiée de l'idée :\nmemoire = [40, 41, 42]\n\ndef executer(i):\n    valeur = memoire[i]\n    memoire[i] = (valeur * 7 + 3) % 94 + 33  # auto-modifiée\n    return valeur\n\nprint(executer(0))  # 40\nprint(executer(0))  # 34 : l'instruction a changé !"
+    },
+    "anecdote": "Son nom vient du huitième cercle de l'Enfer de Dante. Le premier programme a été trouvé par un algorithme de recherche, pas écrit à la main.",
+    "liens": [
+      "brainfuck",
+      "whitespace",
+      "quine"
+    ],
+    "quiz": {
+      "question": "Comment le premier programme Malbolge a-t-il été obtenu ?",
+      "choix": [
+        "Par un algorithme de recherche",
+        "Par son créateur, le jour de la sortie",
+        "À la main, en une nuit",
+        "En traduisant un programme C"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "cobol",
+    "titre": "COBOL",
+    "type": "langage",
+    "rarete": "commune",
+    "annee": 1959,
+    "accroche": "Il a plus de 60 ans et gère probablement votre argent.",
+    "definition": "COBOL est un langage de gestion à la syntaxe proche de l'anglais, conçu pour traiter de gros volumes de données comptables.",
+    "utilite": "Il tourne encore dans des banques, des assurances et des administrations, où le remplacer serait risqué et très cher.",
+    "exemple": {
+      "langage": "cobol",
+      "code": "IDENTIFICATION DIVISION.\nPROGRAM-ID. INTERETS.\nDATA DIVISION.\nWORKING-STORAGE SECTION.\n*> Nombre décimal exact : 5 chiffres et 2 décimales\n01 SOLDE PIC 9(5)V99 VALUE 1000.00.\nPROCEDURE DIVISION.\n*> Se lit presque comme une phrase\n    MULTIPLY 1.05 BY SOLDE.\n    DISPLAY \"SOLDE : \" SOLDE.\n    STOP RUN."
+    },
+    "anecdote": "Il s'inspire largement de FLOW-MATIC, le langage de Grace Hopper, convaincue qu'on pouvait programmer avec des mots anglais.",
+    "liens": [
+      "bug-an-2000",
+      "premier-bug",
+      "sql"
+    ],
+    "quiz": {
+      "question": "De quel langage de Grace Hopper COBOL s'inspire-t-il ?",
+      "choix": [
+        "FLOW-MATIC",
+        "ALGOL",
+        "Fortran",
+        "Simula"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "webassembly",
+    "titre": "WebAssembly",
+    "type": "langage",
+    "rarete": "rare",
+    "annee": 2017,
+    "accroche": "Le quatrième langage du web, et personne ne l'écrit à la main.",
+    "definition": "WebAssembly (Wasm) est un format binaire compact que les navigateurs exécutent à une vitesse proche du natif. On y compile du C, du C++ ou du Rust.",
+    "utilite": "Figma, AutoCAD et Photoshop tournent dans le navigateur en partie grâce à lui. Il sert aussi hors du web, comme bac à sable.",
+    "exemple": {
+      "langage": "wasm",
+      "code": "(module\n  ;; Une fonction qui additionne deux entiers 32 bits\n  (func $add (param $a i32) (param $b i32) (result i32)\n    local.get $a   ;; empile a\n    local.get $b   ;; empile b\n    i32.add)       ;; dépile les deux, empile la somme\n\n  ;; Rendue visible depuis JavaScript\n  (export \"add\" (func $add)))"
+    },
+    "anecdote": "Il a succédé à asm.js, une astuce de Mozilla qui utilisait un sous-ensemble très strict de JavaScript comme pseudo-assembleur.",
+    "liens": [
+      "forth",
+      "rust",
+      "web-workers",
+      "webgpu"
+    ],
+    "quiz": {
+      "question": "Qu'est-ce que WebAssembly ?",
+      "choix": [
+        "Un outil qui regroupe les fichiers CSS",
+        "Un format binaire exécuté par le navigateur",
+        "Une bibliothèque JavaScript pour les animations",
+        "Un assembleur réservé aux processeurs Intel"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "sql",
+    "titre": "SQL",
+    "type": "langage",
+    "rarete": "commune",
+    "annee": 1974,
+    "accroche": "Cinquante ans, toujours partout, toujours en train de faire un JOIN.",
+    "definition": "SQL est le langage d'interrogation des bases de données relationnelles. On décrit le résultat voulu, et le moteur trouve comment l'obtenir.",
+    "utilite": "Presque toutes les applications avec des comptes, des commandes ou des messages s'en servent, directement ou via une bibliothèque.",
+    "exemple": {
+      "langage": "sql",
+      "code": "CREATE TABLE cartes (titre TEXT, type TEXT);\nINSERT INTO cartes VALUES\n  ('Forth', 'langage'), ('Zig', 'langage'), ('QUIC', 'protocole');\n\n-- Combien de cartes par type, au moins 2 ?\nSELECT type, COUNT(*) AS nombre\nFROM cartes\nGROUP BY type          -- un groupe par type\nHAVING COUNT(*) >= 2;  -- filtre après regroupement"
+    },
+    "anecdote": "Chez IBM, il s'appelait SEQUEL. Le nom a été raccourci à cause d'une marque déposée, mais beaucoup le prononcent encore « sequel ».",
+    "liens": [
+      "sqlite",
+      "duckdb",
+      "prolog"
+    ],
+    "quiz": {
+      "question": "Quelle clause SQL filtre les groupes après un GROUP BY ?",
+      "choix": [
+        "WHERE",
+        "HAVING",
+        "ORDER BY",
+        "LIMIT"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "awk",
+    "titre": "AWK",
+    "type": "langage",
+    "rarete": "commune",
+    "annee": 1977,
+    "accroche": "Un langage complet caché dans votre terminal depuis toujours.",
+    "definition": "AWK traite du texte ligne par ligne : pour chaque ligne qui correspond à un motif, il exécute une action.",
+    "utilite": "Parfait pour extraire une colonne, faire une somme dans un fichier de log ou reformater un export, en une seule commande.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Additionner la 2e colonne, seulement pour les « ok »\nprintf 'ok 10\\nko 99\\nok 5\\n' |\n  awk '$1 == \"ok\" { total += $2 }\n       END { print total }'\n# affiche 15\n# $1, $2... sont les colonnes ; END s'exécute à la fin"
+    },
+    "anecdote": "Son nom vient des initiales de ses auteurs : Aho, Weinberger et Kernighan. Le même Kernighan a coécrit le livre de référence sur le C.",
+    "liens": [
+      "jq",
+      "ripgrep",
+      "hello-world"
+    ],
+    "quiz": {
+      "question": "D'où vient le nom AWK ?",
+      "choix": [
+        "Du cri d'un oiseau, sa mascotte",
+        "Des initiales de ses trois auteurs",
+        "Du nom d'une commande Unix plus ancienne",
+        "D'un acronyme signifiant « Advanced Work Kit »"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "elm",
+    "titre": "Elm",
+    "type": "langage",
+    "rarete": "epique",
+    "annee": 2012,
+    "accroche": "Des interfaces web qui promettent zéro erreur à l'exécution.",
+    "definition": "Elm est un langage fonctionnel pour construire des interfaces web. Son compilateur attrape les erreurs avant l'utilisateur, avec des messages très pédagogiques.",
+    "utilite": "Son architecture (modèle, mise à jour, vue) structure des applications web entières et a fait école bien au-delà du langage.",
+    "exemple": {
+      "langage": "elm",
+      "code": "import Browser\nimport Html exposing (button, text)\nimport Html.Events exposing (onClick)\n\n-- État initial, transitions et vue : toute l'appli est là\nmain =\n    Browser.sandbox\n        { init = 0\n        , update = \\Plus n -> n + 1\n        , view = \\n -> button [ onClick Plus ] [ text (String.fromInt n) ]\n        }\n\ntype Msg = Plus"
+    },
+    "anecdote": "Elm est né du mémoire de fin d'études d'Evan Czaplicki à Harvard. Redux, très utilisé avec React, s'inspire de son architecture.",
+    "liens": [
+      "haskell",
+      "svelte",
+      "reference-null"
+    ],
+    "quiz": {
+      "question": "Quelle bibliothèque JavaScript s'est inspirée de l'architecture d'Elm ?",
+      "choix": [
+        "Redux",
+        "Three.js",
+        "jQuery",
+        "Express"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "htmx",
+    "titre": "htmx",
+    "type": "framework",
+    "rarete": "commune",
+    "annee": 2020,
+    "accroche": "Et si on arrêtait d'écrire du JavaScript pour un simple bouton ?",
+    "definition": "htmx ajoute des attributs au HTML pour que n'importe quel élément puisse appeler le serveur et remplacer un morceau de page par le HTML reçu.",
+    "utilite": "Il rend dynamique une application Django, Rails ou PHP sans framework front-end ni étape de build.",
+    "exemple": {
+      "langage": "html",
+      "code": "<!-- Au clic, POST vers /like ; la réponse HTML\n     remplace le contenu de #compteur -->\n<button hx-post=\"/like\"\n        hx-target=\"#compteur\"\n        hx-swap=\"innerHTML\">\n  J'aime\n</button>\n<span id=\"compteur\">41</span>"
+    },
+    "anecdote": "Son auteur, Carson Gross, vit dans le Montana et entretient un compte de mèmes aussi célèbre que la bibliothèque. htmx succède à intercooler.js.",
+    "liens": [
+      "rest",
+      "alpine-js",
+      "phoenix-liveview"
+    ],
+    "quiz": {
+      "question": "Que renvoie en général le serveur à une requête htmx ?",
+      "choix": [
+        "Un objet JSON",
+        "Une feuille de style CSS",
+        "Un script JavaScript",
+        "Un fragment de HTML"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "alpine-js",
+    "titre": "Alpine.js",
+    "type": "framework",
+    "rarete": "commune",
+    "annee": 2019,
+    "accroche": "Un framework entier écrit dans vos attributs HTML.",
+    "definition": "Alpine.js ajoute de l'interactivité légère à une page en déclarant l'état et les comportements directement dans le HTML.",
+    "utilite": "Idéal pour un menu déroulant, des onglets ou une fenêtre modale sur un site rendu côté serveur.",
+    "exemple": {
+      "langage": "html",
+      "code": "<!-- x-data déclare l'état local du composant -->\n<div x-data=\"{ ouvert: false }\">\n  <!-- @click modifie l'état -->\n  <button @click=\"ouvert = !ouvert\">Menu</button>\n\n  <!-- x-show affiche ou masque selon l'état -->\n  <ul x-show=\"ouvert\">\n    <li>Accueil</li>\n  </ul>\n</div>"
+    },
+    "anecdote": "Son créateur, Caleb Porzio, est aussi l'auteur de Livewire, très populaire dans le monde Laravel.",
+    "liens": [
+      "htmx",
+      "svelte",
+      "astro"
+    ],
+    "quiz": {
+      "question": "Où déclare-t-on l'état d'un composant Alpine.js ?",
+      "choix": [
+        "Dans un fichier store.json",
+        "Dans une classe qui hérite de Component",
+        "Dans une table de la base de données",
+        "Dans l'attribut x-data du HTML"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "svelte",
+    "titre": "Svelte",
+    "type": "framework",
+    "rarete": "commune",
+    "annee": 2016,
+    "accroche": "Le framework qui disparaît quand vous compilez.",
+    "definition": "Svelte est un compilateur : il transforme vos composants en JavaScript ciblé qui modifie directement la page, sans DOM virtuel.",
+    "utilite": "Pratique pour des interfaces légères et rapides, des visualisations interactives ou des widgets à intégrer partout.",
+    "exemple": {
+      "langage": "html",
+      "code": "<script>\n  // $state rend la variable réactive\n  let n = $state(0);\n  // $derived se recalcule automatiquement\n  let double = $derived(n * 2);\n</script>\n\n<button onclick={() => n++}>\n  {n} × 2 = {double}\n</button>"
+    },
+    "anecdote": "Rich Harris l'a créé en travaillant dans la presse, où il fallait publier vite des infographies interactives légères.",
+    "liens": [
+      "solidjs",
+      "d3",
+      "elm",
+      "astro"
+    ],
+    "quiz": {
+      "question": "Qu'est-ce qui distingue Svelte d'un framework à DOM virtuel ?",
+      "choix": [
+        "Le code s'exécute uniquement sur le serveur",
+        "Les composants s'écrivent en Python",
+        "Le gros du travail est fait à la compilation",
+        "La page se recharge à chaque changement"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "solidjs",
+    "titre": "SolidJS",
+    "type": "framework",
+    "rarete": "rare",
+    "annee": 2021,
+    "accroche": "Il ressemble à React, mais vos composants ne s'exécutent qu'une fois.",
+    "definition": "SolidJS est une bibliothèque d'interface à réactivité fine : seul le bout de page qui dépend d'une valeur est mis à jour.",
+    "utilite": "Il convient aux interfaces très dynamiques, comme des tableaux de bord avec des milliers de valeurs qui changent.",
+    "exemple": {
+      "langage": "jsx",
+      "code": "import { createSignal } from \"solid-js\";\n\nfunction Compteur() {\n  // Ce corps de fonction ne s'exécute qu'une seule fois\n  const [n, setN] = createSignal(0);\n\n  // Seul le texte n() est mis à jour au clic\n  return (\n    <button onClick={() => setN(n() + 1)}>\n      Clics : {n()}\n    </button>\n  );\n}"
+    },
+    "anecdote": "Les « signaux » popularisés par Solid ont inspiré beaucoup de monde : Angular, Preact, Svelte et Qwik ont adopté des idées proches.",
+    "liens": [
+      "svelte",
+      "closure",
+      "elm"
+    ],
+    "quiz": {
+      "question": "Dans SolidJS, que se passe-t-il quand un signal change ?",
+      "choix": [
+        "Le serveur renvoie le composant complet",
+        "Seuls les endroits qui le lisent sont mis à jour",
+        "Tout le composant est réexécuté",
+        "Toute la page est rechargée"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "phoenix-liveview",
+    "titre": "Phoenix LiveView",
+    "type": "framework",
+    "rarete": "rare",
+    "annee": 2019,
+    "accroche": "Une interface temps réel, presque sans écrire de JavaScript.",
+    "definition": "LiveView garde l'état de la page sur le serveur et envoie au navigateur uniquement les différences, via une connexion WebSocket.",
+    "utilite": "Formulaires validés en direct, tableaux de bord, éditeurs collaboratifs : tout s'écrit en Elixir.",
+    "exemple": {
+      "langage": "elixir",
+      "code": "defmodule MonAppWeb.CompteurLive do\n  use MonAppWeb, :live_view\n\n  # État initial, conservé côté serveur\n  def mount(_p, _s, socket), do: {:ok, assign(socket, n: 0)}\n\n  # Le clic arrive ici par WebSocket\n  def handle_event(\"plus\", _p, socket),\n    do: {:noreply, update(socket, :n, &(&1 + 1))}\n\n  def render(assigns),\n    do: ~H\"<button phx-click='plus'>{@n}</button>\"\nend"
+    },
+    "anecdote": "L'équipe de Phoenix a déjà fait tenir deux millions de connexions WebSocket simultanées sur un seul serveur, en 2015.",
+    "liens": [
+      "elixir",
+      "websocket",
+      "htmx"
+    ],
+    "quiz": {
+      "question": "Où vit l'état d'une page Phoenix LiveView ?",
+      "choix": [
+        "Dans le localStorage",
+        "Sur le serveur",
+        "Dans un cookie",
+        "Dans l'URL de la page"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "astro",
+    "titre": "Astro",
+    "type": "framework",
+    "rarete": "commune",
+    "annee": 2021,
+    "accroche": "Le JavaScript le plus rapide est celui qu'on n'envoie pas.",
+    "definition": "Astro génère des pages HTML sans JavaScript par défaut, et n'anime que des « îlots » interactifs choisis par le développeur.",
+    "utilite": "Très adapté aux blogs, aux documentations et aux sites vitrines qui doivent charger instantanément.",
+    "exemple": {
+      "langage": "astro",
+      "code": "---\n// Ce bloc s'exécute au build, jamais chez le visiteur\nimport Recherche from \"../components/Recherche.jsx\";\nconst titre = \"Mon blog\";\n---\n<h1>{titre}</h1>\n\n<!-- Un îlot : son JavaScript n'est chargé\n     que lorsqu'il devient visible -->\n<Recherche client:visible />"
+    },
+    "anecdote": "On peut mélanger des composants React, Vue et Svelte dans la même page Astro, chacun dans son îlot.",
+    "liens": [
+      "svelte",
+      "intersection-observer",
+      "solidjs"
+    ],
+    "quiz": {
+      "question": "Qu'est-ce qu'un « îlot » dans Astro ?",
+      "choix": [
+        "Un serveur isolé pour chaque visiteur",
+        "Un fichier CSS chargé séparément",
+        "Une zone interactive dans une page HTML statique",
+        "Une copie de secours du site"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "rails",
+    "titre": "Ruby on Rails",
+    "type": "framework",
+    "rarete": "commune",
+    "annee": 2004,
+    "accroche": "Un blog en quinze minutes : la démo qui a bousculé le web.",
+    "definition": "Ruby on Rails est un framework web complet, fondé sur des conventions : si vous nommez bien les choses, il devine le reste.",
+    "utilite": "GitHub, Shopify et Basecamp reposent dessus. Il reste un choix rapide pour lancer un produit seul ou à peu.",
+    "exemple": {
+      "langage": "ruby",
+      "code": "# Le nom de la classe suffit à trouver la table « articles »\nclass Article < ApplicationRecord\n  has_many :commentaires          # relation 1-n\n  validates :titre, presence: true # titre obligatoire\nend\n\n# Utilisation, sans écrire de SQL\nArticle.where(publie: true).order(created_at: :desc).limit(5)"
+    },
+    "anecdote": "David Heinemeier Hansson l'a extrait du code de Basecamp. Il est aussi pilote et a couru les 24 Heures du Mans.",
+    "liens": [
+      "elixir",
+      "htmx",
+      "sql"
+    ],
+    "quiz": {
+      "question": "Que signifie « convention plutôt que configuration » ?",
+      "choix": [
+        "Chaque réglage doit être écrit dans un fichier XML",
+        "L'équipe vote les règles de style du code",
+        "Le framework déduit les réglages à partir des noms",
+        "Toute configuration est interdite en production"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "flask",
+    "titre": "Flask",
+    "type": "framework",
+    "rarete": "commune",
+    "annee": 2010,
+    "accroche": "Un poisson d'avril devenu l'un des frameworks web les plus utilisés.",
+    "definition": "Flask est un micro-framework web en Python : il fournit l'essentiel (routes, requêtes, gabarits) et vous laisse choisir le reste.",
+    "utilite": "Parfait pour une petite API, un prototype ou une interface web autour d'un script existant.",
+    "exemple": {
+      "langage": "python",
+      "code": "from flask import Flask\n\napp = Flask(__name__)\n\n# <nom> est capturé dans l'URL et passé à la fonction\n@app.route(\"/bonjour/<nom>\")\ndef bonjour(nom):\n    return {\"message\": f\"Bonjour {nom} !\"}  # devient du JSON\n\n# Lancement : flask --app fichier run"
+    },
+    "anecdote": "En 2010, Armin Ronacher publie un faux framework tenant dans un seul fichier pour le 1er avril. L'enthousiasme est tel qu'il en fait un vrai.",
+    "liens": [
+      "fastapi",
+      "rest",
+      "rails"
+    ],
+    "quiz": {
+      "question": "Pourquoi dit-on que Flask est un « micro » framework ?",
+      "choix": [
+        "Il fournit l'essentiel et laisse choisir le reste",
+        "Il ne fonctionne que sur des microcontrôleurs",
+        "Il limite le code à un seul fichier",
+        "Il n'accepte qu'un visiteur à la fois"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "fastapi",
+    "titre": "FastAPI",
+    "type": "framework",
+    "rarete": "commune",
+    "annee": 2018,
+    "accroche": "Écrivez vos types, il écrit la documentation.",
+    "definition": "FastAPI est un framework Python pour créer des API. Il utilise les annotations de type pour valider les données et générer une documentation interactive.",
+    "utilite": "Très utilisé pour exposer des modèles d'apprentissage automatique ou construire des microservices.",
+    "exemple": {
+      "langage": "python",
+      "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Carte(BaseModel):\n    titre: str\n    annee: int  # « abc » sera refusé avec une erreur claire\n\n@app.post(\"/cartes\")\nasync def creer(carte: Carte):\n    return {\"ok\": True, \"titre\": carte.titre}\n# La doc interactive est générée sur /docs"
+    },
+    "anecdote": "Sebastián Ramírez raconte l'avoir créé seulement après avoir essayé de nombreux outils existants. Sa documentation, truffée d'émojis, est souvent citée en exemple.",
+    "liens": [
+      "flask",
+      "rest",
+      "graphql"
+    ],
+    "quiz": {
+      "question": "Sur quoi FastAPI s'appuie-t-il pour valider les données ?",
+      "choix": [
+        "Des fichiers XML de configuration",
+        "Des expressions régulières écrites à la main",
+        "Les annotations de type Python",
+        "Les contraintes de la base de données"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "tauri",
+    "titre": "Tauri",
+    "type": "framework",
+    "rarete": "rare",
+    "annee": 2022,
+    "accroche": "Une appli de bureau en HTML qui ne pèse pas 100 Mo.",
+    "definition": "Tauri crée des applications de bureau et mobiles avec une interface web et un cœur en Rust. Il utilise le moteur web déjà présent dans le système.",
+    "utilite": "Une alternative à Electron quand la taille du téléchargement et la mémoire utilisée comptent.",
+    "exemple": {
+      "langage": "rust",
+      "code": "// Côté Rust : une commande appelable depuis l'interface\n#[tauri::command]\nfn saluer(nom: &str) -> String {\n    format!(\"Bonjour, {nom} !\")\n}\n\n// À enregistrer au démarrage de l'application :\n// .invoke_handler(tauri::generate_handler![saluer])\n\n// Côté JavaScript :\n// const msg = await invoke(\"saluer\", { nom: \"Ada\" });"
+    },
+    "anecdote": "Une application Tauri minimale peut peser moins de 10 Mo, là où Electron embarque un navigateur Chromium complet.",
+    "liens": [
+      "rust",
+      "svelte",
+      "flutter"
+    ],
+    "quiz": {
+      "question": "Pourquoi une application Tauri est-elle souvent plus légère qu'une application Electron ?",
+      "choix": [
+        "Elle utilise le moteur web du système",
+        "Elle compresse ses images automatiquement",
+        "Elle n'a pas d'interface graphique",
+        "Elle télécharge son code à chaque lancement"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "flutter",
+    "titre": "Flutter",
+    "type": "framework",
+    "rarete": "commune",
+    "annee": 2017,
+    "accroche": "Il n'utilise pas les boutons de votre téléphone : il les redessine tous.",
+    "definition": "Flutter est un framework de Google pour créer des applications mobiles, web et de bureau avec un seul code, en langage Dart.",
+    "utilite": "Une petite équipe peut livrer une application iOS et Android identiques au pixel près sans écrire deux fois l'interface.",
+    "exemple": {
+      "langage": "dart",
+      "code": "import 'package:flutter/material.dart';\n\nvoid main() => runApp(const MonAppli());\n\n// Tout est widget, même le centrage\nclass MonAppli extends StatelessWidget {\n  const MonAppli({super.key});\n\n  @override\n  Widget build(BuildContext context) => const MaterialApp(\n        home: Center(child: Text('Bonjour')),\n      );\n}"
+    },
+    "anecdote": "Flutter dessine chaque pixel avec son propre moteur de rendu. Un prototype montré en 2015 s'appelait « Sky ».",
+    "liens": [
+      "tauri",
+      "canvas",
+      "threejs"
+    ],
+    "quiz": {
+      "question": "Quel langage utilise-t-on avec Flutter ?",
+      "choix": [
+        "TypeScript",
+        "Swift",
+        "Dart",
+        "Kotlin"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "threejs",
+    "titre": "Three.js",
+    "type": "framework",
+    "rarete": "commune",
+    "annee": 2010,
+    "accroche": "Un univers 3D dans un onglet, en vingt lignes.",
+    "definition": "Three.js est une bibliothèque JavaScript qui simplifie la 3D dans le navigateur : scènes, caméras, lumières et matériaux.",
+    "utilite": "Configurateurs de produits, jeux, visites virtuelles, sites de marque : c'est l'outil standard de la 3D sur le web.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "import * as THREE from \"three\";\n\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);\ncamera.position.z = 3; // on recule pour voir le cube\n\nconst cube = new THREE.Mesh(\n  new THREE.BoxGeometry(),       // la forme\n  new THREE.MeshNormalMaterial() // l'apparence\n);\nscene.add(cube);\n\nconst rendu = new THREE.WebGLRenderer();\ndocument.body.append(rendu.domElement);\nrendu.render(scene, camera);"
+    },
+    "anecdote": "Son créateur, Ricardo Cabello alias mrdoob, vient de la demoscene, où l'on programme des animations bluffantes dans des fichiers minuscules.",
+    "liens": [
+      "webgpu",
+      "canvas",
+      "d3",
+      "racine-carree-inverse"
+    ],
+    "quiz": {
+      "question": "Dans une scène 3D, que combine un « mesh » ?",
+      "choix": [
+        "Une caméra et une lumière",
+        "Une géométrie et un matériau",
+        "Un son et une image",
+        "Deux textures superposées"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "d3",
+    "titre": "D3.js",
+    "type": "framework",
+    "rarete": "rare",
+    "annee": 2011,
+    "accroche": "Derrière beaucoup de graphiques de presse, il y a ces deux caractères.",
+    "definition": "D3 est une bibliothèque JavaScript qui relie des données à des éléments de la page pour construire des visualisations sur mesure.",
+    "utilite": "Les graphiques interactifs de nombreux journaux, et beaucoup de bibliothèques de graphiques plus simples, reposent dessus.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "import * as d3 from \"d3\";\n\n// Convertit une valeur (0 à 100) en pixels (0 à 300)\nconst x = d3.scaleLinear([0, 100], [0, 300]);\n\nd3.select(\"svg\")\n  .selectAll(\"rect\")\n  .data([30, 80, 45])     // une barre par donnée\n  .join(\"rect\")\n  .attr(\"y\", (d, i) => i * 25)\n  .attr(\"height\", 20)\n  .attr(\"width\", d => x(d));"
+    },
+    "anecdote": "D3 signifie « Data-Driven Documents ». Son auteur principal, Mike Bostock, a ensuite travaillé au New York Times.",
+    "liens": [
+      "canvas",
+      "threejs",
+      "svelte"
+    ],
+    "quiz": {
+      "question": "Que signifie le nom D3 ?",
+      "choix": [
+        "Data-Driven Documents",
+        "Direct DOM Drawing",
+        "Dynamic 3D Display",
+        "Digital Design Dashboard"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "bevy",
+    "titre": "Bevy",
+    "type": "framework",
+    "rarete": "epique",
+    "annee": 2020,
+    "accroche": "Un moteur de jeu où le héros n'est qu'une ligne dans un tableau.",
+    "definition": "Bevy est un moteur de jeu en Rust fondé sur l'architecture ECS : des entités, des composants (données) et des systèmes (comportements).",
+    "utilite": "Cette séparation permet d'exécuter beaucoup de comportements en parallèle, utile quand un jeu gère des milliers d'objets.",
+    "exemple": {
+      "langage": "rust",
+      "code": "use bevy::prelude::*;\n\n#[derive(Component)]\nstruct Vitesse(f32); // un composant : juste des données\n\n// Un système : s'applique à toute entité ayant les deux\nfn avancer(mut q: Query<(&mut Transform, &Vitesse)>) {\n    for (mut t, v) in &mut q {\n        t.translation.x += v.0;\n    }\n}\n\nfn main() {\n    App::new().add_systems(Update, avancer).run();\n}"
+    },
+    "anecdote": "« Bevy » désigne en anglais un groupe d'oiseaux. D'où le logo, trois oiseaux en formation.",
+    "liens": [
+      "rust",
+      "webgpu",
+      "threejs"
+    ],
+    "quiz": {
+      "question": "Dans une architecture ECS, que contient un composant ?",
+      "choix": [
+        "Le code réseau du jeu",
+        "Les scènes et les caméras",
+        "La boucle principale du jeu",
+        "Des données, sans comportement"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "intersection-observer",
+    "titre": "Intersection Observer",
+    "type": "api",
+    "rarete": "commune",
+    "annee": 2016,
+    "accroche": "Le secret des images qui se chargent pile au bon moment.",
+    "definition": "Cette API du navigateur prévient votre code quand un élément entre ou sort de la zone visible.",
+    "utilite": "Elle sert au chargement différé, au défilement infini et aux animations déclenchées au scroll, sans surveiller le scroll en permanence.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "const observateur = new IntersectionObserver((entrees) => {\n  for (const e of entrees) {\n    if (!e.isIntersecting) continue;     // pas encore visible\n    e.target.src = e.target.dataset.src; // on charge l'image\n    observateur.unobserve(e.target);     // une seule fois\n  }\n}, { rootMargin: \"200px\" }); // un peu avant d'apparaître\n\ndocument.querySelectorAll(\"img[data-src]\")\n  .forEach((img) => observateur.observe(img));"
+    },
+    "anecdote": "Avant elle, les régies publicitaires recalculaient sans cesse la position des bannières pour savoir si elles étaient vues, ce qui ralentissait les pages.",
+    "liens": [
+      "astro",
+      "web-workers",
+      "canvas"
+    ],
+    "quiz": {
+      "question": "Quand Intersection Observer appelle-t-il votre fonction ?",
+      "choix": [
+        "Quand un élément entre ou sort de la zone visible",
+        "À chaque pixel de défilement de la page",
+        "Quand la connexion réseau est perdue",
+        "Quand deux utilisateurs modifient la même page"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "web-workers",
+    "titre": "Web Workers",
+    "type": "api",
+    "rarete": "commune",
+    "annee": 2009,
+    "accroche": "JavaScript n'a qu'un fil d'exécution. Sauf si vous en demandez d'autres.",
+    "definition": "Un Web Worker exécute du JavaScript dans un thread séparé, sans bloquer l'affichage. Il communique avec la page par messages.",
+    "utilite": "Idéal pour les calculs lourds : traitement d'image, analyse de gros fichiers, chiffrement, tout en gardant une page fluide.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "// page.js\nconst worker = new Worker(\"./calcul.js\");\nworker.postMessage(1_000_000);           // on envoie le travail\nworker.onmessage = (e) => console.log(e.data); // le résultat\n\n// calcul.js : tourne dans un autre thread\nonmessage = (e) => {\n  let somme = 0;\n  for (let i = 1; i <= e.data; i++) somme += i;\n  postMessage(somme); // 500000500000\n};"
+    },
+    "anecdote": "Un worker n'a pas accès à la page (au DOM). Cette contrainte évite une famille entière de bugs de concurrence.",
+    "liens": [
+      "service-worker",
+      "modele-acteur",
+      "webassembly"
+    ],
+    "quiz": {
+      "question": "Que ne peut PAS faire un Web Worker ?",
+      "choix": [
+        "Modifier directement la page (le DOM)",
+        "Recevoir des messages",
+        "Télécharger des données",
+        "Faire des calculs longs"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "service-worker",
+    "titre": "Service Worker",
+    "type": "api",
+    "rarete": "rare",
+    "annee": 2014,
+    "accroche": "Un petit proxy qui vit dans votre navigateur et défie le mode avion.",
+    "definition": "Un service worker est un script qui s'intercale entre une page et le réseau. Il peut répondre depuis un cache, même hors ligne.",
+    "utilite": "Il permet les applications web installables qui s'ouvrent sans réseau, et la réception de notifications push.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "// sw.js\nself.addEventListener(\"install\", (e) => {\n  // On met les fichiers essentiels de côté\n  e.waitUntil(\n    caches.open(\"v1\").then((c) => c.addAll([\"./\", \"./app.js\"]))\n  );\n});\n\nself.addEventListener(\"fetch\", (e) => {\n  // Le cache d'abord, le réseau en secours\n  e.respondWith(\n    caches.match(e.request).then((r) => r ?? fetch(e.request))\n  );\n});"
+    },
+    "anecdote": "Comme il peut intercepter toutes les requêtes, il n'est autorisé qu'en HTTPS ou sur localhost. DevDeck en contient un, qui attend son heure.",
+    "liens": [
+      "web-workers",
+      "indexeddb",
+      "abortcontroller"
+    ],
+    "quiz": {
+      "question": "Pourquoi un service worker exige-t-il HTTPS ?",
+      "choix": [
+        "Il est écrit dans un langage chiffré",
+        "Il peut intercepter toutes les requêtes du site",
+        "Il consomme trop de batterie en HTTP",
+        "Il ne sait pas lire les fichiers texte"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "indexeddb",
+    "titre": "IndexedDB",
+    "type": "api",
+    "rarete": "rare",
+    "annee": 2015,
+    "accroche": "Une vraie base de données se cache dans votre navigateur.",
+    "definition": "IndexedDB stocke de grandes quantités de données structurées dans le navigateur, avec des index et des transactions.",
+    "utilite": "Elle permet à un éditeur de documents ou à une messagerie de fonctionner hors ligne, bien au-delà des limites de localStorage.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "const ouverture = indexedDB.open(\"notes\", 1);\n\n// Première visite : on crée le « tiroir »\nouverture.onupgradeneeded = () =>\n  ouverture.result.createObjectStore(\"notes\", { keyPath: \"id\" });\n\nouverture.onsuccess = () => {\n  const base = ouverture.result;\n  const tx = base.transaction(\"notes\", \"readwrite\");\n  tx.objectStore(\"notes\").put({ id: 1, texte: \"Salut\" });\n  tx.oncomplete = () => console.log(\"Enregistré !\");\n};"
+    },
+    "anecdote": "Son interface est si verbeuse que la plupart des développeurs passent par une petite bibliothèque, comme idb ou Dexie.",
+    "liens": [
+      "service-worker",
+      "sqlite",
+      "crdt"
+    ],
+    "quiz": {
+      "question": "Quel avantage IndexedDB a-t-elle sur localStorage ?",
+      "choix": [
+        "Elle conserve les données sur le serveur",
+        "Elle fonctionne sans aucun JavaScript",
+        "Elle stocke beaucoup de données structurées et indexées",
+        "Elle synchronise les données entre tous vos appareils"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "web-audio",
+    "titre": "Web Audio API",
+    "type": "api",
+    "rarete": "rare",
+    "annee": 2011,
+    "accroche": "Un synthétiseur complet dort dans votre navigateur.",
+    "definition": "Cette API génère et transforme du son en reliant des nœuds entre eux, comme des câbles entre des modules de studio.",
+    "utilite": "Jeux, instruments en ligne, visualiseurs, effets sur la voix : tout le traitement se fait dans la page.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "const ctx = new AudioContext();\nconst osc = ctx.createOscillator(); // la source sonore\nconst volume = ctx.createGain();    // le bouton de volume\n\nosc.frequency.value = 440; // un la\nvolume.gain.value = 0.1;   // pas trop fort !\n\n// On branche : oscillateur -> volume -> haut-parleurs\nosc.connect(volume).connect(ctx.destination);\n\nosc.start();\nosc.stop(ctx.currentTime + 0.5); // une demi-seconde"
+    },
+    "anecdote": "Les navigateurs bloquent le son tant que l'utilisateur n'a pas cliqué, en réaction aux publicités qui hurlaient dès l'ouverture.",
+    "liens": [
+      "canvas",
+      "ffmpeg",
+      "webrtc"
+    ],
+    "quiz": {
+      "question": "Comment construit-on un son avec la Web Audio API ?",
+      "choix": [
+        "En appelant un serveur de synthèse",
+        "En dessinant la forme d'onde dans un canvas",
+        "En écrivant une partition au format XML",
+        "En reliant des nœuds audio entre eux"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "webgpu",
+    "titre": "WebGPU",
+    "type": "api",
+    "rarete": "epique",
+    "annee": 2023,
+    "accroche": "Votre carte graphique, accessible depuis une page web.",
+    "definition": "WebGPU donne aux pages web un accès moderne à la carte graphique, pour l'affichage 3D mais aussi pour le calcul pur.",
+    "utilite": "Il permet des jeux plus ambitieux et fait tourner des modèles d'IA directement dans le navigateur, sans envoyer vos données.",
+    "exemple": {
+      "langage": "wgsl",
+      "code": "// Shader de calcul en WGSL : double chaque nombre\n@group(0) @binding(0)\nvar<storage, read_write> donnees: array<f32>;\n\n// 64 éléments traités en parallèle par groupe\n@compute @workgroup_size(64)\nfn main(@builtin(global_invocation_id) id: vec3<u32>) {\n    if (id.x < arrayLength(&donnees)) {\n        donnees[id.x] = donnees[id.x] * 2.0;\n    }\n}"
+    },
+    "anecdote": "Il succède à WebGL et s'inspire de trois API natives rivales : Vulkan, Metal et Direct3D 12.",
+    "liens": [
+      "threejs",
+      "webassembly",
+      "bevy",
+      "transformer"
+    ],
+    "quiz": {
+      "question": "Qu'apporte WebGPU par rapport à WebGL ?",
+      "choix": [
+        "La possibilité d'afficher des images en couleur",
+        "La compatibilité avec les navigateurs des années 2000",
+        "Un accès au calcul généraliste sur la carte graphique",
+        "Un rendu 3D sans carte graphique"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "webusb",
+    "titre": "WebUSB",
+    "type": "api",
+    "rarete": "epique",
+    "annee": 2017,
+    "accroche": "Brancher un appareil USB à... un site web.",
+    "definition": "WebUSB permet à une page de dialoguer avec un périphérique USB, après autorisation explicite de l'utilisateur.",
+    "utilite": "On peut reprogrammer une carte électronique ou installer un système sur un téléphone depuis une page web, sans pilote.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "// Doit être déclenché par un clic, sur un site en HTTPS\nbouton.onclick = async () => {\n  // Le navigateur affiche un sélecteur d'appareils\n  const appareil = await navigator.usb.requestDevice({\n    filters: [{ vendorId: 0x2341 }], // Arduino\n  });\n  await appareil.open();\n  console.log(appareil.productName);\n};"
+    },
+    "anecdote": "Firefox et Safari ont refusé de l'implémenter, jugeant l'exposition du matériel trop risquée. Le web n'est pas toujours d'accord avec lui-même.",
+    "liens": [
+      "service-worker",
+      "webgpu",
+      "qemu"
+    ],
+    "quiz": {
+      "question": "Pourquoi certains navigateurs refusent-ils WebUSB ?",
+      "choix": [
+        "Parce que JavaScript ne sait pas lire d'octets",
+        "Parce que l'API coûte trop cher en licence",
+        "Pour des raisons de sécurité et de vie privée",
+        "Parce que l'USB est une technologie abandonnée"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "abortcontroller",
+    "titre": "AbortController",
+    "type": "api",
+    "rarete": "commune",
+    "annee": 2017,
+    "accroche": "Le bouton « Annuler » que vos requêtes attendaient.",
+    "definition": "AbortController fournit un signal que l'on passe à une opération asynchrone, et qui permet de l'interrompre à tout moment.",
+    "utilite": "Dans une recherche en direct, il annule la requête précédente à chaque nouvelle lettre, pour ne jamais afficher un résultat périmé.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "let controleur;\n\nasync function chercher(texte) {\n  controleur?.abort(); // annule la recherche précédente\n  controleur = new AbortController();\n  try {\n    const r = await fetch(\"/recherche?q=\" + encodeURIComponent(texte),\n      { signal: controleur.signal });\n    return await r.json();\n  } catch (e) {\n    if (e.name !== \"AbortError\") throw e; // vraie erreur\n  }\n}"
+    },
+    "anecdote": "Le même signal peut servir à retirer d'un coup plusieurs écouteurs d'événements : il suffit de le passer à addEventListener.",
+    "liens": [
+      "rest",
+      "web-workers",
+      "closure"
+    ],
+    "quiz": {
+      "question": "Dans une recherche en direct, à quoi sert AbortController ?",
+      "choix": [
+        "À mettre les résultats en cache",
+        "À répéter la requête en cas d'échec",
+        "À corriger les fautes de frappe",
+        "À annuler la requête précédente devenue inutile"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "view-transitions",
+    "titre": "View Transitions",
+    "type": "api",
+    "rarete": "rare",
+    "annee": 2023,
+    "accroche": "Des transitions dignes d'une appli native, en une seule fonction.",
+    "definition": "Cette API capture l'état de la page avant et après un changement, puis anime le passage de l'un à l'autre.",
+    "utilite": "Une vignette peut s'agrandir pour devenir l'image de la page de détail, sans bibliothèque d'animation.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "function changerDePage(nouveauContenu) {\n  const maj = () => {\n    document.querySelector(\"main\").innerHTML = nouveauContenu;\n  };\n\n  // Repli si l'API n'existe pas\n  if (!document.startViewTransition) return maj();\n\n  // Photo avant, mise à jour, photo après, fondu\n  document.startViewTransition(maj);\n}"
+    },
+    "anecdote": "Elle fonctionne même entre deux vraies pages HTML d'un même site, avec quelques lignes de CSS et sans JavaScript.",
+    "liens": [
+      "canvas",
+      "astro",
+      "htmx"
+    ],
+    "quiz": {
+      "question": "Comment fonctionne une View Transition ?",
+      "choix": [
+        "Elle remplace le HTML par un dessin 3D",
+        "Elle précharge toutes les pages du site",
+        "Elle anime entre une capture avant et une capture après",
+        "Elle lit une vidéo pendant le chargement"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "graphql",
+    "titre": "GraphQL",
+    "type": "api",
+    "rarete": "commune",
+    "annee": 2015,
+    "accroche": "Demandez exactement ce que vous voulez. Rien de plus, rien de moins.",
+    "definition": "GraphQL est un langage de requête pour API : le client décrit la forme des données voulues et reçoit exactement cette forme.",
+    "utilite": "Une application mobile récupère en un seul appel un profil, ses amis et leurs photos, au lieu d'enchaîner plusieurs requêtes.",
+    "exemple": {
+      "langage": "graphql",
+      "code": "# La requête a la même forme que la réponse\nquery {\n  carte(id: \"crdt\") {\n    titre\n    liens(premiers: 2) {  # on suit les relations\n      titre\n    }\n  }\n}\n# Réponse : { \"carte\": { \"titre\": \"CRDT\", \"liens\": [...] } }"
+    },
+    "anecdote": "Facebook l'a conçu en 2012 pour son application mobile, puis l'a rendu public en 2015.",
+    "liens": [
+      "rest",
+      "grpc",
+      "fastapi"
+    ],
+    "quiz": {
+      "question": "Qui décide de la forme des données dans une requête GraphQL ?",
+      "choix": [
+        "Le serveur",
+        "Le client",
+        "La base de données",
+        "Le navigateur"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "webhooks",
+    "titre": "Webhooks",
+    "type": "api",
+    "rarete": "commune",
+    "annee": 2007,
+    "accroche": "« Ne nous appelez pas, c'est nous qui vous rappellerons. »",
+    "definition": "Un webhook est une requête HTTP qu'un service envoie à votre serveur quand un événement se produit.",
+    "utilite": "Un paiement validé, un commit poussé, un formulaire rempli : vous êtes prévenu aussitôt, sans interroger le service en boucle.",
+    "exemple": {
+      "langage": "python",
+      "code": "import hashlib, hmac\n\nSECRET = b\"partage-avec-le-service\"\n\ndef est_authentique(corps: bytes, signature: str) -> bool:\n    # N'importe qui peut appeler votre URL : on vérifie\n    attendu = hmac.new(SECRET, corps, hashlib.sha256).hexdigest()\n    # Comparaison à durée constante, contre l'espionnage\n    return hmac.compare_digest(attendu, signature)\n\nbonne = hmac.new(SECRET, b\"paiement\", hashlib.sha256).hexdigest()\nprint(est_authentique(b\"paiement\", bonne))  # True"
+    },
+    "anecdote": "Le terme est attribué à Jeff Lindsay, en référence aux « hooks », ces points d'accroche bien connus des programmeurs.",
+    "liens": [
+      "rest",
+      "hash",
+      "websocket"
+    ],
+    "quiz": {
+      "question": "Pourquoi vérifier la signature d'un webhook ?",
+      "choix": [
+        "Pour connaître l'heure exacte de l'envoi",
+        "Pour s'assurer qu'il vient bien du service attendu",
+        "Pour accélérer le traitement de la requête",
+        "Pour compresser les données reçues"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "posix",
+    "titre": "POSIX",
+    "type": "api",
+    "rarete": "rare",
+    "annee": 1988,
+    "accroche": "La raison pour laquelle vos commandes marchent sur Mac comme sur Linux.",
+    "definition": "POSIX est une famille de normes qui définit une interface commune aux systèmes de type Unix : fichiers, processus, shell et commandes.",
+    "utilite": "Un programme qui respecte POSIX se recompile sur Linux, macOS ou BSD avec peu ou pas de modifications.",
+    "exemple": {
+      "langage": "c",
+      "code": "#include <stdio.h>\n#include <sys/wait.h>\n#include <unistd.h>\n\nint main(void) {\n    pid_t pid = fork();          // duplique le processus\n    if (pid == 0) {\n        printf(\"Je suis l'enfant\\n\");\n        return 0;\n    }\n    waitpid(pid, NULL, 0);       // le parent attend\n    printf(\"L'enfant a fini\\n\");\n}"
+    },
+    "anecdote": "Le nom a été suggéré par Richard Stallman, à qui l'on demandait quelque chose de plus mémorable que « IEEE 1003 ».",
+    "liens": [
+      "io-uring",
+      "make",
+      "tmux"
+    ],
+    "quiz": {
+      "question": "Que normalise POSIX ?",
+      "choix": [
+        "La forme des prises réseau",
+        "Le format des pages web",
+        "La syntaxe des langages objets",
+        "L'interface des systèmes de type Unix"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "canvas",
+    "titre": "Canvas",
+    "type": "api",
+    "rarete": "commune",
+    "annee": 2004,
+    "accroche": "Une feuille blanche, et chaque pixel vous appartient.",
+    "definition": "L'élément canvas offre une surface de dessin que l'on remplit avec JavaScript : formes, images, texte, pixels.",
+    "utilite": "Jeux 2D, graphiques, retouche d'image, signatures au doigt : partout où le HTML classique ne suffit plus.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "const canvas = document.createElement(\"canvas\");\ncanvas.width = canvas.height = 200;\ndocument.body.append(canvas);\nconst ctx = canvas.getContext(\"2d\");\n\n// Un carré, puis un disque par-dessus\nctx.fillStyle = \"teal\";\nctx.fillRect(40, 40, 120, 120);\n\nctx.fillStyle = \"gold\";\nctx.beginPath();\nctx.arc(100, 100, 40, 0, Math.PI * 2); // x, y, rayon, angles\nctx.fill();"
+    },
+    "anecdote": "Apple l'a inventé en 2004 pour les widgets de Mac OS X, avant qu'il ne devienne un standard du web.",
+    "liens": [
+      "threejs",
+      "d3",
+      "webgpu",
+      "jeu-de-la-vie"
+    ],
+    "quiz": {
+      "question": "Qui a introduit l'élément canvas ?",
+      "choix": [
+        "Mozilla",
+        "Apple",
+        "Adobe",
+        "Microsoft"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "io-uring",
+    "titre": "io_uring",
+    "type": "api",
+    "rarete": "legendaire",
+    "annee": 2019,
+    "accroche": "Deux anneaux en mémoire pour parler au noyau presque sans l'appeler.",
+    "definition": "io_uring est une interface du noyau Linux pour les entrées-sorties asynchrones. Programme et noyau échangent via deux files circulaires partagées.",
+    "utilite": "Les bases de données et serveurs très sollicités l'utilisent pour réduire le nombre d'appels système, qui coûtent cher.",
+    "exemple": {
+      "langage": "c",
+      "code": "// Avec la bibliothèque liburing (extrait)\nstruct io_uring anneau;\nstruct io_uring_cqe *fin;\nio_uring_queue_init(8, &anneau, 0);\n\n// 1. On dépose une demande de lecture dans l'anneau\nstruct io_uring_sqe *demande = io_uring_get_sqe(&anneau);\nio_uring_prep_read(demande, fd, tampon, sizeof tampon, 0);\nio_uring_submit(&anneau);\n\n// 2. On récupère le résultat dans l'autre anneau\nio_uring_wait_cqe(&anneau, &fin);\nprintf(\"%d octets lus\\n\", fin->res);\nio_uring_cqe_seen(&anneau, fin);"
+    },
+    "anecdote": "Son auteur, Jens Axboe, travaille depuis longtemps sur les disques sous Linux. Après plusieurs failles, Google en a restreint l'usage sur ses systèmes.",
+    "liens": [
+      "posix",
+      "ebpf",
+      "duckdb"
+    ],
+    "quiz": {
+      "question": "Comment un programme échange-t-il avec le noyau via io_uring ?",
+      "choix": [
+        "Par des requêtes HTTP locales",
+        "Par des fichiers temporaires sur le disque",
+        "Par un signal envoyé à chaque octet",
+        "Par deux files circulaires en mémoire partagée"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "rest",
+    "titre": "REST",
+    "type": "api",
+    "rarete": "commune",
+    "annee": 2000,
+    "accroche": "Tout le monde dit en faire. Presque personne ne l'applique en entier.",
+    "definition": "REST est un style d'architecture où l'on manipule des ressources identifiées par des URL, avec les verbes standards de HTTP.",
+    "utilite": "C'est la forme la plus répandue d'API web : facile à tester, à mettre en cache et à consommer depuis n'importe quel langage.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Lire une carte\ncurl https://api.exemple.fr/cartes/42\n\n# En créer une (POST), avec un corps JSON\ncurl -X POST https://api.exemple.fr/cartes \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"titre\": \"Forth\"}'\n\n# La supprimer : la répéter ne change rien de plus\ncurl -X DELETE https://api.exemple.fr/cartes/42"
+    },
+    "anecdote": "REST vient de la thèse de Roy Fielding, coauteur de HTTP. Il s'est plaint publiquement des API dites REST qui oublient les liens hypermédia.",
+    "liens": [
+      "graphql",
+      "webhooks",
+      "htmx",
+      "grpc"
+    ],
+    "quiz": {
+      "question": "D'où vient le style d'architecture REST ?",
+      "choix": [
+        "De la thèse de Roy Fielding",
+        "Du manuel du langage PHP",
+        "D'une norme de l'ISO",
+        "D'un projet interne de Facebook"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "crdt",
+    "titre": "CRDT",
+    "type": "concept",
+    "rarete": "rare",
+    "annee": 2011,
+    "accroche": "Plusieurs personnes modifient la même chose hors ligne, et tout finit d'accord.",
+    "definition": "Un CRDT est une structure de données répliquée dont les copies peuvent évoluer séparément, puis fusionner automatiquement sans conflit.",
+    "utilite": "Il sert aux éditeurs collaboratifs et aux applications qui marchent hors ligne. La bibliothèque Yjs en est un exemple très utilisé.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "// Un compteur CRDT : chaque appareil a sa propre case\nconst telephone = { tel: 3, pc: 0 };\nconst ordinateur = { tel: 1, pc: 5 };\n\n// Fusion : on garde le maximum de chaque case\nconst fusion = (a, b) =>\n  Object.fromEntries(\n    Object.keys(a).map((k) => [k, Math.max(a[k], b[k])])\n  );\n\nconst total = Object.values(fusion(telephone, ordinateur))\n  .reduce((x, y) => x + y);\nconsole.log(total); // 8, quel que soit l'ordre de fusion"
+    },
+    "anecdote": "Le terme a été formalisé par une équipe comprenant Marc Shapiro, chercheur à l'Inria. Le sigle veut dire « type de données répliqué sans conflit ».",
+    "liens": [
+      "consensus",
+      "event-sourcing",
+      "theoreme-cap",
+      "merkle-tree"
+    ],
+    "quiz": {
+      "question": "Que garantit un CRDT quand deux copies ont divergé ?",
+      "choix": [
+        "Un serveur central verrouille les données",
+        "La copie la plus ancienne est toujours supprimée",
+        "Elles fusionnent automatiquement vers le même résultat",
+        "L'utilisateur doit choisir une version"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "event-sourcing",
+    "titre": "Event sourcing",
+    "type": "concept",
+    "rarete": "rare",
+    "annee": 2005,
+    "accroche": "Ne stockez pas l'état. Stockez toute l'histoire.",
+    "definition": "L'event sourcing enregistre chaque changement comme un événement immuable. L'état actuel se recalcule en rejouant ces événements.",
+    "utilite": "Un compte bancaire fonctionne ainsi : le solde est la somme des opérations. On obtient un audit complet et l'on peut revenir dans le passé.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "// Le journal : on ajoute, on ne modifie jamais\nconst journal = [\n  { type: \"depot\", montant: 100 },\n  { type: \"retrait\", montant: 30 },\n  { type: \"depot\", montant: 50 },\n];\n\n// L'état est le résultat du rejeu\nconst solde = journal.reduce(\n  (s, e) => (e.type === \"depot\" ? s + e.montant : s - e.montant),\n  0\n);\nconsole.log(solde); // 120"
+    },
+    "anecdote": "Les comptables le font depuis des siècles : on ne gomme pas une écriture erronée, on en ajoute une qui la corrige.",
+    "liens": [
+      "crdt",
+      "git",
+      "merkle-tree"
+    ],
+    "quiz": {
+      "question": "Comment obtient-on l'état actuel en event sourcing ?",
+      "choix": [
+        "En lisant la dernière ligne modifiée",
+        "En rejouant la suite des événements",
+        "En restaurant la sauvegarde de la veille",
+        "En interrogeant tous les clients"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "merkle-tree",
+    "titre": "Arbre de Merkle",
+    "type": "concept",
+    "rarete": "rare",
+    "annee": 1979,
+    "accroche": "Vérifier des téraoctets avec une empreinte de 32 octets.",
+    "definition": "Un arbre de Merkle combine des empreintes deux par deux jusqu'à une racine unique. La moindre modification d'une donnée change la racine.",
+    "utilite": "Git, Bitcoin et plusieurs bases distribuées s'en servent pour trouver vite ce qui diffère ou prouver qu'un élément est bien présent.",
+    "exemple": {
+      "langage": "python",
+      "code": "from hashlib import sha256\n\ndef h(x): return sha256(x.encode()).hexdigest()\n\ndef racine(blocs):\n    niveau = [h(b) for b in blocs]        # les feuilles\n    while len(niveau) > 1:\n        if len(niveau) % 2:\n            niveau.append(niveau[-1])     # on complète la paire\n        niveau = [h(a + b) for a, b in zip(niveau[::2], niveau[1::2])]\n    return niveau[0]\n\nprint(racine([\"a\", \"b\", \"c\"]) == racine([\"a\", \"b\", \"X\"]))  # False"
+    },
+    "anecdote": "Ralph Merkle a déposé ce brevet en 1979, bien avant que les blockchains n'en fassent une vedette.",
+    "liens": [
+      "hash",
+      "git",
+      "bittorrent",
+      "crdt"
+    ],
+    "quiz": {
+      "question": "Que se passe-t-il si un seul bloc change dans un arbre de Merkle ?",
+      "choix": [
+        "Seule la feuille change, pas la racine",
+        "Tous les autres blocs sont effacés",
+        "L'empreinte racine change",
+        "L'arbre devient une liste"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "lambda-calcul",
+    "titre": "Lambda-calcul",
+    "type": "concept",
+    "rarete": "epique",
+    "annee": 1936,
+    "accroche": "Toute l'informatique avec un seul outil : la fonction.",
+    "definition": "Le lambda-calcul est un système formel où tout, même les nombres et les booléens, se représente par des fonctions.",
+    "utilite": "Il est la base théorique des langages fonctionnels, et les fonctions « lambda » de Python ou Java lui doivent leur nom.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "// Les entiers de Church : n = appliquer f n fois\nconst zero = (f) => (x) => x;\nconst suivant = (n) => (f) => (x) => f(n(f)(x));\nconst plus = (a) => (b) => (f) => (x) => a(f)(b(f)(x));\n\nconst un = suivant(zero);\nconst deux = suivant(un);\n\n// Pour l'afficher, on compte les applications\nconst enNombre = (n) => n((x) => x + 1)(0);\nconsole.log(enNombre(plus(deux)(un))); // 3"
+    },
+    "anecdote": "Alonzo Church, son inventeur, a dirigé la thèse d'Alan Turing. Leurs deux modèles de calcul se sont révélés équivalents.",
+    "liens": [
+      "lisp",
+      "haskell",
+      "closure",
+      "probleme-arret"
+    ],
+    "quiz": {
+      "question": "Avec quoi représente-t-on les nombres en lambda-calcul pur ?",
+      "choix": [
+        "Avec des matrices",
+        "Avec des fonctions",
+        "Avec des suites de bits",
+        "Avec des chaînes de caractères"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "hash",
+    "titre": "Fonction de hachage",
+    "type": "concept",
+    "rarete": "commune",
+    "annee": 1953,
+    "accroche": "Un livre ou une lettre : l'empreinte fait toujours la même taille.",
+    "definition": "Une fonction de hachage transforme une donnée quelconque en une empreinte de taille fixe. La même entrée donne toujours la même sortie.",
+    "utilite": "Dictionnaires, vérification de fichiers, stockage de mots de passe (avec des fonctions lentes dédiées) : elle est partout.",
+    "exemple": {
+      "langage": "python",
+      "code": "from hashlib import sha256\n\n# Une lettre change, toute l'empreinte change\nprint(sha256(b\"chat\").hexdigest()[:12])\nprint(sha256(b\"chut\").hexdigest()[:12])\n\n# Même entrée, même sortie, à chaque fois\nprint(sha256(b\"chat\").digest() == sha256(b\"chat\").digest())  # True\n\n# Toujours 32 octets, même pour un million de caractères\nprint(len(sha256(b\"a\" * 1_000_000).digest()))  # 32"
+    },
+    "anecdote": "L'idée de ranger des données par hachage est attribuée à Hans Peter Luhn, chez IBM, en 1953. Il a aussi créé la formule qui vérifie les numéros de cartes bancaires.",
+    "liens": [
+      "merkle-tree",
+      "bloom-filter",
+      "git",
+      "hyperloglog"
+    ],
+    "quiz": {
+      "question": "Que vaut la taille d'une empreinte SHA-256 ?",
+      "choix": [
+        "La moitié de la taille du fichier",
+        "La même taille que l'entrée",
+        "Toujours 32 octets",
+        "Entre 1 et 256 octets selon le contenu"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "consensus",
+    "titre": "Consensus distribué",
+    "type": "concept",
+    "rarete": "rare",
+    "annee": 1982,
+    "accroche": "Se mettre d'accord quand certains mentent ou ne répondent plus.",
+    "definition": "Le consensus permet à plusieurs machines de s'accorder sur une même valeur malgré des pannes ou des messages perdus.",
+    "utilite": "Il protège la configuration de Kubernetes, les bases de données répliquées et, sous une autre forme, les blockchains.",
+    "exemple": {
+      "langage": "python",
+      "code": "from collections import Counter\n\ndef decision(votes, total):\n    \"\"\"Une valeur n'est adoptée qu'avec une majorité stricte.\"\"\"\n    valeur, nombre = Counter(votes).most_common(1)[0]\n    return valeur if nombre > total // 2 else None\n\n# 5 machines, 2 en panne : 3 votes suffisent encore\nprint(decision([\"A\", \"A\", \"A\"], total=5))  # A\n\n# 3 en panne : mieux vaut s'arrêter que se tromper\nprint(decision([\"A\", \"A\"], total=5))       # None"
+    },
+    "anecdote": "En 1982, Leslie Lamport et ses collègues illustrent le problème avec des généraux byzantins, dont certains sont des traîtres.",
+    "liens": [
+      "raft",
+      "theoreme-cap",
+      "crdt",
+      "tla-plus"
+    ],
+    "quiz": {
+      "question": "Pour tolérer 2 pannes par arrêt, combien de machines faut-il avec un vote à la majorité ?",
+      "choix": [
+        "2",
+        "10",
+        "5",
+        "3"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "bloom-filter",
+    "titre": "Filtre de Bloom",
+    "type": "concept",
+    "rarete": "epique",
+    "annee": 1970,
+    "accroche": "Une structure qui répond « non » ou « peut-être ».",
+    "definition": "Un filtre de Bloom teste si un élément appartient à un ensemble avec très peu de mémoire. Il peut se tromper en disant oui, jamais en disant non.",
+    "utilite": "Des bases comme Cassandra l'utilisent pour éviter de lire sur le disque un fichier qui ne contient sûrement pas la donnée.",
+    "exemple": {
+      "langage": "python",
+      "code": "TAILLE = 64\nbits = [False] * TAILLE\n\ndef cases(mot):  # trois positions par mot\n    return [hash((graine, mot)) % TAILLE for graine in range(3)]\n\ndef ajouter(mot):\n    for i in cases(mot): bits[i] = True\n\ndef contient(mot):\n    # Une seule case vide prouve l'absence\n    return all(bits[i] for i in cases(mot))\n\najouter(\"chat\")\nprint(contient(\"chat\"))  # True, c'est garanti"
+    },
+    "anecdote": "Burton Bloom l'a imaginé pour la césure des mots : la plupart suivent des règles simples, et l'on veut repérer vite les rares exceptions.",
+    "liens": [
+      "hash",
+      "hyperloglog",
+      "skip-list"
+    ],
+    "quiz": {
+      "question": "Quelle erreur un filtre de Bloom peut-il commettre ?",
+      "choix": [
+        "Dire qu'un élément est absent alors qu'il est présent",
+        "Dire qu'un élément est présent alors qu'il est absent",
+        "Renvoyer les éléments dans le désordre",
+        "Oublier les éléments les plus anciens"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "monade",
+    "titre": "Monade",
+    "type": "concept",
+    "rarete": "epique",
+    "annee": 1991,
+    "accroche": "« Juste un monoïde dans la catégorie des endofoncteurs », bien sûr.",
+    "definition": "Une monade est une façon d'enchaîner des calculs qui portent un contexte : une valeur absente, une erreur, une attente.",
+    "utilite": "Elle évite des cascades de vérifications. Le chaînage des Promise en JavaScript repose sur une idée très proche.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "// « Peut-être » : on enchaîne sans tester null à chaque étape\nconst peutEtre = (v) => ({\n  puis: (f) => (v == null ? peutEtre(null) : f(v)),\n  ouSinon: (defaut) => v ?? defaut,\n});\n\nconst villes = { ada: { ville: \"Londres\" } };\nconst chercher = (nom) =>\n  peutEtre(villes[nom])\n    .puis((p) => peutEtre(p.ville))\n    .ouSinon(\"inconnue\");\n\nconsole.log(chercher(\"ada\"), chercher(\"bob\")); // Londres inconnue"
+    },
+    "anecdote": "La célèbre phrase sur les endofoncteurs a été popularisée par un article humoristique de James Iry sur l'histoire des langages.",
+    "liens": [
+      "haskell",
+      "lambda-calcul",
+      "reference-null"
+    ],
+    "quiz": {
+      "question": "À quoi sert une monade en programmation ?",
+      "choix": [
+        "À réduire la taille du code compilé",
+        "À exécuter deux programmes en parallèle",
+        "À enchaîner des calculs qui portent un contexte",
+        "À stocker des objets dans une base"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "probleme-arret",
+    "titre": "Problème de l'arrêt",
+    "type": "concept",
+    "rarete": "epique",
+    "annee": 1936,
+    "accroche": "Aucun programme ne pourra jamais détecter toutes les boucles infinies.",
+    "definition": "Alan Turing a prouvé qu'aucun algorithme ne peut dire, pour tout programme et toute entrée, s'il finira par s'arrêter.",
+    "utilite": "C'est pourquoi les analyseurs de code et les antivirus restent imparfaits : certaines questions n'ont pas de réponse automatique générale.",
+    "exemple": {
+      "langage": "python",
+      "code": "# Supposons que arrete(f) sache répondre pour tout f\ndef arrete(f):\n    ...  # la fonction magique (impossible)\n\ndef paradoxe():\n    if arrete(paradoxe):  # « tu vas t'arrêter »\n        while True:       # alors je boucle\n            pass\n    # « tu vas boucler » : alors je m'arrête\n\n# Dans les deux cas, arrete() s'est trompée."
+    },
+    "anecdote": "Turing publie ce résultat en 1936, avant même la construction des premiers ordinateurs électroniques.",
+    "liens": [
+      "lambda-calcul",
+      "brainfuck",
+      "tla-plus",
+      "jeu-de-la-vie"
+    ],
+    "quiz": {
+      "question": "Que dit le problème de l'arrêt ?",
+      "choix": [
+        "Aucun algorithme ne peut prédire l'arrêt de tout programme",
+        "Tout programme finit par s'arrêter un jour",
+        "Un ordinateur doit être redémarré régulièrement",
+        "Les boucles infinies sont interdites en théorie"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "theoreme-cap",
+    "titre": "Théorème CAP",
+    "type": "concept",
+    "rarete": "rare",
+    "annee": 2000,
+    "accroche": "Le réseau coupe : vous préférez une réponse fausse ou pas de réponse ?",
+    "definition": "Quand le réseau est coupé entre ses machines, un système distribué doit choisir entre rester cohérent et rester disponible.",
+    "utilite": "Il guide le choix d'une base : une banque refuse plutôt l'opération, un compteur de « j'aime » accepte d'être en retard.",
+    "exemple": {
+      "langage": "python",
+      "code": "def lire(noeud, strategie):\n    if not noeud[\"isole\"]:\n        return noeud[\"valeur\"]\n    # Le nœud ne peut plus joindre les autres :\n    if strategie == \"CP\":\n        raise ConnectionError(\"réessayez\")  # cohérence d'abord\n    return noeud[\"valeur\"]  # AP : peut-être périmé\n\nisole = {\"valeur\": 41, \"isole\": True}\nprint(lire(isole, \"AP\"))  # 41, même si le vrai total est 42"
+    },
+    "anecdote": "Eric Brewer l'a présenté comme une conjecture en 2000. Seth Gilbert et Nancy Lynch l'ont démontré deux ans plus tard.",
+    "liens": [
+      "consensus",
+      "crdt",
+      "redis",
+      "raft"
+    ],
+    "quiz": {
+      "question": "Face à une coupure réseau, entre quoi le théorème CAP oblige-t-il à choisir ?",
+      "choix": [
+        "Vitesse et sécurité",
+        "Coût et performance",
+        "Chiffrement et compression",
+        "Cohérence et disponibilité"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "closure",
+    "titre": "Closure",
+    "type": "concept",
+    "rarete": "commune",
+    "annee": 1964,
+    "accroche": "Une fonction qui se souvient de l'endroit où elle est née.",
+    "definition": "Une closure (ou fermeture) est une fonction qui garde l'accès aux variables de son contexte de création, même après la fin de celui-ci.",
+    "utilite": "Elle sert à garder un état privé, à préparer des fonctions ou à écrire des gestionnaires d'événements.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "function creerCompteur() {\n  let n = 0; // invisible de l'extérieur\n  return () => ++n; // mais la fonction s'en souvient\n}\n\nconst a = creerCompteur();\nconst b = creerCompteur();\n\na(); a();\nconsole.log(a()); // 3\nconsole.log(b()); // 1 : chacun a son propre n"
+    },
+    "anecdote": "Le terme vient de Peter Landin, en 1964. Le langage Clojure y fait un clin d'œil dans son nom.",
+    "liens": [
+      "lambda-calcul",
+      "memoization",
+      "lisp"
+    ],
+    "quiz": {
+      "question": "Qu'est-ce qu'une closure ?",
+      "choix": [
+        "Une classe dont on ne peut pas hériter",
+        "Une fonction qui ne s'exécute qu'une fois",
+        "Une accolade qui ferme un bloc de code",
+        "Une fonction qui garde l'accès à son contexte de création"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "garbage-collector",
+    "titre": "Ramasse-miettes",
+    "type": "concept",
+    "rarete": "commune",
+    "annee": 1960,
+    "accroche": "Quelqu'un passe derrière vous et range la mémoire.",
+    "definition": "Le ramasse-miettes libère automatiquement la mémoire des objets que le programme ne peut plus atteindre.",
+    "utilite": "Java, Python, Go et JavaScript en ont un. Il supprime une grande partie des bugs mémoire, au prix de petites pauses.",
+    "exemple": {
+      "langage": "python",
+      "code": "import gc\n\nclass Noeud:\n    pass\n\n# Deux objets qui se référencent mutuellement\na, b = Noeud(), Noeud()\na.ami, b.ami = b, a\ndel a, b  # inaccessibles, mais le cycle subsiste\n\n# Le ramasse-miettes détecte le cycle\nprint(gc.collect() > 0)  # True : des objets ont été libérés"
+    },
+    "anecdote": "John McCarthy l'a décrit en 1960 pour Lisp. La mémoire coûtait alors une fortune, et il fallait la recycler.",
+    "liens": [
+      "lisp",
+      "rust",
+      "closure"
+    ],
+    "quiz": {
+      "question": "Quels objets un ramasse-miettes libère-t-il ?",
+      "choix": [
+        "Ceux que le développeur a commentés",
+        "Ceux que le programme ne peut plus atteindre",
+        "Ceux qui sont les plus volumineux",
+        "Ceux créés depuis plus d'une minute"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "memoization",
+    "titre": "Mémoïsation",
+    "type": "concept",
+    "rarete": "commune",
+    "annee": 1968,
+    "accroche": "Ne jamais résoudre deux fois le même problème.",
+    "definition": "La mémoïsation garde en mémoire les résultats d'une fonction pour les réutiliser quand les mêmes arguments reviennent.",
+    "utilite": "Elle accélère les calculs récursifs, les rendus d'interface et les appels coûteux dont le résultat ne change pas.",
+    "exemple": {
+      "langage": "python",
+      "code": "from functools import lru_cache\n\n@lru_cache(maxsize=None)  # retirez cette ligne, et attendez...\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(90))  # 2880067194370816120, instantané\n\n# Sans cache, il faudrait des milliards de milliards d'appels\nprint(fib.cache_info().currsize)  # 91 résultats gardés"
+    },
+    "anecdote": "Le mot s'écrit bien sans « r » : Donald Michie l'a forgé en 1968 à partir du latin « memorandum », ce qui doit être retenu.",
+    "liens": [
+      "closure",
+      "hash",
+      "lambda-calcul"
+    ],
+    "quiz": {
+      "question": "Pour quelle fonction la mémoïsation est-elle adaptée ?",
+      "choix": [
+        "Une fonction qui écrit dans un fichier",
+        "Une fonction dont le résultat ne dépend que des arguments",
+        "Une fonction qui renvoie l'heure actuelle",
+        "Une fonction qui tire un nombre au hasard"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "skip-list",
+    "titre": "Skip list",
+    "type": "concept",
+    "rarete": "epique",
+    "annee": 1990,
+    "accroche": "Trier à pile ou face. Et ça marche.",
+    "definition": "Une skip list est une liste chaînée avec des voies express : chaque élément monte aux étages supérieurs au hasard, ce qui permet de sauter vite.",
+    "utilite": "Redis l'utilise pour ses ensembles triés, parfaits pour un classement de joueurs. Elle est plus simple à coder qu'un arbre équilibré.",
+    "exemple": {
+      "langage": "python",
+      "code": "import random\n\ndef hauteur(maximum=16):\n    \"\"\"Pile ou face : 1 chance sur 2 de monter d'un étage.\"\"\"\n    h = 1\n    while random.random() < 0.5 and h < maximum:\n        h += 1\n    return h\n\n# Environ 1 élément sur 2 a une voie express, 1 sur 4 deux...\ntirages = [hauteur() for _ in range(10_000)]\nfor etage in range(1, 5):\n    print(etage, sum(t >= etage for t in tirages))"
+    },
+    "anecdote": "Son inventeur, William Pugh, la présentait comme une alternative aux arbres équilibrés qui remplace les règles strictes par des probabilités.",
+    "liens": [
+      "redis",
+      "bloom-filter",
+      "hash"
+    ],
+    "quiz": {
+      "question": "Comment une skip list décide-t-elle des étages d'un élément ?",
+      "choix": [
+        "Selon la taille de l'élément",
+        "Selon l'ordre alphabétique",
+        "Par un vote entre les éléments",
+        "Par tirage aléatoire"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "zero-knowledge",
+    "titre": "Preuve à divulgation nulle",
+    "type": "concept",
+    "rarete": "legendaire",
+    "annee": 1985,
+    "accroche": "Prouver que vous connaissez un secret, sans jamais le révéler.",
+    "definition": "Une preuve à divulgation nulle de connaissance convainc quelqu'un qu'une affirmation est vraie sans lui apprendre autre chose.",
+    "utilite": "Elle permet de prouver qu'on est majeur sans montrer sa date de naissance, ou de valider des transactions confidentielles.",
+    "exemple": {
+      "langage": "python",
+      "code": "import random\n# Protocole de Schnorr : prouver qu'on connaît x (petits nombres)\np, q, g = 23, 11, 2       # g engendre un groupe d'ordre q\nx = 7                     # le secret\ny = pow(g, x, p)          # publié par tout le monde\n\nr = random.randrange(q)\nt = pow(g, r, p)          # 1. engagement\nc = random.randrange(q)   # 2. défi du vérificateur\ns = (r + c * x) % q       # 3. réponse, qui masque x\n\n# Le vérificateur contrôle sans connaître x\nprint(pow(g, s, p) == t * pow(y, c, p) % p)  # True"
+    },
+    "anecdote": "On l'explique souvent avec une grotte en anneau fermée par une porte magique : ressortir du bon côté à chaque fois prouve qu'on connaît le mot de passe.",
+    "liens": [
+      "cryptographie-asymetrique",
+      "chiffrement-homomorphe",
+      "secret-shamir"
+    ],
+    "quiz": {
+      "question": "Que révèle une preuve à divulgation nulle au vérificateur ?",
+      "choix": [
+        "La moitié du secret",
+        "Le secret, mais chiffré",
+        "Seulement que l'affirmation est vraie",
+        "L'identité de tous les participants"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "chiffrement-homomorphe",
+    "titre": "Chiffrement homomorphe",
+    "type": "concept",
+    "rarete": "legendaire",
+    "annee": 2009,
+    "accroche": "Faire calculer vos données par quelqu'un qui ne peut pas les lire.",
+    "definition": "Le chiffrement homomorphe permet de faire des calculs directement sur des données chiffrées. Le résultat, une fois déchiffré, est correct.",
+    "utilite": "Un hôpital pourrait faire analyser des dossiers par un service externe sans jamais les lui dévoiler. Le coût de calcul reste élevé.",
+    "exemple": {
+      "langage": "python",
+      "code": "# RSA « brut » est homomorphe pour la multiplication\n# (petits nombres, à ne jamais utiliser en vrai !)\nn, e, d = 3233, 17, 2753\n\ndef chiffrer(m): return pow(m, e, n)\ndef dechiffrer(c): return pow(c, d, n)\n\n# Le serveur multiplie sans rien connaître\nc = chiffrer(6) * chiffrer(7) % n\n\nprint(dechiffrer(c))  # 42"
+    },
+    "anecdote": "Posé dès 1978, le problème du calcul arbitraire sur données chiffrées a résisté trente ans, jusqu'à la thèse de Craig Gentry en 2009.",
+    "liens": [
+      "cryptographie-asymetrique",
+      "zero-knowledge",
+      "secret-shamir"
+    ],
+    "quiz": {
+      "question": "Que permet le chiffrement homomorphe ?",
+      "choix": [
+        "Chiffrer deux fois plus vite",
+        "Se passer totalement de clé",
+        "Calculer sur des données sans les déchiffrer",
+        "Retrouver un mot de passe oublié"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "modele-acteur",
+    "titre": "Modèle acteur",
+    "type": "concept",
+    "rarete": "rare",
+    "annee": 1973,
+    "accroche": "Pas de mémoire partagée, pas de verrous : seulement du courrier.",
+    "definition": "Dans le modèle acteur, chaque acteur possède son propre état, traite ses messages un par un et communique uniquement par messages.",
+    "utilite": "Erlang, Elixir et Akka s'en servent pour gérer des milliers de conversations, de parties ou d'appareils en même temps.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "function acteur(etat, traiter) {\n  const boite = [];\n  let occupe = false;\n  return async function envoyer(message) {\n    boite.push(message);\n    if (occupe) return;       // un seul message à la fois\n    occupe = true;\n    while (boite.length) etat = await traiter(etat, boite.shift());\n    occupe = false;\n  };\n}\n\nconst compte = acteur(0, (n, m) => (console.log(n + m), n + m));\ncompte(5); compte(10); // 5 puis 15, jamais de mélange"
+    },
+    "anecdote": "Carl Hewitt et ses collègues l'ont proposé en 1973, en s'inspirant notamment de la physique et de Smalltalk.",
+    "liens": [
+      "erlang",
+      "elixir",
+      "smalltalk",
+      "web-workers"
+    ],
+    "quiz": {
+      "question": "Comment deux acteurs échangent-ils des informations ?",
+      "choix": [
+        "En s'envoyant des messages",
+        "En fusionnant leurs états",
+        "En modifiant une variable globale",
+        "En partageant un verrou"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "virgule-flottante",
+    "titre": "Virgule flottante",
+    "type": "concept",
+    "rarete": "commune",
+    "annee": 1985,
+    "accroche": "0,1 + 0,2 ne font pas 0,3. Et ce n'est pas un bug.",
+    "definition": "Les nombres à virgule flottante représentent les réels en binaire avec une précision limitée. Certains décimaux, comme 0,1, n'ont pas d'écriture exacte.",
+    "utilite": "Il faut le savoir pour comparer des résultats et, surtout, ne jamais compter de l'argent avec ce type de nombre.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "console.log(0.1 + 0.2);         // 0.30000000000000004\nconsole.log(0.1 + 0.2 === 0.3); // false\n\n// On compare avec une tolérance\nconst proches = (a, b) => Math.abs(a - b) < 1e-9;\nconsole.log(proches(0.1 + 0.2, 0.3)); // true\n\n// Pour l'argent : compter en centimes entiers\nconsole.log((10 + 20) / 100); // 0.3"
+    },
+    "anecdote": "La norme IEEE 754, portée par William Kahan, a mis fin en 1985 au chaos : avant elle, un même calcul variait selon la marque de l'ordinateur.",
+    "liens": [
+      "racine-carree-inverse",
+      "ariane-5",
+      "julia"
+    ],
+    "quiz": {
+      "question": "Pourquoi 0.1 + 0.2 diffère-t-il de 0.3 en JavaScript ?",
+      "choix": [
+        "Le navigateur contient un bug connu",
+        "JavaScript arrondit toujours à l'entier",
+        "0,1 et 0,2 n'ont pas d'écriture binaire exacte",
+        "L'addition n'est pas une opération fiable"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "unicode",
+    "titre": "Unicode",
+    "type": "concept",
+    "rarete": "commune",
+    "annee": 1991,
+    "accroche": "Un seul catalogue pour l'arabe, le chinois, les maths et les émojis.",
+    "definition": "Unicode attribue un numéro unique à chaque caractère de toutes les écritures. UTF-8 est la façon la plus courante de stocker ces numéros en octets.",
+    "utilite": "Il évite les « Ã© » à la place des « é » et permet de mélanger toutes les langues dans un même texte.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "console.log(\"é\".codePointAt(0).toString(16)); // e9\n\n// En UTF-8, la taille dépend du caractère\nconst octets = (s) => new TextEncoder().encode(s).length;\nconsole.log(octets(\"a\"), octets(\"é\"), octets(\"🦊\")); // 1 2 4\n\n// Un émoji peut en cacher plusieurs, collés ensemble\nconsole.log([...\"👩‍💻\"].length); // 3 : femme + liant + ordinateur"
+    },
+    "anecdote": "Ken Thompson et Rob Pike ont conçu UTF-8 un soir de 1992, sur un set de table dans un restaurant du New Jersey.",
+    "liens": [
+      "whitespace",
+      "apl",
+      "hello-world"
+    ],
+    "quiz": {
+      "question": "Quelle est la différence entre Unicode et UTF-8 ?",
+      "choix": [
+        "Unicode est réservé aux émojis",
+        "UTF-8 est l'ancien nom d'Unicode",
+        "Unicode numérote les caractères, UTF-8 les code en octets",
+        "UTF-8 ne gère que les lettres latines"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "quine",
+    "titre": "Quine",
+    "type": "concept",
+    "rarete": "epique",
+    "annee": 1979,
+    "accroche": "Un programme dont la seule sortie est... lui-même.",
+    "definition": "Un quine est un programme qui affiche exactement son propre code source, sans lire de fichier ni recevoir d'entrée.",
+    "utilite": "C'est un jeu d'esprit, mais il éclaire une vraie question de sécurité : un compilateur peut cacher du code qui se recopie tout seul.",
+    "exemple": {
+      "langage": "python",
+      "code": "# Ce programme affiche son propre code\ns = '# Ce programme affiche son propre code\\ns = %r\\nprint(s %% s)'\nprint(s % s)"
+    },
+    "anecdote": "Douglas Hofstadter l'a nommé d'après le philosophe Willard Van Orman Quine dans son livre « Gödel, Escher, Bach ».",
+    "liens": [
+      "malbolge",
+      "lambda-calcul",
+      "porte-derobee-xz"
+    ],
+    "quiz": {
+      "question": "Que fait un quine ?",
+      "choix": [
+        "Il affiche son propre code source",
+        "Il calcule les décimales de pi",
+        "Il devine le nombre choisi par l'utilisateur",
+        "Il se supprime après exécution"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "secret-shamir",
+    "titre": "Partage de secret de Shamir",
+    "type": "concept",
+    "rarete": "legendaire",
+    "annee": 1979,
+    "accroche": "Un coffre à cinq clés, dont trois quelconques suffisent.",
+    "definition": "Cette méthode découpe un secret en plusieurs parts. Un nombre minimal de parts le reconstitue ; avec une de moins, on n'apprend rien du tout.",
+    "utilite": "Elle protège des clés maîtresses d'entreprise : aucun employé seul ne peut les utiliser, et perdre une part n'est pas grave.",
+    "exemple": {
+      "langage": "python",
+      "code": "import random\nP = 2**61 - 1                      # un grand nombre premier\nsecret = 1234\na = random.randrange(P)\npart = lambda x: (x, (secret + a * x) % P)  # une droite\n\n# 3 parts distribuées, 2 suffisent pour retrouver la droite\n(x1, y1), (x2, y2) = part(1), part(3)\npente = (y2 - y1) * pow(x2 - x1, -1, P) % P\n\n# Le secret est la valeur de la droite en x = 0\nprint((y1 - pente * x1) % P)       # 1234"
+    },
+    "anecdote": "Adi Shamir est aussi le « S » de RSA. Son article, « How to Share a Secret », tient en deux pages.",
+    "liens": [
+      "cryptographie-asymetrique",
+      "zero-knowledge",
+      "chiffrement-homomorphe"
+    ],
+    "quiz": {
+      "question": "Avec un partage « 3 parts sur 5 », que sait-on avec 2 parts ?",
+      "choix": [
+        "Le secret complet, mais chiffré",
+        "La longueur et le début du secret",
+        "Les deux tiers du secret",
+        "Rien du secret"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "hyperloglog",
+    "titre": "HyperLogLog",
+    "type": "concept",
+    "rarete": "legendaire",
+    "annee": 2007,
+    "accroche": "Compter un milliard de visiteurs avec quelques kilo-octets.",
+    "definition": "HyperLogLog estime le nombre d'éléments distincts d'un flux immense, avec une mémoire minuscule et une petite erreur.",
+    "utilite": "Il compte les visiteurs uniques d'un site ou les requêtes différentes d'un moteur de recherche. Redis le fait avec 12 Ko et environ 1 % d'erreur.",
+    "exemple": {
+      "langage": "python",
+      "code": "from hashlib import sha256\n\n# Idée de base : un hash finissant par k zéros est rare\n# (1 chance sur 2^k). En voir un suggère environ 2^k éléments.\ndef zeros_finaux(mot):\n    n = int.from_bytes(sha256(mot.encode()).digest())\n    return (n & -n).bit_length() - 1\n\nrecord = max(zeros_finaux(f\"visiteur{i}\") for i in range(10_000))\nprint(2 ** record)  # une estimation très grossière\n# HyperLogLog affine en moyennant des milliers de records"
+    },
+    "anecdote": "C'est l'œuvre du Français Philippe Flajolet et de son équipe. Dans Redis, ses commandes commencent par PF en son honneur.",
+    "liens": [
+      "bloom-filter",
+      "redis",
+      "hash"
+    ],
+    "quiz": {
+      "question": "Que calcule HyperLogLog ?",
+      "choix": [
+        "Le logarithme exact d'un grand nombre",
+        "Une estimation du nombre d'éléments distincts",
+        "Le temps de réponse moyen d'un serveur",
+        "Le mot le plus fréquent d'un texte"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "jeu-de-la-vie",
+    "titre": "Jeu de la vie",
+    "type": "concept",
+    "rarete": "rare",
+    "annee": 1970,
+    "accroche": "Trois règles, zéro joueur, et un univers entier qui apparaît.",
+    "definition": "Le jeu de la vie est un automate cellulaire : une grille de cellules qui naissent, survivent ou meurent selon leur nombre de voisines.",
+    "utilite": "Il montre comment des règles simples créent des comportements complexes. C'est aussi un exercice de programmation classique.",
+    "exemple": {
+      "langage": "python",
+      "code": "from collections import Counter\n\ndef generation(vivantes):\n    # Compte les voisines de chaque case touchée\n    voisines = Counter((x + dx, y + dy) for x, y in vivantes\n        for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy)\n    # 3 voisines : naissance ; 2 ou 3 : survie\n    return {c for c, n in voisines.items()\n            if n == 3 or (n == 2 and c in vivantes)}\n\nligne = {(0, 1), (1, 1), (2, 1)}       # le « clignotant »\nprint(generation(ligne))               # devenu vertical\nprint(generation(generation(ligne)) == ligne)  # True"
+    },
+    "anecdote": "Il est Turing-complet : des passionnés y ont construit des ordinateurs, et même un jeu de la vie à l'intérieur du jeu de la vie.",
+    "liens": [
+      "probleme-arret",
+      "canvas",
+      "brainfuck"
+    ],
+    "quiz": {
+      "question": "Dans le jeu de la vie, quand une cellule morte naît-elle ?",
+      "choix": [
+        "Quand elle a exactement 3 voisines vivantes",
+        "Quand elle a 4 voisines vivantes ou plus",
+        "Quand elle n'a aucune voisine vivante",
+        "Quand elle a exactement 2 voisines vivantes"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "cryptographie-asymetrique",
+    "titre": "Cryptographie asymétrique",
+    "type": "concept",
+    "rarete": "commune",
+    "annee": 1976,
+    "accroche": "Publiez votre cadenas, gardez la clé.",
+    "definition": "Chaque personne a deux clés liées : une publique, que tout le monde peut utiliser pour chiffrer, et une privée, seule capable de déchiffrer.",
+    "utilite": "Elle sécurise les sites en HTTPS, les connexions SSH, les messageries et les signatures électroniques.",
+    "exemple": {
+      "langage": "python",
+      "code": "# Échange de Diffie-Hellman (petits nombres pour l'exemple)\np, g = 23, 5         # connus de tous\n\nalice, bob = 6, 15   # secrets, jamais envoyés\nA = pow(g, alice, p) # envoyé en clair : 8\nB = pow(g, bob, p)   # envoyé en clair : 19\n\n# Chacun calcule la même clé de son côté\nprint(pow(B, alice, p))  # 2\nprint(pow(A, bob, p))    # 2"
+    },
+    "anecdote": "Des chercheurs britanniques du GCHQ avaient trouvé l'idée avant Diffie et Hellman, mais elle est restée secrète jusqu'en 1997.",
+    "liens": [
+      "ssh",
+      "zero-knowledge",
+      "chiffrement-homomorphe",
+      "tor"
+    ],
+    "quiz": {
+      "question": "Avec quelle clé Bob déchiffre-t-il un message chiffré pour lui ?",
+      "choix": [
+        "Avec sa clé privée",
+        "Avec la clé publique d'Alice",
+        "Avec sa clé publique",
+        "Avec la clé privée d'Alice"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "transformer",
+    "titre": "Transformer",
+    "type": "concept",
+    "rarete": "rare",
+    "annee": 2017,
+    "accroche": "Huit chercheurs, un titre inspiré des Beatles, et l'IA a basculé.",
+    "definition": "Le Transformer est une architecture de réseau de neurones où chaque mot pondère l'importance de tous les autres grâce à l'« attention ».",
+    "utilite": "Il est au cœur des grands modèles de langage, de la traduction automatique et de beaucoup de modèles d'image et de son.",
+    "exemple": {
+      "langage": "python",
+      "code": "import math\n\ndef softmax(v):\n    e = [math.exp(x) for x in v]\n    return [x / sum(e) for x in e]\n\n# Question posée par « il », et étiquette de chaque mot\nquestion = [1.0, 0.0]\ncles = {\"chat\": [2.0, 0.1], \"dort\": [0.1, 1.0], \"tapis\": [1.0, 0.5]}\n\n# Attention : ressemblance entre la question et chaque clé\nscores = [sum(a * b for a, b in zip(question, c)) for c in cles.values()]\nprint(dict(zip(cles, (round(p, 2) for p in softmax(scores)))))\n# {'chat': 0.66, 'dort': 0.1, 'tapis': 0.24} -> « il » = chat"
+    },
+    "anecdote": "L'article s'intitule « Attention Is All You Need », un clin d'œil à « All You Need Is Love ». Le T de GPT, c'est lui.",
+    "liens": [
+      "webgpu",
+      "julia",
+      "hash"
+    ],
+    "quiz": {
+      "question": "Que calcule le mécanisme d'attention ?",
+      "choix": [
+        "Le nombre de fautes d'orthographe du texte",
+        "La vitesse de lecture de l'utilisateur",
+        "L'importance relative des autres mots pour chaque mot",
+        "La traduction mot à mot d'une phrase"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "nix",
+    "titre": "Nix",
+    "type": "outil",
+    "rarete": "epique",
+    "annee": 2003,
+    "accroche": "« Ça marche sur ma machine » devient « ça marche sur toutes ».",
+    "definition": "Nix est un gestionnaire de paquets où chaque version est isolée dans son propre dossier, identifié par une empreinte de tout ce qui a servi à la construire.",
+    "utilite": "Une équipe partage un fichier décrivant ses outils, et chacun obtient le même environnement. On peut aussi revenir en arrière après une mise à jour ratée.",
+    "exemple": {
+      "langage": "nix",
+      "code": "# shell.nix : l'environnement du projet\n{ pkgs ? import <nixpkgs> {} }:\n\npkgs.mkShell {\n  # Disponibles ici, sans rien installer globalement\n  packages = [\n    pkgs.python3\n    pkgs.jq\n  ];\n}\n# On entre dedans avec la commande : nix-shell"
+    },
+    "anecdote": "Nix vient des travaux de thèse d'Eelco Dolstra à Utrecht. Un système Linux complet, NixOS, est construit sur le même principe.",
+    "liens": [
+      "docker",
+      "hash",
+      "make",
+      "haskell"
+    ],
+    "quiz": {
+      "question": "Comment Nix évite-t-il les conflits de versions ?",
+      "choix": [
+        "Les paquets sont téléchargés à chaque usage",
+        "L'utilisateur résout les conflits à la main",
+        "Chaque paquet a son propre dossier isolé",
+        "Une seule version est autorisée par machine"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "git",
+    "titre": "Git",
+    "type": "outil",
+    "rarete": "commune",
+    "annee": 2005,
+    "accroche": "Écrit en quelques jours, par colère, et devenu indispensable.",
+    "definition": "Git est un gestionnaire de versions distribué : chaque copie d'un projet contient tout son historique.",
+    "utilite": "Il permet de travailler à plusieurs, d'essayer des idées dans des branches et de retrouver quand un bug est apparu.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Quel commit a introduit le bug ? Recherche dichotomique\ngit bisect start\ngit bisect bad            # la version actuelle est cassée\ngit bisect good v1.0      # celle-ci marchait\n\n# Git propose un commit à tester : on répond good ou bad.\n# Pour 1000 commits, environ 10 essais suffisent.\n\ngit bisect reset          # on revient au point de départ"
+    },
+    "anecdote": "Linus Torvalds l'a créé quand le noyau Linux a perdu l'usage gratuit de BitKeeper, son outil précédent. Quelques jours plus tard, Git gérait déjà son propre code.",
+    "liens": [
+      "merkle-tree",
+      "hash",
+      "event-sourcing"
+    ],
+    "quiz": {
+      "question": "À quoi sert « git bisect » ?",
+      "choix": [
+        "À trouver le commit qui a introduit un bug",
+        "À supprimer la moitié de l'historique",
+        "À couper un fichier en deux",
+        "À fusionner deux branches"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "jq",
+    "titre": "jq",
+    "type": "outil",
+    "rarete": "commune",
+    "annee": 2012,
+    "accroche": "Le couteau suisse du JSON, dans votre terminal.",
+    "definition": "jq est un outil en ligne de commande qui filtre, transforme et met en forme des données JSON.",
+    "utilite": "Il extrait un champ d'une réponse d'API ou reformate un export en une ligne, sans écrire de script.",
+    "exemple": {
+      "langage": "bash",
+      "code": "echo '[{\"nom\":\"Zig\",\"annee\":2016},{\"nom\":\"Lisp\",\"annee\":1958}]' |\n  jq -r '.[]                     # chaque élément\n         | select(.annee < 2000) # on filtre\n         | .nom'                 # on garde un champ\n# affiche : Lisp"
+    },
+    "anecdote": "Son langage de filtres est un vrai langage fonctionnel. Des passionnés y ont même écrit un interpréteur Brainfuck.",
+    "liens": [
+      "awk",
+      "rest",
+      "ripgrep"
+    ],
+    "quiz": {
+      "question": "Que traite principalement jq ?",
+      "choix": [
+        "Des données JSON",
+        "Des fichiers jQuery",
+        "Des images JPEG",
+        "Des requêtes SQL"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "ripgrep",
+    "titre": "ripgrep",
+    "type": "outil",
+    "rarete": "commune",
+    "annee": 2016,
+    "accroche": "Chercher un mot dans un projet entier, le temps de cligner des yeux.",
+    "definition": "ripgrep (commande rg) cherche un motif dans tous les fichiers d'un dossier, très vite, en ignorant ce que .gitignore exclut.",
+    "utilite": "Il retrouve où une fonction est utilisée dans un gros projet. La recherche globale de VS Code s'appuie sur lui.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Chercher partout, avec numéros de ligne\nrg \"TODO\"\n\n# Seulement dans les fichiers Python, avec 2 lignes de contexte\nrg -t py -C 2 \"def main\"\n\n# Uniquement les noms des fichiers concernés\nrg -l \"localhost\"\n\n# Inclure aussi les fichiers cachés et ignorés\nrg -uu \"mot_de_passe\""
+    },
+    "anecdote": "Son auteur, Andrew Gallant, a publié un long article détaillant pourquoi il est rapide. « rip » évoque l'idée de déchirer le texte à toute vitesse.",
+    "liens": [
+      "rust",
+      "awk",
+      "git"
+    ],
+    "quiz": {
+      "question": "Par défaut, quels fichiers ripgrep ignore-t-il ?",
+      "choix": [
+        "Ceux modifiés dans la journée",
+        "Ceux écrits en majuscules",
+        "Ceux exclus par .gitignore",
+        "Ceux de plus de 100 lignes"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "tmux",
+    "titre": "tmux",
+    "type": "outil",
+    "rarete": "commune",
+    "annee": 2007,
+    "accroche": "Fermez votre ordinateur : votre terminal, lui, continue.",
+    "definition": "tmux est un multiplexeur de terminal : il garde des sessions ouvertes en arrière-plan et divise l'écran en plusieurs panneaux.",
+    "utilite": "Sur un serveur distant, une tâche longue survit à la coupure de la connexion. On s'y rattache plus tard, d'un autre appareil.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Créer une session nommée\ntmux new -s deploiement\n\n# Dans tmux, le préfixe est Ctrl+b, puis :\n#   %   couper l'écran verticalement\n#   \"   couper l'écran horizontalement\n#   d   se détacher (tout continue de tourner)\n\n# Revenir plus tard, même après une déconnexion\ntmux attach -t deploiement"
+    },
+    "anecdote": "Deux personnes rattachées à la même session voient le même écran : c'est du pair programming à distance, sans aucun logiciel de visio.",
+    "liens": [
+      "ssh",
+      "posix",
+      "ripgrep"
+    ],
+    "quiz": {
+      "question": "Que se passe-t-il quand on se détache d'une session tmux ?",
+      "choix": [
+        "Les programmes sont mis en pause",
+        "Les programmes continuent de tourner",
+        "Le serveur redémarre",
+        "L'historique est envoyé par courriel"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "docker",
+    "titre": "Docker",
+    "type": "outil",
+    "rarete": "commune",
+    "annee": 2013,
+    "accroche": "L'application et tout son petit monde, dans une seule boîte.",
+    "definition": "Docker emballe une application avec ses dépendances dans une image, que l'on exécute dans un conteneur isolé.",
+    "utilite": "La même image tourne sur l'ordinateur du développeur, dans les tests et en production, sans surprise d'installation.",
+    "exemple": {
+      "langage": "dockerfile",
+      "code": "# On part d'une image légère avec Python\nFROM python:3.13-slim\nWORKDIR /app\n\n# Dépendances d'abord : cette étape reste en cache\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\n# Le code ensuite, car il change plus souvent\nCOPY . .\nCMD [\"python\", \"app.py\"]"
+    },
+    "anecdote": "Docker a été montré au public lors d'une courte présentation de cinq minutes à la conférence PyCon 2013, par le Franco-Américain Solomon Hykes.",
+    "liens": [
+      "nix",
+      "qemu",
+      "make"
+    ],
+    "quiz": {
+      "question": "Quelle différence entre un conteneur et une machine virtuelle ?",
+      "choix": [
+        "Le conteneur partage le noyau du système hôte",
+        "Le conteneur nécessite un processeur spécial",
+        "Le conteneur contient toujours une interface graphique",
+        "La machine virtuelle ne peut pas exécuter Linux"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "sqlite",
+    "titre": "SQLite",
+    "type": "outil",
+    "rarete": "commune",
+    "annee": 2000,
+    "accroche": "La base de données la plus déployée au monde est dans votre poche.",
+    "definition": "SQLite est une base de données SQL complète, sans serveur, qui tient dans une petite bibliothèque et stocke tout dans un seul fichier.",
+    "utilite": "Téléphones, navigateurs et applications de bureau l'utilisent en continu. Elle suffit aussi à beaucoup de sites web.",
+    "exemple": {
+      "langage": "python",
+      "code": "import sqlite3\n\nbase = sqlite3.connect(\":memory:\")  # ou un nom de fichier\nbase.execute(\"CREATE TABLE notes (texte TEXT)\")\n\n# Le ? protège contre les injections SQL\nbase.execute(\"INSERT INTO notes VALUES (?)\", (\"Salut l'ami\",))\n\nfor (texte,) in base.execute(\"SELECT texte FROM notes\"):\n    print(texte)  # Salut l'ami"
+    },
+    "anecdote": "Richard Hipp l'a imaginée en travaillant sur un logiciel pour un navire de la marine américaine. Son code compte bien plus de lignes de tests que de lignes utiles.",
+    "liens": [
+      "sql",
+      "duckdb",
+      "indexeddb"
+    ],
+    "quiz": {
+      "question": "Où SQLite stocke-t-elle les données ?",
+      "choix": [
+        "Sur un serveur dédié",
+        "Dans le registre de Windows",
+        "Dans un simple fichier",
+        "Dans le cloud de son éditeur"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "duckdb",
+    "titre": "DuckDB",
+    "type": "outil",
+    "rarete": "rare",
+    "annee": 2019,
+    "accroche": "Analyser un gros fichier CSV sans serveur, sans import, sans attendre.",
+    "definition": "DuckDB est une base de données analytique embarquée : comme SQLite, elle tourne dans votre programme, mais elle est optimisée pour les gros calculs.",
+    "utilite": "Un analyste interroge directement des fichiers CSV ou Parquet en SQL, sur son portable, là où un tableur abandonnerait.",
+    "exemple": {
+      "langage": "sql",
+      "code": "-- On interroge le fichier comme si c'était une table\nSELECT ville,\n       COUNT(*)            AS ventes,\n       ROUND(AVG(prix), 2) AS prix_moyen\nFROM 'ventes.csv'     -- colonnes et types devinés\nGROUP BY ALL          -- raccourci propre à DuckDB\nORDER BY ventes DESC\nLIMIT 5;"
+    },
+    "anecdote": "Elle vient du CWI d'Amsterdam, l'institut où Python est né. Son nom vient de Wilbur, le canard qu'avait l'un des créateurs.",
+    "liens": [
+      "sqlite",
+      "sql",
+      "io-uring"
+    ],
+    "quiz": {
+      "question": "Pour quel usage DuckDB est-elle optimisée ?",
+      "choix": [
+        "L'affichage de cartes géographiques",
+        "Le stockage de mots de passe",
+        "L'analyse de gros volumes de données",
+        "La messagerie instantanée"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "ffmpeg",
+    "titre": "FFmpeg",
+    "type": "outil",
+    "rarete": "commune",
+    "annee": 2000,
+    "accroche": "Presque toutes les vidéos que vous regardez sont passées par lui.",
+    "definition": "FFmpeg est un ensemble d'outils en ligne de commande pour convertir, couper, assembler et diffuser de l'audio et de la vidéo.",
+    "utilite": "Il tourne dans les coulisses de plateformes vidéo, de lecteurs comme VLC et de nombreux logiciels de montage.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Convertir : les formats sont devinés par l'extension\nffmpeg -i film.mov film.mp4\n\n# Extraire 10 secondes à partir de 1 min 30, sans réencoder\nffmpeg -ss 00:01:30 -i film.mp4 -t 10 -c copy extrait.mp4\n\n# Garder seulement le son\nffmpeg -i film.mp4 -vn son.mp3\n\n# Réduire à 720 pixels de haut\nffmpeg -i film.mp4 -vf \"scale=-2:720\" petit.mp4"
+    },
+    "anecdote": "Il a été lancé par le Français Fabrice Bellard, à qui l'on doit aussi QEMU et un record de calcul des décimales de pi sur un simple PC.",
+    "liens": [
+      "qemu",
+      "web-audio",
+      "webrtc"
+    ],
+    "quiz": {
+      "question": "Que fait l'option « -c copy » de FFmpeg ?",
+      "choix": [
+        "Elle recopie les flux sans les réencoder",
+        "Elle active une protection anticopie",
+        "Elle duplique le fichier d'origine",
+        "Elle copie la vidéo dans le presse-papiers"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "ebpf",
+    "titre": "eBPF",
+    "type": "outil",
+    "rarete": "legendaire",
+    "annee": 2014,
+    "accroche": "Glisser du code dans le noyau Linux, sans le recompiler ni le casser.",
+    "definition": "eBPF permet d'exécuter de petits programmes dans le noyau Linux. Un vérificateur contrôle d'abord qu'ils sont sûrs et qu'ils se terminent.",
+    "utilite": "Il sert à observer les performances d'un serveur en production, à filtrer le réseau et à détecter des intrusions.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Avec bpftrace, en administrateur :\n# qui ouvre quels fichiers, en direct ?\nsudo bpftrace -e '\n  tracepoint:syscalls:sys_enter_openat {\n    printf(\"%s -> %s\\n\", comm, str(args.filename));\n  }'\n\n# Compter les appels système par programme\nsudo bpftrace -e '\n  tracepoint:raw_syscalls:sys_enter { @[comm] = count(); }'"
+    },
+    "anecdote": "Il descend de BPF, le « Berkeley Packet Filter » de 1992, conçu pour capturer des paquets. Il fait aujourd'hui tellement plus que le sigle n'a plus vraiment de sens.",
+    "liens": [
+      "io-uring",
+      "wireshark",
+      "probleme-arret"
+    ],
+    "quiz": {
+      "question": "Qu'est-ce qui empêche un programme eBPF de bloquer le noyau ?",
+      "choix": [
+        "Un administrateur le relit à la main",
+        "Il ne s'exécute que la nuit",
+        "Un vérificateur l'analyse avant l'exécution",
+        "Il tourne sur un autre ordinateur"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "wireshark",
+    "titre": "Wireshark",
+    "type": "outil",
+    "rarete": "commune",
+    "annee": 1998,
+    "accroche": "Des lunettes à rayons X pour votre réseau.",
+    "definition": "Wireshark capture les paquets qui circulent sur un réseau et les décode, protocole par protocole, pour les rendre lisibles.",
+    "utilite": "Il aide à comprendre pourquoi une connexion est lente ou échoue, et c'est le meilleur moyen de voir vraiment comment marche un protocole.",
+    "exemple": {
+      "langage": "text",
+      "code": "# Filtres d'affichage à taper dans la barre du haut\n\ndns                      les requêtes de noms\nip.addr == 192.168.1.10  une machine précise\ntcp.port == 443          le trafic HTTPS\nhttp.request             les requêtes HTTP en clair\ntcp.flags.syn == 1 && tcp.flags.ack == 0\n                         les débuts de connexion TCP"
+    },
+    "anecdote": "Il s'appelait Ethereal. Son créateur, Gerald Combs, a dû le rebaptiser en 2006 en changeant d'employeur, car il n'avait pas les droits sur la marque.",
+    "liens": [
+      "tcp",
+      "dns",
+      "ebpf"
+    ],
+    "quiz": {
+      "question": "Que montre Wireshark ?",
+      "choix": [
+        "Le code source des sites visités",
+        "La température des composants",
+        "Le contenu des paquets réseau capturés",
+        "Les fichiers cachés du disque"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "make",
+    "titre": "Make",
+    "type": "outil",
+    "rarete": "commune",
+    "annee": 1976,
+    "accroche": "Il a presque 50 ans et sait toujours ce qu'il reste à faire.",
+    "definition": "Make exécute les étapes de construction d'un projet en comparant les dates des fichiers : il ne refait que ce qui a changé.",
+    "utilite": "Compiler du C, mais aussi générer un PDF ou donner des raccourcis à un projet (make test, make deploy).",
+    "exemple": {
+      "langage": "makefile",
+      "code": "# cible : dépendances\n#     commande (indentée par une tabulation !)\n\nprogramme: main.o outils.o\n\tcc -o programme main.o outils.o\n\n# Règle générale : tout .o vient du .c du même nom\n%.o: %.c\n\tcc -c $< -o $@\n\n.PHONY: clean   # « clean » n'est pas un fichier\nclean:\n\trm -f *.o programme"
+    },
+    "anecdote": "Stuart Feldman a gardé la tabulation obligatoire, pourtant détestée, car l'outil avait déjà une douzaine d'utilisateurs et il ne voulait pas les gêner.",
+    "liens": [
+      "nix",
+      "posix",
+      "loi-hyrum"
+    ],
+    "quiz": {
+      "question": "Comment Make décide-t-il de reconstruire un fichier ?",
+      "choix": [
+        "En lisant l'historique Git",
+        "En demandant à l'utilisateur",
+        "En reconstruisant toujours tout",
+        "En comparant les dates de modification"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "redis",
+    "titre": "Redis",
+    "type": "outil",
+    "rarete": "commune",
+    "annee": 2009,
+    "accroche": "Toute une base de données qui vit en mémoire vive.",
+    "definition": "Redis est un serveur de structures de données en mémoire : textes, listes, ensembles, classements, avec des temps de réponse très courts.",
+    "utilite": "On l'emploie comme cache, file d'attente, stockage de sessions ou classement de joueurs.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Un cache qui expire tout seul après 60 secondes\nredis-cli SET meteo:paris \"12 degres\" EX 60\nredis-cli GET meteo:paris\n\n# Un classement, toujours trié\nredis-cli ZADD scores 1500 ada 1800 linus\nredis-cli ZREVRANGE scores 0 2 WITHSCORES\n\n# Un compteur sans risque d'accès simultanés\nredis-cli INCR visites"
+    },
+    "anecdote": "Salvatore Sanfilippo l'a écrit pour sa start-up d'analyse web en temps réel, car les bases classiques ne suivaient pas. Redis vient de « REmote DIctionary Server ».",
+    "liens": [
+      "skip-list",
+      "hyperloglog",
+      "lua",
+      "theoreme-cap"
+    ],
+    "quiz": {
+      "question": "Pourquoi Redis répond-il si vite ?",
+      "choix": [
+        "Il utilise toujours la carte graphique",
+        "Les données sont triées par ordre alphabétique",
+        "Il n'accepte qu'une requête par seconde",
+        "Les données sont gardées en mémoire vive"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "tla-plus",
+    "titre": "TLA+",
+    "type": "outil",
+    "rarete": "legendaire",
+    "annee": 1999,
+    "accroche": "Trouver le bug avant d'avoir écrit la première ligne de code.",
+    "definition": "TLA+ est un langage de spécification : on décrit le comportement d'un système, et un outil explore ses états possibles pour y chercher une faille.",
+    "utilite": "Amazon l'a utilisé sur des services comme S3 et DynamoDB, et y a trouvé des bugs subtils qu'aucun test n'avait révélés.",
+    "exemple": {
+      "langage": "tla",
+      "code": "---- MODULE Verrou ----\nVARIABLE actifs            \\* qui est en section critique\nInit == actifs = {}\n\n\\* p entre seulement si la place est libre\nEntrer(p) == actifs = {} /\\ actifs' = {p}\nSortir(p) == p \\in actifs /\\ actifs' = actifs \\ {p}\nNext == \\E p \\in {\"A\", \"B\"} : Entrer(p) \\/ Sortir(p)\n\n\\* La propriété à vérifier dans tous les états :\n\\* jamais les deux en même temps\nExclusion == actifs # {\"A\", \"B\"}\n===="
+    },
+    "anecdote": "Il est l'œuvre de Leslie Lamport, aussi créateur de LaTeX et prix Turing 2013.",
+    "liens": [
+      "consensus",
+      "raft",
+      "probleme-arret",
+      "prolog"
+    ],
+    "quiz": {
+      "question": "À quoi sert TLA+ ?",
+      "choix": [
+        "À mettre en page des articles scientifiques",
+        "À compiler du code plus rapidement",
+        "À chiffrer les connexions réseau",
+        "À vérifier la conception d'un système avant de le coder"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "qemu",
+    "titre": "QEMU",
+    "type": "outil",
+    "rarete": "rare",
+    "annee": 2003,
+    "accroche": "Faire croire à un système qu'il tourne sur une autre machine.",
+    "definition": "QEMU émule des ordinateurs complets : il traduit les instructions d'un processeur vers un autre, et simule disques, réseau et écran.",
+    "utilite": "On teste un système ARM depuis un PC, on débogue un noyau sans risque, et on fait tourner des machines virtuelles avec KVM.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Créer un disque virtuel de 10 Go (il grossit à l'usage)\nqemu-img create -f qcow2 disque.qcow2 10G\n\n# Démarrer un PC virtuel avec 2 Go de mémoire\n# et une image d'installation dans le lecteur\nqemu-system-x86_64 \\\n  -m 2G \\\n  -drive file=disque.qcow2,format=qcow2 \\\n  -cdrom installation.iso \\\n  -boot d"
+    },
+    "anecdote": "Son auteur, Fabrice Bellard, a aussi écrit un émulateur de PC en JavaScript, capable de démarrer Linux dans un navigateur dès 2011.",
+    "liens": [
+      "ffmpeg",
+      "docker",
+      "ghidra"
+    ],
+    "quiz": {
+      "question": "Que peut faire QEMU qu'un conteneur ne fait pas ?",
+      "choix": [
+        "Démarrer en moins d'une seconde",
+        "Partager le noyau de l'hôte",
+        "Émuler un processeur d'une autre architecture",
+        "Isoler un programme des autres"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "ghidra",
+    "titre": "Ghidra",
+    "type": "outil",
+    "rarete": "epique",
+    "annee": 2019,
+    "accroche": "Un outil d'espions, offert gratuitement par la NSA.",
+    "definition": "Ghidra est un outil de rétro-ingénierie : il transforme un programme compilé en un code C approximatif que l'on peut lire.",
+    "utilite": "Les analystes s'en servent pour étudier des virus, chercher des failles ou faire revivre de vieux logiciels dont le code est perdu.",
+    "exemple": {
+      "langage": "c",
+      "code": "// Ce que le décompilateur affiche souvent :\nundefined4 FUN_00101149(int param_1)\n{\n  if (param_1 == 0x539) {\n    return 1;\n  }\n  return 0;\n}\n\n// Après analyse, on renomme et tout s'éclaire :\nint code_valide(int code)\n{\n  return code == 1337; // 0x539 en décimal\n}"
+    },
+    "anecdote": "Son existence avait fuité en 2017 dans des documents publiés par WikiLeaks. La NSA l'a rendu public en 2019, à la conférence RSA.",
+    "liens": [
+      "qemu",
+      "porte-derobee-xz",
+      "ver-morris"
+    ],
+    "quiz": {
+      "question": "Que produit le décompilateur de Ghidra ?",
+      "choix": [
+        "Une liste de mots de passe",
+        "Un code C approximatif à partir d'un binaire",
+        "Une copie identique du code source d'origine",
+        "Un binaire à partir de code C"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "quic",
+    "titre": "QUIC",
+    "type": "protocole",
+    "rarete": "rare",
+    "annee": 2021,
+    "accroche": "Passez du Wi-Fi à la 5G sans que la connexion s'en aperçoive.",
+    "definition": "QUIC est un protocole de transport bâti sur UDP, chiffré d'office, qui établit une connexion rapidement et gère plusieurs flux indépendants.",
+    "utilite": "HTTP/3 repose dessus. Une perte de paquet sur une image ne bloque plus le chargement du reste de la page.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Vérifier si un site annonce HTTP/3 (donc QUIC)\ncurl -sI https://www.cloudflare.com | grep -i alt-svc\n# alt-svc: h3=\":443\"; ma=86400\n#   h3   = HTTP/3 est disponible\n#   :443 = sur le port UDP 443\n#   ma   = information valable 86400 secondes\n\n# Forcer HTTP/3, si votre version de curl le gère\ncurl --http3 -I https://www.cloudflare.com"
+    },
+    "anecdote": "Google l'a d'abord testé en grandeur nature entre Chrome et ses propres serveurs, des années avant la norme de 2021.",
+    "liens": [
+      "tcp",
+      "websocket",
+      "webrtc"
+    ],
+    "quiz": {
+      "question": "Sur quel protocole QUIC est-il construit ?",
+      "choix": [
+        "FTP",
+        "ICMP",
+        "TCP",
+        "UDP"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "webrtc",
+    "titre": "WebRTC",
+    "type": "protocole",
+    "rarete": "rare",
+    "annee": 2011,
+    "accroche": "Un appel vidéo direct entre deux navigateurs, sans rien installer.",
+    "definition": "WebRTC permet à des navigateurs d'échanger de l'audio, de la vidéo et des données en direct, souvent sans passer par un serveur.",
+    "utilite": "Visioconférences, partage d'écran, transfert de fichiers entre deux appareils : Google Meet s'appuie dessus.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "const pair = new RTCPeerConnection();\n\n// Un canal pour envoyer des données libres\nconst canal = pair.createDataChannel(\"chat\");\ncanal.onopen = () => canal.send(\"Salut en direct !\");\n\n// L'« offre » décrit ce que l'on sait faire\nconst offre = await pair.createOffer();\nawait pair.setLocalDescription(offre);\n\n// Elle doit parvenir à l'autre par un moyen de votre choix\n// (serveur, QR code...), puis il renvoie sa réponse.\nconsole.log(pair.localDescription.sdp);"
+    },
+    "anecdote": "La norme ne dit pas comment les deux pairs se trouvent au départ. Certains s'amusent à échanger l'offre par QR code, ou même par son.",
+    "liens": [
+      "websocket",
+      "quic",
+      "bittorrent",
+      "web-audio"
+    ],
+    "quiz": {
+      "question": "Que doit prévoir le développeur en plus de WebRTC ?",
+      "choix": [
+        "Un câble entre les deux ordinateurs",
+        "Une application à installer chez chaque utilisateur",
+        "Un encodeur vidéo écrit à la main",
+        "Un moyen d'échanger l'offre et la réponse au départ"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "websocket",
+    "titre": "WebSocket",
+    "type": "protocole",
+    "rarete": "commune",
+    "annee": 2011,
+    "accroche": "Enfin une ligne qui reste ouverte entre le serveur et vous.",
+    "definition": "WebSocket établit une connexion permanente où navigateur et serveur peuvent s'envoyer des messages à tout moment, dans les deux sens.",
+    "utilite": "Messageries, jeux en ligne, cours de bourse, édition collaborative : tout ce qui doit bouger sans recharger la page.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "const ws = new WebSocket(\"wss://exemple.fr/chat\");\n\nws.onopen = () => ws.send(\"Bonjour !\");\n\n// Le serveur parle quand il veut\nws.onmessage = (e) => console.log(\"Reçu :\", e.data);\n\n// Rien n'est automatique : il faut prévoir la coupure\nws.onclose = () => console.log(\"Déconnecté, à relancer\");"
+    },
+    "anecdote": "Une connexion WebSocket commence comme une requête HTTP ordinaire, qui demande poliment à changer de protocole.",
+    "liens": [
+      "webrtc",
+      "phoenix-liveview",
+      "webhooks",
+      "tcp"
+    ],
+    "quiz": {
+      "question": "Comment débute une connexion WebSocket ?",
+      "choix": [
+        "Par un message envoyé à une adresse de diffusion",
+        "Par l'échange d'un fichier de configuration",
+        "Par un appel téléphonique automatique",
+        "Par une requête HTTP qui demande à changer de protocole"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "dns",
+    "titre": "DNS",
+    "type": "protocole",
+    "rarete": "commune",
+    "annee": 1983,
+    "accroche": "L'annuaire que vous consultez des centaines de fois par jour.",
+    "definition": "Le DNS traduit un nom de domaine lisible en adresse IP, grâce à une hiérarchie de serveurs qui se répartissent le travail.",
+    "utilite": "Chaque site visité, chaque courriel envoyé commence par lui. Quand il tombe, tout Internet semble en panne.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Quelle adresse se cache derrière ce nom ?\ndig +short exemple.fr A\n\n# Qui reçoit les courriels de ce domaine ?\ndig +short exemple.fr MX\n\n# Suivre la hiérarchie depuis la racine :\n# racine -> .fr -> exemple.fr\ndig +trace exemple.fr"
+    },
+    "anecdote": "Avant 1983, toutes les machines du réseau recopiaient un unique fichier, HOSTS.TXT, tenu à jour par un institut californien. Paul Mockapetris a mis fin au bricolage.",
+    "liens": [
+      "tcp",
+      "wireshark",
+      "ntp"
+    ],
+    "quiz": {
+      "question": "Qu'utilisait-on avant le DNS ?",
+      "choix": [
+        "Un fichier unique recopié sur chaque machine",
+        "Un annuaire papier mis à jour chaque mois",
+        "Des adresses choisies au hasard",
+        "Un moteur de recherche central"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "tcp",
+    "titre": "TCP",
+    "type": "protocole",
+    "rarete": "commune",
+    "annee": 1974,
+    "accroche": "« Tu m'entends ? — Oui, et toi ? — Oui. » Et Internet peut commencer.",
+    "definition": "TCP transforme un réseau qui perd et mélange les paquets en un flux fiable et ordonné, grâce à des numéros et des accusés de réception.",
+    "utilite": "Il transporte une grande partie du web, les courriels, SSH et les connexions aux bases de données.",
+    "exemple": {
+      "langage": "python",
+      "code": "import socket, threading\n\nserveur = socket.create_server((\"127.0.0.1\", 0))\n\ndef repondre():\n    client, _ = serveur.accept()      # fin de la poignée de main\n    with client:\n        client.sendall(client.recv(1024).upper())\n\nthreading.Thread(target=repondre).start()\n\n# La connexion échange SYN, SYN-ACK puis ACK\nwith socket.create_connection(serveur.getsockname()) as s:\n    s.sendall(b\"salut\")\n    print(s.recv(1024))  # b'SALUT'"
+    },
+    "anecdote": "Vint Cerf et Bob Kahn le décrivent en 1974. Ils s'appuient notamment sur Cyclades, le réseau français de Louis Pouzin.",
+    "liens": [
+      "quic",
+      "dns",
+      "websocket",
+      "pigeon-voyageur"
+    ],
+    "quiz": {
+      "question": "Que garantit TCP que le réseau seul ne garantit pas ?",
+      "choix": [
+        "L'arrivée des données, complètes et dans l'ordre",
+        "La gratuité de la connexion",
+        "Un débit constant",
+        "La confidentialité des données"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "bittorrent",
+    "titre": "BitTorrent",
+    "type": "protocole",
+    "rarete": "commune",
+    "annee": 2001,
+    "accroche": "Plus il y a de monde qui télécharge, plus c'est rapide.",
+    "definition": "BitTorrent découpe un fichier en morceaux que les participants s'échangent entre eux, au lieu de tout demander à un seul serveur.",
+    "utilite": "Des distributions Linux et de gros jeux de données scientifiques sont diffusés ainsi, sans ruiner leur hébergeur.",
+    "exemple": {
+      "langage": "python",
+      "code": "from collections import Counter\n\n# Quels morceaux possède chaque pair ?\npairs = {\"ada\": {1, 2, 3}, \"bob\": {1, 2}, \"eve\": {1, 4}}\ndeja_recus = {1}\n\n# Stratégie : demander d'abord le morceau le plus rare,\n# pour qu'il ne disparaisse pas du réseau\ncompte = Counter(m for s in pairs.values() for m in s - deja_recus)\nrarete = min(compte.values())\nprint(sorted(m for m, n in compte.items() if n == rarete))  # [3, 4]"
+    },
+    "anecdote": "Bram Cohen l'a écrit en 2001. Le protocole récompense ceux qui partagent : qui n'envoie rien reçoit plus lentement.",
+    "liens": [
+      "merkle-tree",
+      "hash",
+      "tor",
+      "webrtc"
+    ],
+    "quiz": {
+      "question": "Quel morceau un client BitTorrent demande-t-il en priorité ?",
+      "choix": [
+        "Le plus rare parmi les pairs",
+        "Le plus petit",
+        "Le premier du fichier",
+        "Celui du pair le plus proche"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "gopher",
+    "titre": "Gopher",
+    "type": "protocole",
+    "rarete": "epique",
+    "annee": 1991,
+    "accroche": "Le rival du web qui aurait pu gagner.",
+    "definition": "Gopher organise l'information en menus et en dossiers, que l'on parcourt avec un protocole texte extrêmement simple.",
+    "utilite": "Il a quasiment disparu, mais des passionnés maintiennent encore des serveurs, pour un Internet sans publicité ni pistage.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Le protocole tient en une ligne : on envoie un chemin,\n# le serveur répond, puis il raccroche.\nprintf '/\\r\\n' | nc gopher.floodgap.com 70\n\n# Chaque ligne du menu commence par un chiffre :\n#   0 = fichier texte\n#   1 = sous-menu\n#   7 = recherche\n\n# curl parle encore Gopher\ncurl gopher://gopher.floodgap.com/"
+    },
+    "anecdote": "Né à l'université du Minnesota, dont la mascotte est un gaufre (gopher), il a été freiné en 1993 par l'annonce de frais de licence.",
+    "liens": [
+      "gemini",
+      "dns",
+      "rest"
+    ],
+    "quiz": {
+      "question": "Qu'est-ce qui a freiné Gopher face au web ?",
+      "choix": [
+        "Une faille de sécurité majeure",
+        "La fermeture de son université",
+        "L'annonce de frais de licence",
+        "L'interdiction d'afficher du texte"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "mqtt",
+    "titre": "MQTT",
+    "type": "protocole",
+    "rarete": "rare",
+    "annee": 1999,
+    "accroche": "De l'oléoduc perdu dans le désert jusqu'à votre ampoule connectée.",
+    "definition": "MQTT est un protocole léger où des appareils publient des messages sur des sujets, et où d'autres s'y abonnent via un serveur central, le broker.",
+    "utilite": "C'est un standard de la domotique et des capteurs : il consomme peu de données et supporte les mauvaises connexions.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Terminal 1 : écouter la température de toutes les pièces\n# Le + remplace un seul niveau du sujet\nmosquitto_sub -h localhost -t 'maison/+/temperature' -v\n\n# Terminal 2 : un capteur publie sa mesure\n# -r : le broker garde la dernière valeur pour les nouveaux\nmosquitto_pub -h localhost -t 'maison/salon/temperature' \\\n  -m '21.5' -r"
+    },
+    "anecdote": "Il a été conçu pour surveiller des oléoducs par satellite, une liaison lente et hors de prix : chaque octet comptait.",
+    "liens": [
+      "webhooks",
+      "websocket",
+      "tcp"
+    ],
+    "quiz": {
+      "question": "Quel est le rôle du « broker » en MQTT ?",
+      "choix": [
+        "Mesurer la température",
+        "Vendre de la bande passante",
+        "Fournir l'électricité aux capteurs",
+        "Distribuer les messages aux abonnés"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "ntp",
+    "titre": "NTP",
+    "type": "protocole",
+    "rarete": "commune",
+    "annee": 1985,
+    "accroche": "Comment des milliards d'horloges tombent-elles d'accord ?",
+    "definition": "NTP synchronise l'heure des ordinateurs sur le réseau en estimant le temps de trajet des messages pour le compenser.",
+    "utilite": "Certificats, journaux d'erreurs, transactions : beaucoup de systèmes déraillent si l'horloge se décale.",
+    "exemple": {
+      "langage": "python",
+      "code": "# Quatre instants suffisent (en millisecondes)\nt1 = 1000  # départ de la demande (horloge du client)\nt2 = 1120  # arrivée au serveur   (horloge du serveur)\nt3 = 1125  # départ de la réponse (horloge du serveur)\nt4 = 1045  # retour chez le client (horloge du client)\n\ntrajet = (t4 - t1) - (t3 - t2)\ndecalage = ((t2 - t1) + (t3 - t4)) / 2\n\nprint(trajet)    # 40 ms aller-retour sur le réseau\nprint(decalage)  # 100.0 : le client retarde de 100 ms"
+    },
+    "anecdote": "David Mills, son créateur, a veillé sur le protocole pendant des décennies. On le surnommait le « Père Temps » d'Internet.",
+    "liens": [
+      "dns",
+      "bug-2038",
+      "tcp"
+    ],
+    "quiz": {
+      "question": "Que doit estimer NTP pour donner l'heure juste ?",
+      "choix": [
+        "La puissance du processeur",
+        "La distance entre la Terre et le Soleil",
+        "Le nombre d'utilisateurs connectés",
+        "Le temps de trajet des messages"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "tor",
+    "titre": "Tor",
+    "type": "protocole",
+    "rarete": "rare",
+    "annee": 2002,
+    "accroche": "Chiffré comme un oignon, une couche pour chaque relais.",
+    "definition": "Tor fait passer votre connexion par plusieurs relais. Chacun ne connaît que le précédent et le suivant, jamais tout le trajet.",
+    "utilite": "Journalistes, militants et citoyens l'utilisent pour contourner la censure ou protéger leur vie privée.",
+    "exemple": {
+      "langage": "python",
+      "code": "# Simulation : des étiquettes à la place du chiffrement\ndef emballer(message, relais):\n    for r in reversed(relais):      # la dernière couche d'abord\n        message = {\"pour\": r, \"contenu\": message}\n    return message\n\npaquet = emballer(\"Bonjour\", [\"entrée\", \"milieu\", \"sortie\"])\n\n# Chaque relais retire une seule couche\nwhile isinstance(paquet, dict):\n    print(paquet[\"pour\"], \"retire sa couche\")\n    paquet = paquet[\"contenu\"]\nprint(paquet)  # Bonjour, visible seulement à la sortie"
+    },
+    "anecdote": "Le routage en oignon vient d'un laboratoire de la marine américaine. Pour être anonyme, il fallait que tout le monde s'en serve, d'où son ouverture au public.",
+    "liens": [
+      "cryptographie-asymetrique",
+      "ssh",
+      "bittorrent"
+    ],
+    "quiz": {
+      "question": "Que connaît un relais du milieu dans le réseau Tor ?",
+      "choix": [
+        "Seulement le relais précédent et le suivant",
+        "Le contenu complet des pages",
+        "L'adresse de l'utilisateur et le site visité",
+        "Le mot de passe de l'utilisateur"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "ssh",
+    "titre": "SSH",
+    "type": "protocole",
+    "rarete": "commune",
+    "annee": 1995,
+    "accroche": "Né après un vol de mots de passe, il protège presque tous les serveurs.",
+    "definition": "SSH ouvre une session chiffrée sur une machine distante, avec authentification par mot de passe ou, mieux, par clé.",
+    "utilite": "Administrer un serveur, transférer des fichiers, pousser du code sur Git ou créer un tunnel sécurisé.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Créer une paire de clés moderne\nssh-keygen -t ed25519\n\n# Autoriser cette clé sur le serveur\nssh-copy-id ada@serveur.exemple.fr\n\n# Tunnel : le port 8080 local mène au port 80 du serveur\nssh -L 8080:localhost:80 ada@serveur.exemple.fr\n# Puis ouvrir http://localhost:8080"
+    },
+    "anecdote": "Tatu Ylönen l'a écrit après une attaque contre le réseau de son université, à Helsinki. Il a obtenu le port 22, libre entre FTP (21) et Telnet (23).",
+    "liens": [
+      "cryptographie-asymetrique",
+      "tmux",
+      "git",
+      "porte-derobee-xz"
+    ],
+    "quiz": {
+      "question": "Quelle partie d'une paire de clés SSH copie-t-on sur le serveur ?",
+      "choix": [
+        "La clé privée",
+        "Aucune, seulement l'empreinte",
+        "La clé publique",
+        "Les deux clés"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "gemini",
+    "titre": "Gemini (protocole)",
+    "type": "protocole",
+    "rarete": "epique",
+    "annee": 2019,
+    "accroche": "Un web parallèle, volontairement privé de tout.",
+    "definition": "Gemini est un protocole minimaliste entre Gopher et le web : des pages de texte, chiffrées, sans scripts, sans cookies ni styles imposés.",
+    "utilite": "Il héberge des journaux personnels et des petits sites calmes, lisibles avec un navigateur dédié comme Lagrange.",
+    "exemple": {
+      "langage": "text",
+      "code": "# Une page au format gemtext\n\nVoici un paragraphe, sur une seule ligne.\n\n* un élément de liste\n* un autre\n\n> Une citation\n\n=> gemini://exemple.fr/notes.gmi Mes notes\n\nUn lien occupe toujours sa propre ligne."
+    },
+    "anecdote": "Son port par défaut, 1965, rappelle l'année de la première mission spatiale Gemini habitée. Il n'a aucun rapport avec l'IA du même nom.",
+    "liens": [
+      "gopher",
+      "rest",
+      "unicode"
+    ],
+    "quiz": {
+      "question": "Que refuse volontairement le protocole Gemini ?",
+      "choix": [
+        "Les scripts et les cookies",
+        "Le texte et les liens",
+        "Les listes et les citations",
+        "Le chiffrement des échanges"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "matrix",
+    "titre": "Matrix",
+    "type": "protocole",
+    "rarete": "rare",
+    "annee": 2014,
+    "accroche": "Une messagerie que personne ne peut vous retirer.",
+    "definition": "Matrix est un protocole ouvert de messagerie fédérée : chacun choisit ou héberge son serveur, et tous peuvent communiquer.",
+    "utilite": "L'État français l'utilise pour Tchap, la messagerie de ses agents. Des passerelles relient aussi d'autres messageries.",
+    "exemple": {
+      "langage": "bash",
+      "code": "SERVEUR=https://matrix.exemple.fr\nSALON='!abc123:exemple.fr'   # identifiant du salon\n\n# Envoyer un message, c'est une simple requête HTTP.\n# L'identifiant final évite les doublons en cas de renvoi.\ncurl -X PUT \\\n  -H \"Authorization: Bearer $JETON\" \\\n  -d '{\"msgtype\": \"m.text\", \"body\": \"Bonjour\"}' \\\n  \"$SERVEUR/_matrix/client/v3/rooms/$SALON/send/m.room.message/1\""
+    },
+    "anecdote": "L'historique d'un salon est répliqué sur tous les serveurs participants : si l'un disparaît, la conversation continue.",
+    "liens": [
+      "crdt",
+      "consensus",
+      "websocket"
+    ],
+    "quiz": {
+      "question": "Que signifie « fédéré » pour Matrix ?",
+      "choix": [
+        "Des serveurs indépendants communiquent entre eux",
+        "Les messages sont effacés chaque jour",
+        "Seules les entreprises peuvent s'inscrire",
+        "Un seul serveur est géré par un État"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "grpc",
+    "titre": "gRPC",
+    "type": "protocole",
+    "rarete": "rare",
+    "annee": 2015,
+    "accroche": "Appeler une fonction sur un autre serveur comme si elle était chez vous.",
+    "definition": "gRPC est un système d'appel de procédure à distance : on décrit le service dans un fichier, et le code client et serveur est généré.",
+    "utilite": "Il relie des microservices écrits dans des langages différents, avec des messages binaires compacts et des flux continus.",
+    "exemple": {
+      "langage": "protobuf",
+      "code": "syntax = \"proto3\";\n\n// Le contrat, partagé par tous les langages\nservice Cartes {\n  rpc Lire (Demande) returns (Carte);\n  // « stream » : plusieurs réponses au fil de l'eau\n  rpc Suivre (Demande) returns (stream Carte);\n}\n\nmessage Demande { string id = 1; }\nmessage Carte {\n  string titre = 1;  // le numéro identifie le champ\n  int32 annee = 2;   // dans le message binaire\n}"
+    },
+    "anecdote": "Le « g » change de sens à chaque version : le projet tient une liste officielle, où l'on trouve notamment « good » et « green ».",
+    "liens": [
+      "rest",
+      "graphql",
+      "quic"
+    ],
+    "quiz": {
+      "question": "Dans un fichier protobuf, à quoi sert le numéro après chaque champ ?",
+      "choix": [
+        "À indiquer l'ordre d'affichage",
+        "À fixer sa longueur maximale",
+        "À donner sa valeur par défaut",
+        "À identifier le champ dans le message binaire"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "pigeon-voyageur",
+    "titre": "IP par pigeon voyageur",
+    "type": "protocole",
+    "rarete": "legendaire",
+    "annee": 1990,
+    "accroche": "Un vrai protocole Internet. Avec de vrais pigeons.",
+    "definition": "La RFC 1149 décrit comment transporter des paquets IP, imprimés sur papier, à la patte de pigeons voyageurs.",
+    "utilite": "C'est un poisson d'avril, mais il pose une vraie question : pour de très gros volumes, transporter un disque bat parfois le réseau.",
+    "exemple": {
+      "langage": "python",
+      "code": "# Un pigeon avec une carte mémoire de 1 To, sur 100 km\noctets = 1_000_000_000_000\nduree = 100 / 70 * 3600            # 70 km/h, en secondes\n\ndebit = octets * 8 / duree / 1e9   # en gigabits par seconde\nprint(f\"{debit:.1f} Gbit/s\")       # 1.6 Gbit/s\n\n# Le débit est excellent, la latence beaucoup moins :\nprint(f\"ping : {2 * duree / 60:.0f} minutes\")  # 171 minutes"
+    },
+    "anecdote": "En 2001, des Norvégiens de Bergen l'ont mis en œuvre : 9 paquets envoyés, 4 réponses, et plus d'une heure d'attente.",
+    "liens": [
+      "tcp",
+      "htcpcp",
+      "quic"
+    ],
+    "quiz": {
+      "question": "Quel est le principal défaut du transport IP par pigeon ?",
+      "choix": [
+        "L'obligation d'utiliser IPv6",
+        "Une latence énorme",
+        "L'impossibilité de chiffrer les données",
+        "Un débit forcément nul"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "htcpcp",
+    "titre": "HTCPCP (erreur 418)",
+    "type": "protocole",
+    "rarete": "legendaire",
+    "annee": 1998,
+    "accroche": "« Je suis une théière » est un vrai code d'erreur.",
+    "definition": "HTCPCP est un protocole parodique pour piloter des cafetières par le réseau. Une théière à qui l'on demande du café doit répondre 418.",
+    "utilite": "Aucune cafetière sérieuse ne l'utilise, mais des développeurs glissent le code 418 dans leurs API en guise de clin d'œil.",
+    "exemple": {
+      "langage": "python",
+      "code": "def preparer(appareil, boisson):\n    # Une théière refuse catégoriquement de faire du café\n    if appareil == \"théière\" and boisson == \"café\":\n        return 418, \"Je suis une théière\"\n    return 200, f\"Votre {boisson} est en route\"\n\nprint(preparer(\"cafetière\", \"café\"))  # (200, ...)\nprint(preparer(\"théière\", \"café\"))    # (418, ...)"
+    },
+    "anecdote": "En 2017, une proposition de retirer le code 418 de plusieurs logiciels a provoqué une campagne pour le sauver. Il est désormais réservé.",
+    "liens": [
+      "pigeon-voyageur",
+      "rest",
+      "hello-world"
+    ],
+    "quiz": {
+      "question": "Que signifie le code HTTP 418 ?",
+      "choix": [
+        "Le paiement est requis",
+        "Trop de requêtes envoyées",
+        "La page a été déplacée",
+        "Je suis une théière"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "raft",
+    "titre": "Raft",
+    "type": "protocole",
+    "rarete": "epique",
+    "annee": 2014,
+    "accroche": "Un algorithme conçu pour une qualité rare : être compréhensible.",
+    "definition": "Raft est un protocole de consensus : les machines élisent un chef, qui reçoit les écritures et les recopie chez les autres.",
+    "utilite": "Il garde les données d'etcd cohérentes, et donc la configuration de tous les clusters Kubernetes.",
+    "exemple": {
+      "langage": "python",
+      "code": "import random\n\n# Chaque nœud attend un délai aléatoire avant de se présenter :\n# le premier réveillé a toutes ses chances d'être élu.\nnoeuds = [\"A\", \"B\", \"C\", \"D\", \"E\"]\ndelais = {n: random.randint(150, 300) for n in noeuds}  # ms\ncandidat = min(delais, key=delais.get)\n\n# Chacun vote pour le premier candidat qui le contacte\nvotes = len(noeuds)\nif votes > len(noeuds) // 2:       # majorité stricte\n    print(candidat, \"devient chef\")"
+    },
+    "anecdote": "Ses auteurs ont fait passer un examen à des étudiants pour prouver que Raft se comprenait mieux que Paxos, son illustre et redoutable aîné.",
+    "liens": [
+      "consensus",
+      "tla-plus",
+      "theoreme-cap"
+    ],
+    "quiz": {
+      "question": "Pourquoi les délais d'élection sont-ils aléatoires dans Raft ?",
+      "choix": [
+        "Pour éviter que plusieurs candidats se présentent ensemble",
+        "Pour empêcher les pirates de deviner le chef",
+        "Pour choisir la machine la plus puissante",
+        "Pour économiser l'énergie des serveurs"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "loi-conway",
+    "titre": "Loi de Conway",
+    "type": "culture",
+    "rarete": "commune",
+    "annee": 1968,
+    "accroche": "Montrez-moi votre logiciel, je devinerai votre organigramme.",
+    "definition": "Les organisations conçoivent des systèmes qui reproduisent leur propre structure de communication.",
+    "utilite": "Trois équipes qui ne se parlent pas livreront trois modules mal reliés. Certaines entreprises organisent donc leurs équipes selon l'architecture voulue.",
+    "anecdote": "Melvin Conway avait proposé son article à la Harvard Business Review, qui l'a refusé, faute de preuve. Il est devenu un classique ailleurs.",
+    "liens": [
+      "loi-brooks",
+      "loi-goodhart",
+      "loi-hyrum"
+    ],
+    "quiz": {
+      "question": "Selon la loi de Conway, que reflète l'architecture d'un logiciel ?",
+      "choix": [
+        "Le langage de programmation choisi",
+        "La structure de communication de l'organisation",
+        "L'âge moyen de l'équipe",
+        "Le budget du projet"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "loi-brooks",
+    "titre": "Loi de Brooks",
+    "type": "culture",
+    "rarete": "commune",
+    "annee": 1975,
+    "accroche": "Votre projet est en retard ? Surtout, n'ajoutez personne.",
+    "definition": "« Ajouter des personnes à un projet logiciel en retard le retarde encore plus. »",
+    "utilite": "Les nouveaux doivent être formés, et les échanges se multiplient. Mieux vaut souvent réduire le périmètre que grossir l'équipe.",
+    "exemple": {
+      "langage": "python",
+      "code": "# Nombre de conversations possibles entre n personnes\ndef liens(n):\n    return n * (n - 1) // 2\n\nfor equipe in (3, 6, 12):\n    print(equipe, \"personnes :\", liens(equipe), \"liens\")\n# 3 -> 3 liens, 6 -> 15, 12 -> 66\n# Doubler l'équipe fait bien plus que doubler les échanges"
+    },
+    "anecdote": "Fred Brooks l'a tirée de son expérience à la tête d'OS/360 chez IBM. On lui doit aussi l'image : neuf femmes ne font pas un bébé en un mois.",
+    "liens": [
+      "loi-conway",
+      "loi-goodhart",
+      "canard-plastique"
+    ],
+    "quiz": {
+      "question": "Selon Brooks, que provoque l'ajout de personnes à un projet en retard ?",
+      "choix": [
+        "Aucun effet mesurable",
+        "Une baisse du coût total",
+        "Une livraison deux fois plus rapide",
+        "Un retard encore plus grand"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "loi-moore",
+    "titre": "Loi de Moore",
+    "type": "culture",
+    "rarete": "commune",
+    "annee": 1965,
+    "accroche": "La prophétie qui s'est réalisée parce que tout le monde y a cru.",
+    "definition": "Gordon Moore a observé que le nombre de transistors sur une puce doublait à un rythme régulier, d'environ deux ans.",
+    "utilite": "Toute l'industrie a calé ses plans dessus. Le rythme ralentit désormais, d'où la multiplication des cœurs et des puces spécialisées.",
+    "exemple": {
+      "langage": "python",
+      "code": "# Un processeur de 1971 : environ 2300 transistors\ntransistors = 2300\n\nfor annee in range(1971, 2022, 10):\n    print(annee, f\"{transistors:,}\")\n    transistors *= 2 ** 5  # 5 doublements en 10 ans\n# En 2021 : environ 77 milliards, le bon ordre de grandeur !"
+    },
+    "anecdote": "En 1965, Moore tablait sur un doublement chaque année. Il a corrigé à deux ans en 1975. Ce n'est pas une loi physique, mais une observation.",
+    "liens": [
+      "loi-goodhart",
+      "webgpu",
+      "racine-carree-inverse"
+    ],
+    "quiz": {
+      "question": "Que décrit la loi de Moore ?",
+      "choix": [
+        "La durée de vie d'un disque dur",
+        "La baisse du nombre de bugs avec le temps",
+        "Le doublement régulier du nombre de transistors",
+        "Le nombre idéal de développeurs"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "loi-goodhart",
+    "titre": "Loi de Goodhart",
+    "type": "culture",
+    "rarete": "rare",
+    "annee": 1975,
+    "accroche": "Dès qu'une mesure devient un objectif, elle cesse d'être une bonne mesure.",
+    "definition": "Quand on récompense un indicateur, les gens optimisent l'indicateur plutôt que ce qu'il était censé représenter.",
+    "utilite": "Payer au nombre de lignes produit du code bavard. Exiger 100 % de couverture produit des tests qui ne vérifient rien.",
+    "exemple": {
+      "langage": "python",
+      "code": "def prix(quantite):\n    return quantite * 3 if quantite < 10 else quantite * 2\n\n# 100 % de couverture... et aucune vérification !\ndef test_prix():\n    prix(5)\n    prix(20)\n\n# Moins impressionnant, mais utile\ndef test_utile():\n    assert prix(10) == 20  # le tarif réduit commence à 10\n\ntest_prix(); test_utile()"
+    },
+    "anecdote": "Charles Goodhart est un économiste britannique qui parlait de politique monétaire. La formulation célèbre vient de l'anthropologue Marilyn Strathern.",
+    "liens": [
+      "loi-conway",
+      "loi-brooks",
+      "loi-moore"
+    ],
+    "quiz": {
+      "question": "Que se passe-t-il quand une mesure devient un objectif ?",
+      "choix": [
+        "Elle devient plus précise",
+        "Elle cesse d'être une bonne mesure",
+        "Elle perd toute valeur légale",
+        "Elle s'applique automatiquement"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "loi-hyrum",
+    "titre": "Loi de Hyrum",
+    "type": "culture",
+    "rarete": "epique",
+    "annee": 2020,
+    "accroche": "Corrigez un bug, et quelqu'un se plaindra qu'il lui était utile.",
+    "definition": "Avec assez d'utilisateurs, tous les comportements observables de votre système seront utilisés par quelqu'un, même ceux que vous n'avez jamais promis.",
+    "utilite": "Elle explique pourquoi il est si dur de faire évoluer une API, et pourquoi certains langages mélangent exprès l'ordre de leurs dictionnaires.",
+    "exemple": {
+      "langage": "python",
+      "code": "# L'auteur n'a jamais promis que la liste serait triée...\ndef utilisateurs():\n    return [\"ada\", \"bob\", \"eve\"]\n\n# ... mais quelqu'un, quelque part, compte dessus :\npremier = utilisateurs()[0]  # « c'est toujours ada »\n\n# Le jour où l'ordre change, ce code casse,\n# alors que le contrat de l'API n'a pas bougé.\nprint(premier)"
+    },
+    "anecdote": "Elle porte le nom de Hyrum Wright, ingénieur chez Google. Un livre de Google sur l'ingénierie logicielle l'a largement diffusée en 2020.",
+    "liens": [
+      "loi-postel",
+      "left-pad",
+      "make",
+      "loi-conway"
+    ],
+    "quiz": {
+      "question": "Selon la loi de Hyrum, de quoi vos utilisateurs finiront-ils par dépendre ?",
+      "choix": [
+        "De tout comportement observable, même non documenté",
+        "Uniquement de ce que dit la documentation",
+        "Du langage utilisé en interne",
+        "De la couleur de l'interface"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "loi-postel",
+    "titre": "Loi de Postel",
+    "type": "culture",
+    "rarete": "rare",
+    "annee": 1980,
+    "accroche": "Soyez strict avec vous-même, indulgent avec les autres. Mauvaise idée ?",
+    "definition": "« Soyez conservateur dans ce que vous envoyez, et libéral dans ce que vous acceptez. » On l'appelle aussi principe de robustesse.",
+    "utilite": "Les navigateurs affichent ainsi des pages HTML pleines d'erreurs. Le revers : les erreurs tolérées finissent par devenir la norme.",
+    "exemple": {
+      "langage": "python",
+      "code": "def lire_booleen(texte):\n    # Libéral en entrée : on accepte plusieurs écritures\n    return texte.strip().lower() in {\"oui\", \"true\", \"1\", \"vrai\"}\n\ndef ecrire_booleen(valeur):\n    # Strict en sortie : toujours la même forme\n    return \"true\" if valeur else \"false\"\n\nprint(ecrire_booleen(lire_booleen(\"  OUI \")))  # true"
+    },
+    "anecdote": "Jon Postel l'a écrite dans une des premières spécifications de TCP. Il a longtemps géré, presque seul, l'attribution des numéros d'Internet.",
+    "liens": [
+      "tcp",
+      "loi-hyrum",
+      "htcpcp"
+    ],
+    "quiz": {
+      "question": "Que recommande la loi de Postel ?",
+      "choix": [
+        "Refuser toute donnée mal formée",
+        "Ne jamais documenter ses erreurs",
+        "Être tolérant en sortie et strict en entrée",
+        "Être strict en sortie et tolérant en entrée"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "bug-2038",
+    "titre": "Bug de l'an 2038",
+    "type": "culture",
+    "rarete": "rare",
+    "annee": 2038,
+    "accroche": "Le 19 janvier 2038, certaines machines se croiront en 1901.",
+    "definition": "Beaucoup de systèmes comptent les secondes depuis 1970 dans un entier signé de 32 bits. Il débordera le 19 janvier 2038.",
+    "utilite": "Les systèmes récents sont passés à 64 bits. Le risque concerne surtout l'embarqué : automates, voitures, vieux équipements.",
+    "exemple": {
+      "langage": "python",
+      "code": "from datetime import datetime, timedelta, timezone\n\nepoque = datetime(1970, 1, 1, tzinfo=timezone.utc)\n\n# Plus grand entier signé sur 32 bits\nprint(epoque + timedelta(seconds=2**31 - 1))\n# 2038-01-19 03:14:07+00:00\n\n# Une seconde plus tard, le compteur devient négatif\nprint(epoque + timedelta(seconds=-2**31))\n# 1901-12-13 20:45:52+00:00"
+    },
+    "anecdote": "Avec un compteur de 64 bits, le problème est repoussé à environ 292 milliards d'années, bien plus que l'âge de l'Univers.",
+    "liens": [
+      "bug-an-2000",
+      "ntp",
+      "ariane-5"
+    ],
+    "quiz": {
+      "question": "Pourquoi 2038 pose-t-il problème à certains systèmes ?",
+      "choix": [
+        "Le format de date ISO expirera",
+        "Les adresses IP seront épuisées",
+        "Un compteur de secondes sur 32 bits débordera",
+        "Le calendrier grégorien prendra fin"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "bug-an-2000",
+    "titre": "Bug de l'an 2000",
+    "type": "culture",
+    "rarete": "commune",
+    "annee": 2000,
+    "accroche": "La catastrophe qui n'a pas eu lieu, parce qu'on a travaillé.",
+    "definition": "Pour économiser de la mémoire, de nombreux programmes notaient l'année sur deux chiffres : 00 pouvait alors signifier 1900.",
+    "utilite": "Il rappelle que les raccourcis provisoires durent des décennies, et qu'une prévention réussie passe souvent pour une fausse alerte.",
+    "exemple": {
+      "langage": "python",
+      "code": "def age(naissance, annee):\n    \"\"\"Années sur deux chiffres, comme dans les années 70.\"\"\"\n    return annee - naissance\n\nprint(age(65, 99))  # 34 ans en 1999, tout va bien\nprint(age(65, 0))   # -65 ans en 2000 !\n\n# Correctif courant : choisir une année pivot\ndef complete(aa):\n    return 2000 + aa if aa < 50 else 1900 + aa\n\nprint(age(complete(65), complete(0)))  # 35"
+    },
+    "anecdote": "Des retraités spécialistes de COBOL ont été rappelés à prix d'or. La facture mondiale est estimée à plusieurs centaines de milliards de dollars.",
+    "liens": [
+      "bug-2038",
+      "cobol",
+      "premier-bug"
+    ],
+    "quiz": {
+      "question": "Quelle était la cause du bug de l'an 2000 ?",
+      "choix": [
+        "Un processeur incapable de compter jusqu'à 2000",
+        "Une panne mondiale d'électricité",
+        "Un virus lancé à minuit",
+        "Des années stockées sur deux chiffres"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "premier-bug",
+    "titre": "Le premier bug",
+    "type": "culture",
+    "rarete": "commune",
+    "annee": 1947,
+    "accroche": "Le premier bug officiel avait des ailes.",
+    "definition": "Le 9 septembre 1947, l'équipe du Harvard Mark II trouve un papillon de nuit coincé dans un relais, et le colle dans le journal de bord.",
+    "utilite": "L'histoire rappelle une bonne habitude : noter précisément ce que l'on a observé, quand et où.",
+    "anecdote": "La note dit : « premier cas réel de bug trouvé ». C'était une blague : le mot « bug » désignait déjà un défaut technique à l'époque d'Edison.",
+    "liens": [
+      "bug-an-2000",
+      "cobol",
+      "canard-plastique"
+    ],
+    "quiz": {
+      "question": "Qu'a-t-on trouvé dans le Harvard Mark II en 1947 ?",
+      "choix": [
+        "Un tournevis oublié",
+        "Une pièce de monnaie",
+        "Une araignée",
+        "Un papillon de nuit"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "left-pad",
+    "titre": "L'affaire left-pad",
+    "type": "culture",
+    "rarete": "rare",
+    "annee": 2016,
+    "accroche": "Onze lignes supprimées, et des milliers de projets s'effondrent.",
+    "definition": "En mars 2016, un développeur retire ses paquets du registre npm. L'un d'eux, left-pad, était utilisé indirectement par une foule de projets.",
+    "utilite": "L'incident a fait réfléchir aux dépendances minuscules. Depuis, npm limite fortement la suppression de paquets publiés.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "// En substance, tout ce que faisait le paquet :\nfunction leftPad(texte, longueur, remplissage = \" \") {\n  texte = String(texte);\n  while (texte.length < longueur) texte = remplissage + texte;\n  return texte;\n}\nconsole.log(leftPad(7, 3, \"0\")); // 007\n\n// Aujourd'hui, c'est intégré au langage\nconsole.log(\"7\".padStart(3, \"0\")); // 007"
+    },
+    "anecdote": "Tout est parti d'un désaccord sur le nom d'un autre paquet, « kik », réclamé par une entreprise. npm a fini par restaurer left-pad de force.",
+    "liens": [
+      "porte-derobee-xz",
+      "loi-hyrum",
+      "nix"
+    ],
+    "quiz": {
+      "question": "Que faisait le paquet left-pad ?",
+      "choix": [
+        "Il complétait un texte à gauche jusqu'à une longueur",
+        "Il chiffrait les mots de passe",
+        "Il alignait des images à gauche de l'écran",
+        "Il gérait les gestes de la souris"
+      ],
+      "reponse": 0
+    }
+  },
+  {
+    "id": "ver-morris",
+    "titre": "Le ver Morris",
+    "type": "culture",
+    "rarete": "rare",
+    "annee": 1988,
+    "accroche": "Un étudiant voulait mesurer Internet. Il l'a mis à genoux.",
+    "definition": "Le 2 novembre 1988, un programme de Robert Tappan Morris se propage seul de machine en machine et les surcharge par accident.",
+    "utilite": "L'événement a mené à la création du premier CERT, une équipe dédiée aux incidents de sécurité informatique.",
+    "anecdote": "Il fut la première personne condamnée selon la loi américaine sur la fraude informatique. Il a ensuite cofondé Y Combinator et enseigné au MIT.",
+    "liens": [
+      "porte-derobee-xz",
+      "ghidra",
+      "ssh"
+    ],
+    "quiz": {
+      "question": "Pourquoi le ver Morris a-t-il causé tant de dégâts ?",
+      "choix": [
+        "Il coupait les câbles sous-marins",
+        "Il demandait une rançon en bitcoins",
+        "Il effaçait tous les disques durs",
+        "Il réinfectait les machines jusqu'à les saturer"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "ariane-5",
+    "titre": "Le vol 501 d'Ariane 5",
+    "type": "culture",
+    "rarete": "epique",
+    "annee": 1996,
+    "accroche": "Une conversion de nombre, 37 secondes de vol, et un feu d'artifice.",
+    "definition": "Le 4 juin 1996, la première Ariane 5 dévie et se détruit. En cause : un nombre trop grand pour l'entier de 16 bits censé le recevoir.",
+    "utilite": "Le cas est enseigné partout : un code fiable dans un contexte peut être dangereux dans un autre.",
+    "exemple": {
+      "langage": "python",
+      "code": "import struct\n\ndef en_entier_16_bits(x):\n    return struct.unpack(\"<h\", struct.pack(\"<h\", int(x)))[0]\n\nprint(en_entier_16_bits(20_000.0))  # tient sur 16 bits\n\ntry:\n    en_entier_16_bits(40_000.0)     # au-delà de 32 767\nexcept struct.error:\n    # À bord, l'erreur n'était pas rattrapée :\n    print(\"Débordement : le calculateur s'arrête\")"
+    },
+    "anecdote": "Le code venait d'Ariane 4, plus lente à l'horizontale. Pire : le calcul fautif ne servait plus à rien après le décollage.",
+    "liens": [
+      "virgule-flottante",
+      "bug-2038",
+      "tla-plus"
+    ],
+    "quiz": {
+      "question": "Quelle erreur a causé la perte du vol 501 ?",
+      "choix": [
+        "Une confusion entre mètres et pieds",
+        "Une horloge mal synchronisée",
+        "Un mot de passe expiré",
+        "Un débordement lors d'une conversion en entier 16 bits"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "reference-null",
+    "titre": "L'erreur à un milliard",
+    "type": "culture",
+    "rarete": "rare",
+    "annee": 1965,
+    "accroche": "« Je l'appelle mon erreur à un milliard de dollars. »",
+    "definition": "En 1965, Tony Hoare ajoute la référence nulle à un langage, simplement parce que c'était facile. Elle provoque des plantages depuis.",
+    "utilite": "Les langages récents rendent l'absence de valeur explicite : Option en Rust, types nullables en Kotlin ou TypeScript.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "const utilisateur = { nom: \"Ada\" }; // pas d'adresse\n\n// Plantage classique :\n// utilisateur.adresse.ville  -> TypeError\n\n// ?. s'arrête si la valeur est absente\n// ?? fournit une valeur de repli\nconst ville = utilisateur.adresse?.ville ?? \"inconnue\";\nconsole.log(ville); // inconnue"
+    },
+    "anecdote": "Tony Hoare a présenté ses excuses lors d'une conférence en 2009. On lui doit aussi l'algorithme de tri rapide, quicksort.",
+    "liens": [
+      "monade",
+      "rust",
+      "gleam",
+      "elm"
+    ],
+    "quiz": {
+      "question": "Pourquoi Tony Hoare a-t-il introduit la référence nulle ?",
+      "choix": [
+        "Pour accélérer les calculs scientifiques",
+        "Parce que la loi l'exigeait",
+        "Pour économiser le papier des cartes perforées",
+        "Parce que c'était facile à mettre en œuvre"
+      ],
+      "reponse": 3
+    }
+  },
+  {
+    "id": "canard-plastique",
+    "titre": "Le canard en plastique",
+    "type": "culture",
+    "rarete": "commune",
+    "annee": 1999,
+    "accroche": "Le meilleur débogueur coûte deux euros et flotte.",
+    "definition": "La méthode consiste à expliquer son code, ligne par ligne, à un canard en plastique. L'erreur apparaît souvent pendant l'explication.",
+    "utilite": "Formuler à voix haute oblige à vérifier ses hypothèses. Écrire une question détaillée à un collègue produit le même effet.",
+    "anecdote": "Elle vient du livre « The Pragmatic Programmer » (1999), qui raconte l'histoire d'un développeur se promenant avec son canard.",
+    "liens": [
+      "premier-bug",
+      "loi-brooks",
+      "hello-world"
+    ],
+    "quiz": {
+      "question": "Pourquoi parler à un canard aide-t-il à trouver un bug ?",
+      "choix": [
+        "Le canard contient un analyseur de code",
+        "Cela laisse au programme le temps de finir",
+        "Expliquer oblige à vérifier ses hypothèses",
+        "La couleur jaune améliore la concentration"
+      ],
+      "reponse": 2
+    }
+  },
+  {
+    "id": "hello-world",
+    "titre": "Hello, World!",
+    "type": "culture",
+    "rarete": "commune",
+    "annee": 1978,
+    "accroche": "Les deux mots les plus programmés de l'histoire.",
+    "definition": "Afficher « Hello, World! » est la tradition pour débuter dans un langage. C'est le plus petit programme qui prouve que tout est bien installé.",
+    "utilite": "Il vérifie d'un coup l'éditeur, le compilateur et l'exécution. Si lui ne marche pas, inutile de chercher plus loin.",
+    "exemple": {
+      "langage": "c",
+      "code": "#include <stdio.h>      // pour printf\n\nint main(void)\n{\n    printf(\"hello, world\\n\"); // \\n : retour à la ligne\n    return 0;                 // 0 : tout s'est bien passé\n}"
+    },
+    "anecdote": "Le livre de Kernighan et Ritchie sur le C l'a rendu célèbre en 1978, mais Kernighan l'utilisait déjà dans des documents internes des Bell Labs.",
+    "liens": [
+      "awk",
+      "unicode",
+      "canard-plastique"
+    ],
+    "quiz": {
+      "question": "Quel livre a popularisé « hello, world » ?",
+      "choix": [
+        "La Bible du programmeur COBOL",
+        "Le livre sur le C de Kernighan et Ritchie",
+        "Les mémoires d'Ada Lovelace",
+        "Le manuel du Macintosh"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "ada-lovelace",
+    "titre": "La note G d'Ada Lovelace",
+    "type": "culture",
+    "rarete": "rare",
+    "annee": 1843,
+    "accroche": "Un programme publié un siècle avant l'ordinateur.",
+    "definition": "En 1843, Ada Lovelace publie un algorithme destiné à la machine analytique de Charles Babbage, pour calculer des nombres de Bernoulli.",
+    "utilite": "Elle avait compris qu'une telle machine pourrait manipuler autre chose que des nombres, comme de la musique.",
+    "exemple": {
+      "langage": "python",
+      "code": "from fractions import Fraction\nfrom math import comb\n\n# Les nombres de Bernoulli, l'objectif de la note G\ndef bernoulli(n):\n    b = [Fraction(1)]\n    for m in range(1, n + 1):\n        somme = sum(comb(m + 1, k) * b[k] for k in range(m))\n        b.append(-somme / (m + 1))\n    return b[n]\n\nprint(bernoulli(8))  # -1/30"
+    },
+    "anecdote": "La machine n'a jamais été terminée, et l'algorithme contenait une petite erreur : sans doute le premier bug publié de l'histoire.",
+    "liens": [
+      "premier-bug",
+      "lambda-calcul",
+      "hello-world"
+    ],
+    "quiz": {
+      "question": "Pour quelle machine Ada Lovelace a-t-elle écrit son algorithme ?",
+      "choix": [
+        "L'ENIAC",
+        "La machine analytique de Babbage",
+        "Le Harvard Mark II",
+        "La Pascaline"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "porte-derobee-xz",
+    "titre": "La porte dérobée de xz",
+    "type": "culture",
+    "rarete": "legendaire",
+    "annee": 2024,
+    "accroche": "Une demi-seconde de retard a sauvé une bonne partie d'Internet.",
+    "definition": "En mars 2024, on découvre une porte dérobée dans xz, un outil de compression très répandu sous Linux, qui visait les connexions SSH.",
+    "utilite": "L'affaire montre la fragilité des projets essentiels portés par un bénévole isolé, et l'intérêt de surveiller toute la chaîne logicielle.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Quelle version de xz est installée ?\nxz --version\n# Les versions piégées étaient la 5.6.0 et la 5.6.1\n\n# Vérifier l'empreinte d'une archive téléchargée\nsha256sum -c SHA256SUMS\n\n# Attention : ici, l'archive officielle était piégée.\n# L'empreinte était donc bonne, mais pas le contenu !"
+    },
+    "anecdote": "L'ingénieur Andres Freund enquêtait sur des connexions SSH un peu trop lentes. L'auteur, sous le nom de « Jia Tan », avait mis plus de deux ans à gagner la confiance du projet.",
+    "liens": [
+      "ssh",
+      "left-pad",
+      "ver-morris",
+      "quine"
+    ],
+    "quiz": {
+      "question": "Qu'est-ce qui a trahi la porte dérobée de xz ?",
+      "choix": [
+        "Une facture d'électricité trop élevée",
+        "Un ralentissement des connexions SSH",
+        "Une alerte automatique d'un antivirus",
+        "Un message laissé par l'attaquant"
+      ],
+      "reponse": 1
+    }
+  },
+  {
+    "id": "racine-carree-inverse",
+    "titre": "0x5f3759df",
+    "type": "culture",
+    "rarete": "legendaire",
+    "annee": 1999,
+    "accroche": "Le nombre magique qui éclairait Quake III.",
+    "definition": "Cette astuce calcule une approximation de 1/√x en manipulant directement les bits d'un nombre flottant, puis en corrigeant une fois.",
+    "utilite": "Elle accélérait les calculs d'éclairage 3D. Les processeurs actuels ont une instruction dédiée, plus rapide.",
+    "exemple": {
+      "langage": "python",
+      "code": "import struct\n\ndef racine_inverse(x):\n    # Relire les bits du flottant comme un entier\n    i = struct.unpack(\"<I\", struct.pack(\"<f\", x))[0]\n    i = 0x5F3759DF - (i >> 1)  # la ligne magique\n    y = struct.unpack(\"<f\", struct.pack(\"<I\", i))[0]\n    # Une étape de Newton pour affiner\n    return y * (1.5 - 0.5 * x * y * y)\n\nprint(round(racine_inverse(4.0), 3))  # 0.499 (exact : 0.5)"
+    },
+    "anecdote": "Dans le code source de Quake III, la ligne magique est commentée d'un juron d'incompréhension. John Carmack n'en est pas l'auteur : l'astuce est plus ancienne.",
+    "liens": [
+      "virgule-flottante",
+      "threejs",
+      "loi-moore"
+    ],
+    "quiz": {
+      "question": "Que calcule la fonction associée à 0x5f3759df ?",
+      "choix": [
+        "Une approximation de 1/√x",
+        "L'adresse mémoire du joueur",
+        "Un nombre aléatoire",
+        "La valeur exacte de pi"
+      ],
+      "reponse": 0
+    }
+  }
+]
