@@ -1,0 +1,16 @@
+# Système
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+
+# Python (outils de développement)
+__pycache__/
+*.pyc
+
+# Divers
+*.log
+node_modules/
