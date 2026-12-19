@@ -4550,5 +4550,3405 @@
       "reponse": 3,
       "explication": "L'éditeur se connecte à la boîte, qui contient les bons outils. C'est pour cela que tout le monde obtient le même résultat."
     }
+  },
+  {
+    "id": "nextjs",
+    "titre": "Next.js",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment construire un site React avec des pages et un serveur ?",
+    "definition": "Next.js est un framework React qui organise les pages, le rendu et les routes serveur.",
+    "en_profondeur": "Comment construire un site React avec des pages et un serveur ?\n\nImagine un immeuble où chaque dossier indique une pièce accessible.\n\nDans App Router, crée un dossier par route et un fichier page.jsx. Le framework associe le chemin à ce composant et peut préparer son HTML sur le serveur.\n\nUne boutique affiche ses fiches produits avant même que le navigateur charge ses scripts.",
+    "compromis": "Très intégré, mais impose des conventions et parfois un serveur.",
+    "pieges": [
+      "Confondre composant serveur et client",
+      "Exposer un secret dans le code client"
+    ],
+    "en_vrai": "Une boutique affiche ses fiches produits avant même que le navigateur charge ses scripts.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "// app/page.jsx\nexport default function Page() {\n  return <h1>Bonjour</h1>;\n}"
+    },
+    "liens": [
+      "react-server-components",
+      "suspense-streaming"
+    ],
+    "quiz": {
+      "question": "Quel fichier définit une page App Router ?",
+      "choix": [
+        "package.json",
+        "style.css",
+        "index.sql",
+        "page.jsx"
+      ],
+      "reponse": 3,
+      "explication": "page.jsx. Next.js est un framework React qui organise les pages, le rendu et les routes serveur."
+    }
+  },
+  {
+    "id": "sveltekit",
+    "titre": "SvelteKit",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment transformer des composants Svelte en application complète ?",
+    "definition": "SvelteKit fournit le routage, le chargement des données et le rendu serveur pour Svelte.",
+    "en_profondeur": "Comment transformer des composants Svelte en application complète ?\n\nComme un classeur dont les intercalaires correspondent aux adresses du site.\n\nPlace un fichier +page.svelte dans un dossier de routes. Une fonction load peut fournir les données à la page. Un adaptateur prépare le déploiement.\n\nUn blog charge ses articles sur le serveur et navigue ensuite sans recharger tout le document.",
+    "compromis": "Peu de code répétitif, mais il faut connaître les conventions Svelte.",
+    "pieges": [
+      "Mettre un secret dans un load universel",
+      "Choisir un adaptateur incompatible"
+    ],
+    "en_vrai": "Un blog charge ses articles sur le serveur et navigue ensuite sans recharger tout le document.",
+    "exemple": {
+      "langage": "html",
+      "code": "<!-- src/routes/+page.svelte -->\n<h1>Mon blog</h1>\n<a href=\"/articles\">Articles</a>"
+    },
+    "liens": [
+      "signals",
+      "astro-islands"
+    ],
+    "quiz": {
+      "question": "Que représente +page.svelte ?",
+      "choix": [
+        "Un test unitaire",
+        "Un fichier de secrets",
+        "Une page de route",
+        "Un index SQL"
+      ],
+      "reponse": 2,
+      "explication": "Une page de route. SvelteKit fournit le routage, le chargement des données et le rendu serveur pour Svelte."
+    }
+  },
+  {
+    "id": "nuxt",
+    "titre": "Nuxt",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment organiser une application Vue sans tout configurer ?",
+    "definition": "Nuxt est un framework Vue qui fournit notamment le routage par fichiers et le rendu serveur.",
+    "en_profondeur": "Comment organiser une application Vue sans tout configurer ?\n\nComme une cuisine équipée où les outils sont déjà rangés.\n\nCrée une page dans pages. Nuxt construit la route correspondante. useFetch peut charger des données pendant le rendu et les transmettre au navigateur.\n\nUn catalogue affiche ses produits dès le premier chargement.",
+    "compromis": "Configuration réduite, mais conventions spécifiques à Nuxt.",
+    "pieges": [
+      "Utiliser window pendant le rendu serveur",
+      "Oublier les erreurs de chargement"
+    ],
+    "en_vrai": "Un catalogue affiche ses produits dès le premier chargement.",
+    "exemple": {
+      "langage": "html",
+      "code": "<!-- pages/index.vue -->\n<script setup>\nconst { data } = await useFetch('/api/produits')\n</script>\n<template><pre>{{ data }}</pre></template>"
+    },
+    "liens": [
+      "astro-islands",
+      "signals"
+    ],
+    "quiz": {
+      "question": "Quel est le framework de composants utilisé par Nuxt ?",
+      "choix": [
+        "React",
+        "Flutter",
+        "Angular",
+        "Vue"
+      ],
+      "reponse": 3,
+      "explication": "Vue. Nuxt est un framework Vue qui fournit notamment le routage par fichiers et le rendu serveur."
+    }
+  },
+  {
+    "id": "remix",
+    "titre": "Remix et React Router",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment charger et modifier les données d'une page au même endroit ?",
+    "definition": "Le modèle de Remix associe des fonctions de chargement et des actions aux routes React, repris dans React Router en mode framework.",
+    "en_profondeur": "Comment charger et modifier les données d'une page au même endroit ?\n\nComme un guichet qui sait à la fois consulter et modifier un dossier.\n\nUn loader récupère les données. Une action traite un formulaire. Après une modification, le routeur peut recharger les données concernées.\n\nUn gestionnaire de tâches ajoute une tâche puis rafraîchit la liste.",
+    "compromis": "Les formulaires et les données restent proches de la route, mais il faut comprendre leur cycle de vie.",
+    "pieges": [
+      "Faire confiance aux champs du formulaire",
+      "Confondre loader et action"
+    ],
+    "en_vrai": "Un gestionnaire de tâches ajoute une tâche puis rafraîchit la liste.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "export async function loader() {\n  return { titre: 'Mes tâches' };\n}\nexport default function Page({ loaderData }) {\n  return <h1>{loaderData.titre}</h1>;\n}"
+    },
+    "liens": [
+      "react-server-components",
+      "optimistic-ui"
+    ],
+    "quiz": {
+      "question": "Quel rôle joue un loader ?",
+      "choix": [
+        "Compiler CSS",
+        "Chiffrer un mot de passe",
+        "Charger les données d'une route",
+        "Créer un index"
+      ],
+      "reponse": 2,
+      "explication": "Charger les données d'une route. Le modèle de Remix associe des fonctions de chargement et des actions aux routes React, repris dans React Router en mode framework."
+    }
+  },
+  {
+    "id": "hono",
+    "titre": "Hono",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment créer une petite API JavaScript portable ?",
+    "definition": "Hono est un framework HTTP léger compatible avec plusieurs environnements JavaScript.",
+    "en_profondeur": "Comment créer une petite API JavaScript portable ?\n\nComme un standard téléphonique qui dirige chaque appel vers le bon service.\n\nDéclare une route avec sa méthode et son chemin. Une fonction reçoit le contexte de la requête et renvoie une réponse. Le déploiement dépend de l'environnement choisi.\n\nUne fonction en périphérie du cloud renvoie un catalogue JSON.",
+    "compromis": "Léger et portable, mais les services disponibles varient selon l'environnement.",
+    "pieges": [
+      "Supposer que toutes les API Node existent partout",
+      "Oublier la validation"
+    ],
+    "en_vrai": "Une fonction en périphérie du cloud renvoie un catalogue JSON.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "import { Hono } from 'hono';\nconst app = new Hono();\napp.get('/bonjour', c => c.json({ ok: true }));\nexport default app;"
+    },
+    "liens": [
+      "edge-functions",
+      "zod"
+    ],
+    "quiz": {
+      "question": "Que fait app.get ?",
+      "choix": [
+        "Crée une table",
+        "Installe Node",
+        "Lance un test",
+        "Associe une requête GET à une fonction"
+      ],
+      "reponse": 3,
+      "explication": "Associe une requête GET à une fonction. Hono est un framework HTTP léger compatible avec plusieurs environnements JavaScript."
+    }
+  },
+  {
+    "id": "shadcn-ui",
+    "titre": "shadcn/ui",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment personnaliser des composants sans dépendre entièrement d'une bibliothèque ?",
+    "definition": "shadcn/ui distribue du code de composants que le développeur ajoute à son projet et peut modifier.",
+    "en_profondeur": "Comment personnaliser des composants sans dépendre entièrement d'une bibliothèque ?\n\nComme acheter un patron de couture plutôt qu'un vêtement fermé.\n\nChoisis un composant et ajoute-le au projet avec l'outil prévu. Le fichier devient une partie de ton code. Tu peux modifier son style et son comportement.\n\nUn tableau de bord adapte ses boutons et fenêtres à sa charte graphique.",
+    "compromis": "Contrôle important, mais les mises à jour du code copié restent à gérer.",
+    "pieges": [
+      "Supprimer les attributs d'accessibilité",
+      "Écraser ses modifications lors d'une mise à jour"
+    ],
+    "en_vrai": "Un tableau de bord adapte ses boutons et fenêtres à sa charte graphique.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "import { Button } from '@/components/ui/button';\nexport default function Page() {\n  return <Button>Valider</Button>;\n}"
+    },
+    "liens": [
+      "tailwind",
+      "web-components"
+    ],
+    "quiz": {
+      "question": "Où se trouve le code des composants ajoutés ?",
+      "choix": [
+        "Uniquement sur un CDN",
+        "Dans le navigateur sans fichier source",
+        "Dans la base SQL",
+        "Dans le projet"
+      ],
+      "reponse": 3,
+      "explication": "Dans le projet. shadcn/ui distribue du code de composants que le développeur ajoute à son projet et peut modifier."
+    }
+  },
+  {
+    "id": "css-subgrid",
+    "titre": "CSS Subgrid",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment aligner des éléments appartenant à des cartes différentes ?",
+    "definition": "Subgrid permet à une grille CSS imbriquée de reprendre les pistes de sa grille parente.",
+    "en_profondeur": "Comment aligner des éléments appartenant à des cartes différentes ?\n\nComme plusieurs tiroirs qui partagent les mêmes séparations verticales.\n\nDéfinis les colonnes ou lignes du parent avec Grid. Fais occuper plusieurs pistes à l'enfant. Déclare subgrid sur l'axe à partager.\n\nDes cartes produits alignent leurs titres, descriptions et prix malgré des textes de tailles différentes.",
+    "compromis": "Évite les hauteurs forcées, mais nécessite une structure de grille adaptée.",
+    "pieges": [
+      "Oublier de faire couvrir plusieurs pistes",
+      "Confondre subgrid et une grille indépendante"
+    ],
+    "en_vrai": "Des cartes produits alignent leurs titres, descriptions et prix malgré des textes de tailles différentes.",
+    "exemple": {
+      "langage": "css",
+      "code": ".liste { display: grid; grid-template-columns: repeat(3, 1fr); }\n.carte { display: grid; grid-column: span 3; grid-template-columns: subgrid; }"
+    },
+    "liens": [
+      "container-queries",
+      "css-has"
+    ],
+    "quiz": {
+      "question": "Que reprend subgrid ?",
+      "choix": [
+        "Les données JSON",
+        "Les couleurs du navigateur",
+        "Les pistes de la grille parente",
+        "Les dimensions de l'écran uniquement"
+      ],
+      "reponse": 2,
+      "explication": "Les pistes de la grille parente. Subgrid permet à une grille CSS imbriquée de reprendre les pistes de sa grille parente."
+    }
+  },
+  {
+    "id": "css-anchor-positioning",
+    "titre": "CSS Anchor Positioning",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment placer une infobulle près de son bouton sans calculer ses coordonnées ?",
+    "definition": "Le positionnement par ancre CSS permet de placer un élément relativement à un autre élément nommé.",
+    "en_profondeur": "Comment placer une infobulle près de son bouton sans calculer ses coordonnées ?\n\nComme accrocher une étiquette à un objet plutôt qu'au mur.\n\nDonne un nom d'ancre au bouton. Associe la bulle à ce nom et utilise position-area pour choisir son emplacement. Prévois un style de secours si nécessaire.\n\nUn menu contextuel reste aligné sur son déclencheur.",
+    "compromis": "Moins de JavaScript, mais vérifier la compatibilité des navigateurs.",
+    "pieges": [
+      "Réutiliser un nom ambigu",
+      "Oublier le positionnement de secours"
+    ],
+    "en_vrai": "Un menu contextuel reste aligné sur son déclencheur.",
+    "exemple": {
+      "langage": "css",
+      "code": "button { anchor-name: --bouton; }\n.bulle { position: absolute; position-anchor: --bouton; position-area: bottom; }"
+    },
+    "liens": [
+      "view-transitions",
+      "container-queries"
+    ],
+    "quiz": {
+      "question": "À quoi sert anchor-name ?",
+      "choix": [
+        "Nommer une animation",
+        "Créer une route",
+        "Identifier l'élément de référence",
+        "Définir une couleur"
+      ],
+      "reponse": 2,
+      "explication": "Identifier l'élément de référence. Le positionnement par ancre CSS permet de placer un élément relativement à un autre élément nommé."
+    }
+  },
+  {
+    "id": "web-workers",
+    "titre": "Web Workers",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment éviter qu'un gros calcul bloque une page ?",
+    "definition": "Un Web Worker exécute du JavaScript dans un contexte séparé de celui de l'interface.",
+    "en_profondeur": "Comment éviter qu'un gros calcul bloque une page ?\n\nComme confier un calcul à un collègue pendant que tu accueilles les clients.\n\nCrée un worker à partir d'un fichier. Envoie-lui les données avec postMessage. Il renvoie le résultat par message sans manipuler directement la page.\n\nUn éditeur traite une grande image tout en gardant ses boutons utilisables.",
+    "compromis": "Interface plus fluide, mais échanges de données et création du worker ont un coût.",
+    "pieges": [
+      "Accéder au DOM depuis le worker",
+      "Copier inutilement de très gros tableaux"
+    ],
+    "en_vrai": "Un éditeur traite une grande image tout en gardant ses boutons utilisables.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "// main.js\nconst w = new Worker('calcul.js');\nw.onmessage = e => console.log(e.data);\nw.postMessage(10);\n// calcul.js\nself.onmessage = e => self.postMessage(e.data ** 2);"
+    },
+    "liens": [
+      "async-await",
+      "webassembly"
+    ],
+    "quiz": {
+      "question": "Un worker peut-il modifier directement le DOM ?",
+      "choix": [
+        "Non, il communique par messages",
+        "Seulement avec CSS",
+        "Oui, toujours",
+        "Seulement avec SQL"
+      ],
+      "reponse": 0,
+      "explication": "Non, il communique par messages. Un Web Worker exécute du JavaScript dans un contexte séparé de celui de l'interface."
+    }
+  },
+  {
+    "id": "indexeddb",
+    "titre": "IndexedDB",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment conserver beaucoup de données structurées dans le navigateur ?",
+    "definition": "IndexedDB est une base de données locale asynchrone intégrée au navigateur.",
+    "en_profondeur": "Comment conserver beaucoup de données structurées dans le navigateur ?\n\nComme une armoire de dossiers avec des clés pour retrouver chaque fiche.\n\nOuvre une base avec une version. Crée un magasin d'objets lors de sa création ou mise à niveau. Utilise une transaction pour lire ou écrire.\n\nUne application de notes garde des documents disponibles hors connexion.",
+    "compromis": "Plus adapté aux volumes structurés que localStorage, mais API plus complexe et stockage non garanti éternellement.",
+    "pieges": [
+      "Oublier la gestion des erreurs",
+      "Considérer les données locales comme une sauvegarde permanente"
+    ],
+    "en_vrai": "Une application de notes garde des documents disponibles hors connexion.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "const req = indexedDB.open('notes', 1);\nreq.onupgradeneeded = () => req.result.createObjectStore('notes');\nreq.onsuccess = () => {\n  const tx = req.result.transaction('notes', 'readwrite');\n  tx.objectStore('notes').put('Bonjour', 1);\n};"
+    },
+    "liens": [
+      "local-first",
+      "service-worker"
+    ],
+    "quiz": {
+      "question": "Quand créer un magasin d'objets ?",
+      "choix": [
+        "Dans une feuille CSS",
+        "Après fermeture du navigateur",
+        "Pendant une mise à niveau de la base",
+        "À chaque lecture"
+      ],
+      "reponse": 2,
+      "explication": "Pendant une mise à niveau de la base. IndexedDB est une base de données locale asynchrone intégrée au navigateur."
+    }
+  },
+  {
+    "id": "spring-boot",
+    "titre": "Spring Boot",
+    "type": "architecture",
+    "rarete": "rare",
+    "accroche": "Comment lancer une API Java sans configurer chaque composant à la main ?",
+    "definition": "Spring Boot simplifie la configuration et le démarrage des applications Spring.",
+    "en_profondeur": "Comment lancer une API Java sans configurer chaque composant à la main ?\n\nComme un atelier livré avec les outils déjà branchés.\n\nAjoute les dépendances nécessaires, déclare une classe de démarrage et un contrôleur. Spring configure les composants compatibles et lance le serveur intégré.\n\nUne API de réservation expose les cabines disponibles.",
+    "compromis": "Démarrage rapide, mais comprendre la configuration automatique reste nécessaire.",
+    "pieges": [
+      "Exposer des routes sans autorisation",
+      "Confondre Spring et Spring Boot"
+    ],
+    "en_vrai": "Une API de réservation expose les cabines disponibles.",
+    "exemple": {
+      "langage": "java",
+      "code": "@SpringBootApplication\n@RestController\npublic class App {\n  @GetMapping(\"/bonjour\")\n  String bonjour() { return \"Bonjour\"; }\n  public static void main(String[] args) {\n    SpringApplication.run(App.class, args);\n  }\n}"
+    },
+    "liens": [
+      "architecture-hexagonale",
+      "openapi"
+    ],
+    "quiz": {
+      "question": "Que simplifie Spring Boot ?",
+      "choix": [
+        "Le dessin 3D",
+        "La syntaxe SQL",
+        "La compilation CSS",
+        "La configuration et le lancement de Spring"
+      ],
+      "reponse": 3,
+      "explication": "La configuration et le lancement de Spring. Spring Boot simplifie la configuration et le démarrage des applications Spring."
+    }
+  },
+  {
+    "id": "nestjs",
+    "titre": "NestJS",
+    "type": "architecture",
+    "rarete": "rare",
+    "accroche": "Comment structurer une grande API TypeScript ?",
+    "definition": "NestJS organise les applications serveur en modules, contrôleurs et services.",
+    "en_profondeur": "Comment structurer une grande API TypeScript ?\n\nComme un magasin avec un accueil et des rayons spécialisés.\n\nUn contrôleur reçoit les requêtes. Il appelle un service contenant la logique. Un module déclare les composants que Nest doit assembler.\n\nUne API de commandes sépare les routes des règles de calcul du prix.",
+    "compromis": "Structure claire en équipe, mais davantage de conventions pour une petite API.",
+    "pieges": [
+      "Mettre toute la logique dans le contrôleur",
+      "Oublier la validation des entrées"
+    ],
+    "en_vrai": "Une API de commandes sépare les routes des règles de calcul du prix.",
+    "exemple": {
+      "langage": "typescript",
+      "code": "import { Controller, Get } from '@nestjs/common';\n@Controller('produits')\nexport class ProduitsController {\n  @Get()\n  liste() { return ['Vélo']; }\n}"
+    },
+    "liens": [
+      "architecture-hexagonale",
+      "zod"
+    ],
+    "quiz": {
+      "question": "Quel composant reçoit les requêtes HTTP ?",
+      "choix": [
+        "Le navigateur uniquement",
+        "Le compilateur SQL",
+        "La feuille CSS",
+        "Le contrôleur"
+      ],
+      "reponse": 3,
+      "explication": "Le contrôleur. NestJS organise les applications serveur en modules, contrôleurs et services."
+    }
+  },
+  {
+    "id": "laravel",
+    "titre": "Laravel",
+    "type": "architecture",
+    "rarete": "rare",
+    "accroche": "Comment construire rapidement une application PHP organisée ?",
+    "definition": "Laravel est un framework PHP qui fournit notamment des routes, un ORM et des outils de validation.",
+    "en_profondeur": "Comment construire rapidement une application PHP organisée ?\n\nComme un kit de construction avec des pièces compatibles.\n\nDéclare une route, associe-la à une fonction ou un contrôleur, puis utilise un modèle pour lire les données. Un ORM traduit les opérations sur les objets en requêtes SQL.\n\nUn site de location gère ses réservations et ses utilisateurs.",
+    "compromis": "Productif, mais les abstractions peuvent masquer des requêtes coûteuses.",
+    "pieges": [
+      "Oublier les autorisations",
+      "Déclencher des requêtes N+1"
+    ],
+    "en_vrai": "Un site de location gère ses réservations et ses utilisateurs.",
+    "exemple": {
+      "langage": "php",
+      "code": "use Illuminate\\Support\\Facades\\Route;\nRoute::get('/bonjour', function () {\n    return ['message' => 'Bonjour'];\n});"
+    },
+    "liens": [
+      "n-plus-un",
+      "migrations-sans-coupure"
+    ],
+    "quiz": {
+      "question": "À quoi sert une route ?",
+      "choix": [
+        "Compresser une image",
+        "Créer un mot de passe",
+        "Associer une adresse à un traitement",
+        "Dessiner un logo"
+      ],
+      "reponse": 2,
+      "explication": "Associer une adresse à un traitement. Laravel est un framework PHP qui fournit notamment des routes, un ORM et des outils de validation."
+    }
+  },
+  {
+    "id": "django",
+    "titre": "Django",
+    "type": "architecture",
+    "rarete": "rare",
+    "accroche": "Comment créer un site Python avec une administration et une base de données ?",
+    "definition": "Django fournit un ensemble intégré pour développer des applications web Python.",
+    "en_profondeur": "Comment créer un site Python avec une administration et une base de données ?\n\nComme un bureau livré avec son système de classement et son accueil.\n\nDécris les modèles de données. Associe les adresses à des vues qui renvoient des réponses. Les migrations font évoluer les tables.\n\nUn catalogue interne utilise l'administration Django pour modifier ses fiches.",
+    "compromis": "Beaucoup de fonctions intégrées, mais conventions à apprendre.",
+    "pieges": [
+      "Laisser DEBUG actif en production",
+      "Oublier les contrôles d'accès"
+    ],
+    "en_vrai": "Un catalogue interne utilise l'administration Django pour modifier ses fiches.",
+    "exemple": {
+      "langage": "python",
+      "code": "from django.http import JsonResponse\nfrom django.urls import path\n\ndef bonjour(request):\n    return JsonResponse({'message': 'Bonjour'})\n\nurlpatterns = [path('bonjour/', bonjour)]"
+    },
+    "liens": [
+      "migrations-sans-coupure",
+      "csrf"
+    ],
+    "quiz": {
+      "question": "Que fait une vue Django ?",
+      "choix": [
+        "Crée une image",
+        "Compile Java",
+        "Installe Python",
+        "Traite une requête et renvoie une réponse"
+      ],
+      "reponse": 3,
+      "explication": "Traite une requête et renvoie une réponse. Django fournit un ensemble intégré pour développer des applications web Python."
+    }
+  },
+  {
+    "id": "fastify",
+    "titre": "Fastify",
+    "type": "architecture",
+    "rarete": "rare",
+    "accroche": "Comment créer une API Node.js avec validation et faible surcharge ?",
+    "definition": "Fastify est un framework HTTP Node.js qui permet de définir des schémas de validation et de réponse.",
+    "en_profondeur": "Comment créer une API Node.js avec validation et faible surcharge ?\n\nComme un guichet qui vérifie les formulaires avant de les transmettre.\n\nDéclare une route et son schéma. Fastify valide les entrées configurées avant le traitement et peut sérialiser la réponse selon son schéma.\n\nUne API de produits refuse les identifiants mal formés.",
+    "compromis": "Bon contrôle des échanges, mais les schémas doivent rester cohérents.",
+    "pieges": [
+      "Oublier le schéma des entrées",
+      "Utiliser des extensions incompatibles"
+    ],
+    "en_vrai": "Une API de produits refuse les identifiants mal formés.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "import Fastify from 'fastify';\nconst app = Fastify();\napp.get('/bonjour', async () => ({ ok: true }));\nawait app.listen({ port: 3000 });"
+    },
+    "liens": [
+      "zod",
+      "openapi"
+    ],
+    "quiz": {
+      "question": "Quel environnement exécute Fastify ?",
+      "choix": [
+        "Node.js",
+        "Le moteur CSS",
+        "La JVM uniquement",
+        "SQLite seul"
+      ],
+      "reponse": 0,
+      "explication": "Node.js. Fastify est un framework HTTP Node.js qui permet de définir des schémas de validation et de réponse."
+    }
+  },
+  {
+    "id": "grpc",
+    "titre": "gRPC",
+    "type": "distribue",
+    "rarete": "rare",
+    "accroche": "Comment faire communiquer deux services avec un contrat typé ?",
+    "definition": "gRPC est un système d'appels de procédures distantes qui utilise généralement Protocol Buffers pour décrire les messages.",
+    "en_profondeur": "Comment faire communiquer deux services avec un contrat typé ?\n\nComme deux bureaux qui utilisent le même formulaire normalisé.\n\nDécris le service et ses messages dans un fichier proto. Génère les interfaces client et serveur. Le client appelle une méthode distante avec un message structuré.\n\nDeux services de livraison échangent des demandes de suivi.",
+    "compromis": "Contrats précis et échanges efficaces, mais moins direct à utiliser depuis un navigateur.",
+    "pieges": [
+      "Réutiliser un numéro de champ supprimé",
+      "Oublier les délais d'attente"
+    ],
+    "en_vrai": "Deux services de livraison échangent des demandes de suivi.",
+    "exemple": {
+      "langage": "text",
+      "code": "syntax = \"proto3\";\nmessage Demande { string id = 1; }\nmessage Reponse { string etat = 1; }\nservice Suivi { rpc Lire(Demande) returns (Reponse); }"
+    },
+    "liens": [
+      "openapi",
+      "contract-testing"
+    ],
+    "quiz": {
+      "question": "À quoi sert le fichier proto ?",
+      "choix": [
+        "Créer un conteneur",
+        "Décrire les messages et services",
+        "Définir le CSS",
+        "Stocker les mots de passe"
+      ],
+      "reponse": 1,
+      "explication": "Décrire les messages et services. gRPC est un système d'appels de procédures distantes qui utilise généralement Protocol Buffers pour décrire les messages."
+    }
+  },
+  {
+    "id": "dependency-injection",
+    "titre": "Injection de dépendances",
+    "type": "architecture",
+    "rarete": "commune",
+    "accroche": "Comment remplacer facilement un service utilisé par une classe ?",
+    "definition": "L'injection de dépendances consiste à fournir à un objet les composants dont il a besoin plutôt que de les créer à l'intérieur.",
+    "en_profondeur": "Comment remplacer facilement un service utilisé par une classe ?\n\nComme donner un outil à un artisan au lieu de l'obliger à fabriquer son outil.\n\nDéclare la dépendance dans le constructeur. Le code d'assemblage choisit une implémentation et la transmet. Un test peut fournir une version factice.\n\nUn service de réservation utilise une fausse passerelle de paiement pendant un test.",
+    "compromis": "Facilite le remplacement et les tests, mais trop d'indirections compliquent la lecture.",
+    "pieges": [
+      "Créer quand même la dépendance dans la classe",
+      "Injecter des services inutiles"
+    ],
+    "en_vrai": "Un service de réservation utilise une fausse passerelle de paiement pendant un test.",
+    "exemple": {
+      "langage": "java",
+      "code": "interface Mail { void envoyer(String texte); }\nclass Commande {\n  private final Mail mail;\n  Commande(Mail mail) { this.mail = mail; }\n  void confirmer() { mail.envoyer(\"OK\"); }\n}"
+    },
+    "liens": [
+      "architecture-hexagonale",
+      "monolithe-modulaire"
+    ],
+    "quiz": {
+      "question": "Qui choisit la dépendance injectée ?",
+      "choix": [
+        "La classe qui la reçoit obligatoirement",
+        "La base SQL",
+        "Le navigateur",
+        "Le code qui assemble les objets"
+      ],
+      "reponse": 3,
+      "explication": "Le code qui assemble les objets. L'injection de dépendances consiste à fournir à un objet les composants dont il a besoin plutôt que de les créer à l'intérieur."
+    }
+  },
+  {
+    "id": "repository-pattern",
+    "titre": "Repository Pattern",
+    "type": "architecture",
+    "rarete": "rare",
+    "accroche": "Comment isoler la logique métier des requêtes de stockage ?",
+    "definition": "Un repository fournit une interface de lecture et d'écriture des objets métier sans exposer les détails du stockage.",
+    "en_profondeur": "Comment isoler la logique métier des requêtes de stockage ?\n\nComme un bibliothécaire qui retrouve un livre sans te demander où il est rangé.\n\nDéfinis les opérations nécessaires au métier. Implémente-les avec SQL ou un autre stockage. Le service appelle cette interface plutôt que la base directement.\n\nUne application de location retrouve un vélo par identifiant.",
+    "compromis": "Sépare les responsabilités, mais une couche inutile peut dupliquer un ORM.",
+    "pieges": [
+      "Exposer des détails SQL dans le métier",
+      "Créer un repository générique trop complexe"
+    ],
+    "en_vrai": "Une application de location retrouve un vélo par identifiant.",
+    "exemple": {
+      "langage": "java",
+      "code": "interface Velos {\n  Velo trouver(long id);\n  void enregistrer(Velo velo);\n}\nrecord Velo(long id, String nom) {}"
+    },
+    "liens": [
+      "architecture-hexagonale",
+      "prisma"
+    ],
+    "quiz": {
+      "question": "Que masque un repository ?",
+      "choix": [
+        "Les règles métier",
+        "Le nom des objets",
+        "Les détails du stockage",
+        "Les erreurs de compilation"
+      ],
+      "reponse": 2,
+      "explication": "Les détails du stockage. Un repository fournit une interface de lecture et d'écriture des objets métier sans exposer les détails du stockage."
+    }
+  },
+  {
+    "id": "dto",
+    "titre": "DTO",
+    "type": "architecture",
+    "rarete": "commune",
+    "accroche": "Comment envoyer uniquement les champs nécessaires à un client ?",
+    "definition": "Un Data Transfer Object est un objet destiné à transporter des données entre deux parties d'une application.",
+    "en_profondeur": "Comment envoyer uniquement les champs nécessaires à un client ?\n\nComme un bordereau qui ne contient que les informations nécessaires à la livraison.\n\nDéfinis les champs attendus. Convertis l'objet interne vers ce format avant de l'envoyer. Valide les DTO reçus avant de les utiliser.\n\nUne API renvoie le nom d'un utilisateur sans son empreinte de mot de passe.",
+    "compromis": "Contrat explicite, mais conversions supplémentaires.",
+    "pieges": [
+      "Renvoyer directement une entité sensible",
+      "Confondre DTO et validation automatique"
+    ],
+    "en_vrai": "Une API renvoie le nom d'un utilisateur sans son empreinte de mot de passe.",
+    "exemple": {
+      "langage": "java",
+      "code": "record Utilisateur(long id, String nom, String hash) {}\nrecord Profil(long id, String nom) {}\nclass Conversion {\n  static Profil publicProfil(Utilisateur u) {\n    return new Profil(u.id(), u.nom());\n  }\n}"
+    },
+    "liens": [
+      "openapi",
+      "zod"
+    ],
+    "quiz": {
+      "question": "Pourquoi créer un DTO public ?",
+      "choix": [
+        "Supprimer les tests",
+        "Remplacer la base",
+        "Accélérer tous les calculs",
+        "Limiter les champs exposés"
+      ],
+      "reponse": 3,
+      "explication": "Limiter les champs exposés. Un Data Transfer Object est un objet destiné à transporter des données entre deux parties d'une application."
+    }
+  },
+  {
+    "id": "api-gateway",
+    "titre": "API Gateway",
+    "type": "architecture",
+    "rarete": "rare",
+    "accroche": "Comment présenter une entrée unique vers plusieurs services ?",
+    "definition": "Une API Gateway reçoit les requêtes des clients et les dirige vers les services concernés.",
+    "en_profondeur": "Comment présenter une entrée unique vers plusieurs services ?\n\nComme l'accueil d'un hôpital qui oriente les patients vers les bons services.\n\nLe client appelle une adresse commune. La passerelle applique les règles prévues, choisit le service puis transmet la requête et la réponse.\n\nUne application mobile appelle une passerelle pour les comptes et les réservations.",
+    "compromis": "Centralise certaines règles, mais devient un composant critique.",
+    "pieges": [
+      "Y placer toute la logique métier",
+      "Oublier les délais et la disponibilité"
+    ],
+    "en_vrai": "Une application mobile appelle une passerelle pour les comptes et les réservations.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "const routes = { '/produits': 'https://catalogue.example' };\nfunction destination(chemin) {\n  return routes[chemin] ?? null;\n}\nconsole.log(destination('/produits'));"
+    },
+    "liens": [
+      "bff",
+      "limitation-debit"
+    ],
+    "quiz": {
+      "question": "Quel est le rôle principal d'une gateway ?",
+      "choix": [
+        "Diriger les requêtes vers les services",
+        "Remplacer toutes les bases",
+        "Compiler le frontend",
+        "Dessiner les écrans"
+      ],
+      "reponse": 0,
+      "explication": "Diriger les requêtes vers les services. Une API Gateway reçoit les requêtes des clients et les dirige vers les services concernés."
+    }
+  },
+  {
+    "id": "supabase",
+    "titre": "Supabase",
+    "type": "base-de-donnees",
+    "rarete": "rare",
+    "accroche": "Comment ajouter comptes et données à une application rapidement ?",
+    "definition": "Supabase fournit des services backend autour de PostgreSQL, dont une API et l'authentification.",
+    "en_profondeur": "Comment ajouter comptes et données à une application rapidement ?\n\nComme louer un atelier déjà équipé.\n\nCrée une table, configure ses politiques d'accès et utilise le client Supabase pour la lire. Le serveur vérifie les permissions.\n\nUne application de notes permet à chaque utilisateur de retrouver ses documents.",
+    "compromis": "Rapide à intégrer, mais les politiques et coûts restent à gérer.",
+    "pieges": [
+      "Exposer la clé service_role",
+      "Oublier les politiques RLS"
+    ],
+    "en_vrai": "Une application de notes permet à chaque utilisateur de retrouver ses documents.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "const { data, error } = await supabase.from('notes').select('id,titre');\nif (error) throw error;\nconsole.log(data);"
+    },
+    "liens": [
+      "row-level-security",
+      "jwt"
+    ],
+    "quiz": {
+      "question": "Quelle base utilise Supabase ?",
+      "choix": [
+        "PostgreSQL",
+        "Redis uniquement",
+        "Un fichier CSS",
+        "MongoDB"
+      ],
+      "reponse": 0,
+      "explication": "PostgreSQL. Supabase fournit des services backend autour de PostgreSQL, dont une API et l'authentification."
+    }
+  },
+  {
+    "id": "pgvector",
+    "titre": "pgvector",
+    "type": "base-de-donnees",
+    "rarete": "rare",
+    "accroche": "Comment rechercher des textes proches par leur sens dans PostgreSQL ?",
+    "definition": "pgvector ajoute un type vecteur et des opérateurs de distance à PostgreSQL.",
+    "en_profondeur": "Comment rechercher des textes proches par leur sens dans PostgreSQL ?\n\nComme ranger des livres sur une carte selon leurs ressemblances.\n\nInstalle l'extension et stocke les vecteurs produits par un modèle. Trie les lignes par distance au vecteur de recherche. Un index adapté peut accélérer cette opération.\n\nUn moteur de recherche retrouve des articles similaires à une question.",
+    "compromis": "Réunit SQL et recherche vectorielle, mais exige des vecteurs cohérents et des réglages d'index.",
+    "pieges": [
+      "Mélanger des modèles incompatibles",
+      "Confondre distance et similarité"
+    ],
+    "en_vrai": "Un moteur de recherche retrouve des articles similaires à une question.",
+    "exemple": {
+      "langage": "sql",
+      "code": "CREATE EXTENSION IF NOT EXISTS vector;\nCREATE TABLE docs (id int, v vector(3));\nINSERT INTO docs VALUES (1, '[1,2,3]');\nSELECT id FROM docs ORDER BY v <-> '[1,2,4]' LIMIT 5;"
+    },
+    "liens": [
+      "embeddings",
+      "hnsw"
+    ],
+    "quiz": {
+      "question": "Que stocke le type vector ?",
+      "choix": [
+        "Une suite de nombres",
+        "Une route HTTP",
+        "Un mot de passe",
+        "Une image obligatoirement"
+      ],
+      "reponse": 0,
+      "explication": "Une suite de nombres. pgvector ajoute un type vecteur et des opérateurs de distance à PostgreSQL."
+    }
+  },
+  {
+    "id": "redis",
+    "titre": "Redis",
+    "type": "base-de-donnees",
+    "rarete": "commune",
+    "accroche": "Comment éviter de relire la base pour chaque demande fréquente ?",
+    "definition": "Redis est un stockage de données en mémoire qui propose notamment des clés, listes et ensembles.",
+    "en_profondeur": "Comment éviter de relire la base pour chaque demande fréquente ?\n\nComme un tiroir de fiches souvent utilisées près du bureau.\n\nChoisis une clé stable. Enregistre une valeur avec une durée de vie si elle sert de cache. Relis-la rapidement et recharge la source si elle manque.\n\nUn catalogue garde temporairement ses produits populaires.",
+    "compromis": "Rapide, mais la mémoire coûte cher et la durabilité dépend de la configuration.",
+    "pieges": [
+      "Ne jamais expirer les clés de cache",
+      "Traiter un cache comme une source toujours exacte"
+    ],
+    "en_vrai": "Un catalogue garde temporairement ses produits populaires.",
+    "exemple": {
+      "langage": "text",
+      "code": "SET produit:42 \"Velo\" EX 60\nGET produit:42\nTTL produit:42"
+    },
+    "liens": [
+      "cache-stampede",
+      "limitation-debit"
+    ],
+    "quiz": {
+      "question": "Que signifie EX 60 ?",
+      "choix": [
+        "60 copies",
+        "60 octets maximum",
+        "60 utilisateurs",
+        "Expiration après 60 secondes"
+      ],
+      "reponse": 3,
+      "explication": "Expiration après 60 secondes. Redis est un stockage de données en mémoire qui propose notamment des clés, listes et ensembles."
+    }
+  },
+  {
+    "id": "mongodb",
+    "titre": "MongoDB",
+    "type": "base-de-donnees",
+    "rarete": "rare",
+    "accroche": "Comment stocker des documents dont les champs peuvent varier ?",
+    "definition": "MongoDB est une base orientée documents qui stocke des objets BSON, un format binaire proche de JSON.",
+    "en_profondeur": "Comment stocker des documents dont les champs peuvent varier ?\n\nComme des dossiers dont chaque fiche peut contenir des rubriques différentes.\n\nCrée une collection et insère des documents. Interroge leurs champs avec des filtres. Ajoute des index pour les recherches fréquentes.\n\nUn catalogue stocke des caractéristiques différentes selon les produits.",
+    "compromis": "Souple, mais les relations et la cohérence doivent être conçues avec soin.",
+    "pieges": [
+      "Oublier les index",
+      "Dupliquer des données sans stratégie de mise à jour"
+    ],
+    "en_vrai": "Un catalogue stocke des caractéristiques différentes selon les produits.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "db.produits.insertOne({ nom: 'Vélo', roues: 2 });\ndb.produits.find({ roues: 2 });"
+    },
+    "liens": [
+      "jsonb",
+      "index-couvrant"
+    ],
+    "quiz": {
+      "question": "Quelle unité MongoDB stocke-t-il dans une collection ?",
+      "choix": [
+        "Un thread",
+        "Un composant React",
+        "Un document",
+        "Une feuille CSS"
+      ],
+      "reponse": 2,
+      "explication": "Un document. MongoDB est une base orientée documents qui stocke des objets BSON, un format binaire proche de JSON."
+    }
+  },
+  {
+    "id": "turso",
+    "titre": "Turso et libSQL",
+    "type": "base-de-donnees",
+    "rarete": "rare",
+    "accroche": "Comment utiliser une base compatible SQLite depuis une application distante ?",
+    "definition": "Turso propose un service de bases libSQL, un dérivé de SQLite, accessible via des clients distants.",
+    "en_profondeur": "Comment utiliser une base compatible SQLite depuis une application distante ?\n\nComme un petit carnet que plusieurs applications consultent via un service.\n\nCrée une base et récupère son adresse et un jeton. Utilise le client libSQL pour exécuter des requêtes. Garde le jeton privé sur le serveur.\n\nUn petit service stocke ses préférences dans une base SQL hébergée.",
+    "compromis": "Simple pour certains usages, mais les garanties de réplication et les limites dépendent du service.",
+    "pieges": [
+      "Exposer un jeton privé",
+      "Supposer que toutes les extensions SQLite sont disponibles"
+    ],
+    "en_vrai": "Un petit service stocke ses préférences dans une base SQL hébergée.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "import { createClient } from '@libsql/client';\nconst db = createClient({ url: process.env.DB_URL, authToken: process.env.DB_TOKEN });\nconsole.log(await db.execute('SELECT 1'));"
+    },
+    "liens": [
+      "sqlite-distribue",
+      "gestion-secrets"
+    ],
+    "quiz": {
+      "question": "Quel moteur a inspiré libSQL ?",
+      "choix": [
+        "MongoDB",
+        "SQLite",
+        "Redis",
+        "Elasticsearch"
+      ],
+      "reponse": 1,
+      "explication": "SQLite. Turso propose un service de bases libSQL, un dérivé de SQLite, accessible via des clients distants."
+    }
+  },
+  {
+    "id": "neon",
+    "titre": "Neon",
+    "type": "base-de-donnees",
+    "rarete": "rare",
+    "accroche": "Comment créer une base PostgreSQL de test sans copier manuellement toute la production ?",
+    "definition": "Neon est un service PostgreSQL qui sépare stockage et calcul et propose des branches de base.",
+    "en_profondeur": "Comment créer une base PostgreSQL de test sans copier manuellement toute la production ?\n\nComme créer une copie de travail d'un document avant de le modifier.\n\nCrée une branche à partir d'une base existante. Connecte ton application de test à son adresse. Les changements de cette branche restent séparés.\n\nUne équipe vérifie une migration dans un environnement temporaire.",
+    "compromis": "Branches pratiques, mais les données sensibles et les coûts doivent être maîtrisés.",
+    "pieges": [
+      "Copier des données personnelles sans précaution",
+      "Confondre les URL de test et production"
+    ],
+    "en_vrai": "Une équipe vérifie une migration dans un environnement temporaire.",
+    "exemple": {
+      "langage": "sql",
+      "code": "-- Sur la connexion de la branche de test\nALTER TABLE produits ADD COLUMN couleur text;\nSELECT couleur FROM produits LIMIT 1;"
+    },
+    "liens": [
+      "migrations-sans-coupure",
+      "pool-connexions"
+    ],
+    "quiz": {
+      "question": "À quoi sert une branche de base ?",
+      "choix": [
+        "Créer une branche CSS",
+        "Chiffrer tous les fichiers",
+        "Isoler des modifications de données et de schéma",
+        "Supprimer PostgreSQL"
+      ],
+      "reponse": 2,
+      "explication": "Isoler des modifications de données et de schéma. Neon est un service PostgreSQL qui sépare stockage et calcul et propose des branches de base."
+    }
+  },
+  {
+    "id": "meilisearch",
+    "titre": "Meilisearch",
+    "type": "base-de-donnees",
+    "rarete": "rare",
+    "accroche": "Comment proposer une recherche rapide qui tolère les fautes de frappe ?",
+    "definition": "Meilisearch est un moteur de recherche qui indexe des documents et classe les résultats.",
+    "en_profondeur": "Comment proposer une recherche rapide qui tolère les fautes de frappe ?\n\nComme un vendeur qui retrouve un produit même si tu prononces mal son nom.\n\nEnvoie les documents dans un index. Configure les champs recherchables et les filtres. Envoie une requête au moteur et affiche les résultats classés.\n\nUne boutique retrouve un vélo même si le client tape velo avec une faute.",
+    "compromis": "Bonne expérience de recherche, mais l'index doit rester synchronisé avec la base.",
+    "pieges": [
+      "Exposer une clé administrateur",
+      "Oublier les suppressions dans l'index"
+    ],
+    "en_vrai": "Une boutique retrouve un vélo même si le client tape velo avec une faute.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "const index = client.index('produits');\nawait index.addDocuments([{ id: 1, nom: 'Vélo électrique' }]);\n// Attendre la fin de l'indexation avant de rechercher.\nconst resultat = await index.search('velo');"
+    },
+    "liens": [
+      "recherche-hybride",
+      "change-data-capture"
+    ],
+    "quiz": {
+      "question": "Pourquoi maintenir un index séparé ?",
+      "choix": [
+        "Stocker les images en CSS",
+        "Compiler Java",
+        "Remplacer les mots de passe",
+        "Accélérer et améliorer la recherche"
+      ],
+      "reponse": 3,
+      "explication": "Accélérer et améliorer la recherche. Meilisearch est un moteur de recherche qui indexe des documents et classe les résultats."
+    }
+  },
+  {
+    "id": "clickhouse",
+    "titre": "ClickHouse",
+    "type": "base-de-donnees",
+    "rarete": "rare",
+    "accroche": "Comment analyser des millions de lignes de statistiques ?",
+    "definition": "ClickHouse est une base analytique qui stocke les données principalement par colonnes.",
+    "en_profondeur": "Comment analyser des millions de lignes de statistiques ?\n\nComme ranger les prix ensemble plutôt que chaque facture complète dans un tiroir.\n\nInsère les événements dans une table adaptée. Une requête analytique lit surtout les colonnes utiles. Les agrégations calculent les totaux sur de grands volumes.\n\nUn tableau de bord compte les visites par jour.",
+    "compromis": "Excellent pour l'analyse, moins adapté aux petites modifications transactionnelles fréquentes.",
+    "pieges": [
+      "Choisir une clé de tri sans rapport avec les requêtes",
+      "Insérer une ligne à la fois en permanence"
+    ],
+    "en_vrai": "Un tableau de bord compte les visites par jour.",
+    "exemple": {
+      "langage": "sql",
+      "code": "CREATE TABLE visites (jour Date, page String) ENGINE = MergeTree ORDER BY (jour, page);\nSELECT jour, count() FROM visites GROUP BY jour;"
+    },
+    "liens": [
+      "duckdb",
+      "index-couvrant"
+    ],
+    "quiz": {
+      "question": "Pourquoi le stockage par colonnes aide-t-il l'analyse ?",
+      "choix": [
+        "Il supprime SQL",
+        "Il rend toutes les écritures gratuites",
+        "Il évite de lire des colonnes inutiles",
+        "Il interdit les doublons"
+      ],
+      "reponse": 2,
+      "explication": "Il évite de lire des colonnes inutiles. ClickHouse est une base analytique qui stocke les données principalement par colonnes."
+    }
+  },
+  {
+    "id": "timescaledb",
+    "titre": "TimescaleDB",
+    "type": "base-de-donnees",
+    "rarete": "rare",
+    "accroche": "Comment interroger efficacement des mesures datées ?",
+    "definition": "TimescaleDB est une extension PostgreSQL conçue notamment pour les séries temporelles.",
+    "en_profondeur": "Comment interroger efficacement des mesures datées ?\n\nComme classer des relevés météo dans des classeurs par période.\n\nCrée une table avec une colonne temporelle. Transforme-la en hypertable pour répartir les données en morceaux. Agrège ensuite les mesures par intervalle.\n\nUn tableau de bord affiche la température moyenne toutes les heures.",
+    "compromis": "SQL familier, mais choix des intervalles et rétention à régler.",
+    "pieges": [
+      "Oublier le filtre temporel",
+      "Choisir des morceaux trop petits"
+    ],
+    "en_vrai": "Un tableau de bord affiche la température moyenne toutes les heures.",
+    "exemple": {
+      "langage": "sql",
+      "code": "CREATE TABLE mesures (date timestamptz NOT NULL, valeur float);\nSELECT create_hypertable('mesures', 'date');\nSELECT time_bucket('1 hour', date), avg(valeur) FROM mesures GROUP BY 1;"
+    },
+    "liens": [
+      "index-couvrant",
+      "duckdb"
+    ],
+    "quiz": {
+      "question": "Quelle colonne est centrale pour une hypertable temporelle ?",
+      "choix": [
+        "Le nom du serveur",
+        "Le mot de passe",
+        "La date ou le temps",
+        "La couleur"
+      ],
+      "reponse": 2,
+      "explication": "La date ou le temps. TimescaleDB est une extension PostgreSQL conçue notamment pour les séries temporelles."
+    }
+  },
+  {
+    "id": "explain-analyze",
+    "titre": "EXPLAIN ANALYZE",
+    "type": "base-de-donnees",
+    "rarete": "rare",
+    "accroche": "Comment comprendre pourquoi une requête SQL est lente ?",
+    "definition": "EXPLAIN ANALYZE exécute une requête PostgreSQL et affiche son plan avec des mesures réelles.",
+    "en_profondeur": "Comment comprendre pourquoi une requête SQL est lente ?\n\nComme chronométrer chaque étape d'une recette au lieu de deviner la plus lente.\n\nLance la commande sur une requête représentative. Observe les opérations, le nombre de lignes et les temps. Compare les estimations aux mesures avant de modifier les index.\n\nUne équipe repère une lecture massive dans une recherche de réservations.",
+    "compromis": "Diagnostic précis, mais la requête est réellement exécutée.",
+    "pieges": [
+      "Lancer une écriture destructive sans précaution",
+      "Lire uniquement le coût estimé"
+    ],
+    "en_vrai": "Une équipe repère une lecture massive dans une recherche de réservations.",
+    "exemple": {
+      "langage": "sql",
+      "code": "EXPLAIN (ANALYZE, BUFFERS)\nSELECT * FROM produits WHERE prix < 100;"
+    },
+    "liens": [
+      "index-couvrant",
+      "n-plus-un"
+    ],
+    "quiz": {
+      "question": "EXPLAIN ANALYZE exécute-t-il la requête ?",
+      "choix": [
+        "Oui",
+        "Non",
+        "Uniquement en CSS",
+        "Uniquement si elle est lente"
+      ],
+      "reponse": 0,
+      "explication": "Oui. EXPLAIN ANALYZE exécute une requête PostgreSQL et affiche son plan avec des mesures réelles."
+    }
+  },
+  {
+    "id": "ollama",
+    "titre": "Ollama",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment essayer un modèle de langage sur son ordinateur ?",
+    "definition": "Ollama permet de télécharger et d'exécuter des modèles de langage compatibles localement.",
+    "en_profondeur": "Comment essayer un modèle de langage sur son ordinateur ?\n\nComme installer un dictionnaire sur ton ordinateur plutôt que consulter un site distant.\n\nTélécharge un modèle compatible avec ta mémoire. Lance-le avec Ollama. Une API locale permet ensuite à ton application de lui envoyer des demandes.\n\nUn développeur résume des notes avec un modèle local.",
+    "compromis": "Contrôle local, mais vitesse et qualité dépendent du matériel et du modèle.",
+    "pieges": [
+      "Supposer que tous les modèles tiennent en mémoire",
+      "Exposer l'API locale sans protection"
+    ],
+    "en_vrai": "Un développeur résume des notes avec un modèle local.",
+    "exemple": {
+      "langage": "bash",
+      "code": "ollama pull llama3.2\nollama run llama3.2 \"Explique une pile\""
+    },
+    "liens": [
+      "quantification",
+      "tokens-contexte"
+    ],
+    "quiz": {
+      "question": "Où tourne le modèle dans cet exemple ?",
+      "choix": [
+        "Dans PostgreSQL",
+        "Sur la machine locale",
+        "Obligatoirement chez un fournisseur distant",
+        "Dans CSS"
+      ],
+      "reponse": 1,
+      "explication": "Sur la machine locale. Ollama permet de télécharger et d'exécuter des modèles de langage compatibles localement."
+    }
+  },
+  {
+    "id": "langchain",
+    "titre": "LangChain",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment assembler un modèle de langage avec des outils et des données ?",
+    "definition": "LangChain fournit des composants pour construire des applications utilisant des modèles de langage.",
+    "en_profondeur": "Comment assembler un modèle de langage avec des outils et des données ?\n\nComme assembler des briques compatibles plutôt que fabriquer chaque pièce.\n\nConfigure un modèle et un message. Ajoute les outils ou la récupération de documents nécessaires. Appelle la chaîne et traite son résultat.\n\nUn assistant interroge une documentation avant de répondre.",
+    "compromis": "Composants réutilisables, mais abstractions et versions à suivre.",
+    "pieges": [
+      "Cacher les erreurs du modèle",
+      "Envoyer des secrets dans les messages"
+    ],
+    "en_vrai": "Un assistant interroge une documentation avant de répondre.",
+    "exemple": {
+      "langage": "python",
+      "code": "from langchain.chat_models import init_chat_model\nmodele = init_chat_model('openai:gpt-4.1-mini')\nprint(modele.invoke('Explique un index SQL').content)"
+    },
+    "liens": [
+      "rag",
+      "function-calling"
+    ],
+    "quiz": {
+      "question": "Quel est le rôle de LangChain ?",
+      "choix": [
+        "Assembler des composants d'applications IA",
+        "Remplacer SQL",
+        "Compiler CSS",
+        "Entraîner obligatoirement un modèle"
+      ],
+      "reponse": 0,
+      "explication": "Assembler des composants d'applications IA. LangChain fournit des composants pour construire des applications utilisant des modèles de langage."
+    }
+  },
+  {
+    "id": "langgraph",
+    "titre": "LangGraph",
+    "type": "framework-api",
+    "rarete": "legendaire",
+    "accroche": "Comment organiser un assistant IA qui peut revenir à une étape précédente ?",
+    "definition": "LangGraph permet de définir des traitements avec état sous forme de graphe de nœuds et de transitions.",
+    "en_profondeur": "Comment organiser un assistant IA qui peut revenir à une étape précédente ?\n\nComme un parcours administratif où une demande peut revenir pour correction.\n\nDéfinis un état partagé et des fonctions qui le modifient. Relie les nœuds par des transitions. Compile le graphe puis exécute-le avec un état initial.\n\nUn assistant recherche des documents, vérifie le résultat et recommence si nécessaire.",
+    "compromis": "Contrôle explicite, mais les boucles et la persistance demandent une conception attentive.",
+    "pieges": [
+      "Créer une boucle sans limite",
+      "Confondre état et historique permanent"
+    ],
+    "en_vrai": "Un assistant recherche des documents, vérifie le résultat et recommence si nécessaire.",
+    "exemple": {
+      "langage": "python",
+      "code": "from langgraph.graph import StateGraph, START, END\nfrom typing import TypedDict\nclass Etat(TypedDict):\n    texte: str\ng = StateGraph(Etat)\ng.add_node('nettoyer', lambda s: {'texte': s['texte'].strip()})\ng.add_edge(START, 'nettoyer')\ng.add_edge('nettoyer', END)\nprint(g.compile().invoke({'texte': ' salut '}))"
+    },
+    "liens": [
+      "agents-ia",
+      "execution-durable"
+    ],
+    "quiz": {
+      "question": "Que représente un nœud ?",
+      "choix": [
+        "Une étape de traitement",
+        "Un mot de passe",
+        "Une colonne CSS",
+        "Un modèle obligatoirement distinct"
+      ],
+      "reponse": 0,
+      "explication": "Une étape de traitement. LangGraph permet de définir des traitements avec état sous forme de graphe de nœuds et de transitions."
+    }
+  },
+  {
+    "id": "llamaindex",
+    "titre": "LlamaIndex",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment connecter des documents privés à un assistant IA ?",
+    "definition": "LlamaIndex fournit des outils pour ingérer, indexer et interroger des données avec des modèles de langage.",
+    "en_profondeur": "Comment connecter des documents privés à un assistant IA ?\n\nComme un bibliothécaire qui prépare un catalogue avant de répondre.\n\nCharge les documents, découpe-les et construis un index. Une requête récupère les passages pertinents puis un modèle produit une réponse.\n\nUn assistant répond à des questions sur un manuel interne.",
+    "compromis": "Accélère la mise en place, mais la qualité dépend du découpage et des sources.",
+    "pieges": [
+      "Indexer des documents sans autorisation",
+      "Ne pas vérifier les réponses"
+    ],
+    "en_vrai": "Un assistant répond à des questions sur un manuel interne.",
+    "exemple": {
+      "langage": "python",
+      "code": "from llama_index.core import VectorStoreIndex, SimpleDirectoryReader\ndocs = SimpleDirectoryReader('docs').load_data()\nindex = VectorStoreIndex.from_documents(docs)\nprint(index.as_query_engine().query('Quel est le sujet ?'))"
+    },
+    "liens": [
+      "rag",
+      "chunking"
+    ],
+    "quiz": {
+      "question": "Que prépare l'index ?",
+      "choix": [
+        "La compilation Java",
+        "La création de comptes",
+        "La recherche de passages pertinents",
+        "Le rendu CSS"
+      ],
+      "reponse": 2,
+      "explication": "La recherche de passages pertinents. LlamaIndex fournit des outils pour ingérer, indexer et interroger des données avec des modèles de langage."
+    }
+  },
+  {
+    "id": "hugging-face",
+    "titre": "Hugging Face Hub",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment découvrir et réutiliser des modèles IA publiés par d'autres ?",
+    "definition": "Hugging Face Hub héberge des modèles, jeux de données et démonstrations avec leurs informations de publication.",
+    "en_profondeur": "Comment découvrir et réutiliser des modèles IA publiés par d'autres ?\n\nComme une bibliothèque où chaque ouvrage possède une fiche descriptive.\n\nCherche un modèle adapté à la tâche. Lis sa fiche, sa licence et ses limites. Télécharge-le avec une bibliothèque compatible.\n\nUn développeur utilise un modèle de classification de texte existant.",
+    "compromis": "Évite de repartir de zéro, mais licences, sécurité et ressources varient.",
+    "pieges": [
+      "Exécuter du code distant sans examen",
+      "Ignorer la licence"
+    ],
+    "en_vrai": "Un développeur utilise un modèle de classification de texte existant.",
+    "exemple": {
+      "langage": "python",
+      "code": "from transformers import pipeline\nclassifier = pipeline('sentiment-analysis')\nprint(classifier('I love programming'))"
+    },
+    "liens": [
+      "transformers",
+      "quantification"
+    ],
+    "quiz": {
+      "question": "Que faut-il lire avant de réutiliser un modèle ?",
+      "choix": [
+        "Uniquement son nom",
+        "Le CSS du site",
+        "Sa fiche et sa licence",
+        "Le nombre de commentaires seulement"
+      ],
+      "reponse": 2,
+      "explication": "Sa fiche et sa licence. Hugging Face Hub héberge des modèles, jeux de données et démonstrations avec leurs informations de publication."
+    }
+  },
+  {
+    "id": "vercel-ai-sdk",
+    "titre": "Vercel AI SDK",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment afficher progressivement une réponse IA dans une application web ?",
+    "definition": "AI SDK fournit des fonctions TypeScript pour appeler des modèles et gérer leurs réponses, notamment en flux.",
+    "en_profondeur": "Comment afficher progressivement une réponse IA dans une application web ?\n\nComme recevoir les lignes d'une lettre pendant qu'elle est écrite.\n\nConfigure un fournisseur côté serveur. Appelle streamText pour produire un flux. Transmets ce flux au client qui affiche les morceaux reçus.\n\nUn chat affiche une réponse sans attendre sa génération complète.",
+    "compromis": "Interface unifiée, mais les capacités et coûts varient selon le fournisseur.",
+    "pieges": [
+      "Mettre la clé API dans le navigateur",
+      "Oublier les erreurs du flux"
+    ],
+    "en_vrai": "Un chat affiche une réponse sans attendre sa génération complète.",
+    "exemple": {
+      "langage": "typescript",
+      "code": "import { streamText } from 'ai';\nimport { openai } from '@ai-sdk/openai';\nconst r = streamText({ model: openai('gpt-4.1-mini'), prompt: 'Explique SQL' });\nfor await (const texte of r.textStream) console.log(texte);"
+    },
+    "liens": [
+      "server-sent-events",
+      "function-calling"
+    ],
+    "quiz": {
+      "question": "Pourquoi utiliser un flux ?",
+      "choix": [
+        "Garantir une réponse exacte",
+        "Supprimer les coûts",
+        "Créer une table",
+        "Afficher la réponse progressivement"
+      ],
+      "reponse": 3,
+      "explication": "Afficher la réponse progressivement. AI SDK fournit des fonctions TypeScript pour appeler des modèles et gérer leurs réponses, notamment en flux."
+    }
+  },
+  {
+    "id": "graphrag",
+    "titre": "GraphRAG",
+    "type": "framework-api",
+    "rarete": "legendaire",
+    "accroche": "Comment retrouver des informations liées entre plusieurs documents ?",
+    "definition": "GraphRAG combine la recherche augmentée par des documents avec une représentation de leurs entités et relations sous forme de graphe.",
+    "en_profondeur": "Comment retrouver des informations liées entre plusieurs documents ?\n\nComme relier des fiches de personnes et de lieux par des fils sur un tableau.\n\nExtrais les entités et relations des documents. Construis un graphe et éventuellement des résumés. Recherche les relations utiles avant de générer la réponse.\n\nUn assistant relie des entreprises citées dans plusieurs rapports.",
+    "compromis": "Utile pour les questions relationnelles, mais extraction et indexation coûteuses.",
+    "pieges": [
+      "Considérer les relations extraites comme certaines",
+      "Utiliser un graphe pour une recherche simple sans bénéfice"
+    ],
+    "en_vrai": "Un assistant relie des entreprises citées dans plusieurs rapports.",
+    "exemple": {
+      "langage": "python",
+      "code": "relations = {'Ada': ['Projet A'], 'Projet A': ['Lyon']}\nfor projet in relations['Ada']:\n    print(projet, relations.get(projet, []))"
+    },
+    "liens": [
+      "rag",
+      "recherche-hybride"
+    ],
+    "quiz": {
+      "question": "Qu'ajoute GraphRAG à une recherche classique ?",
+      "choix": [
+        "Une garantie de vérité",
+        "Des relations entre entités",
+        "Un navigateur",
+        "Un compilateur"
+      ],
+      "reponse": 1,
+      "explication": "Des relations entre entités. GraphRAG combine la recherche augmentée par des documents avec une représentation de leurs entités et relations sous forme de graphe."
+    }
+  },
+  {
+    "id": "reranking",
+    "titre": "Reranking",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment améliorer l'ordre des documents retrouvés par une recherche IA ?",
+    "definition": "Le reranking réévalue un ensemble de résultats candidats pour les classer selon leur pertinence.",
+    "en_profondeur": "Comment améliorer l'ordre des documents retrouvés par une recherche IA ?\n\nComme faire une première sélection de CV puis relire attentivement les meilleurs.\n\nRécupère plusieurs candidats avec une recherche rapide. Donne la question et chaque candidat à un modèle de classement. Garde les mieux notés.\n\nUn assistant documentaire choisit cinq passages parmi cinquante résultats.",
+    "compromis": "Améliore souvent la pertinence, mais ajoute du temps de calcul.",
+    "pieges": [
+      "Reclasser trop de candidats",
+      "Attendre qu'il retrouve un document absent des candidats"
+    ],
+    "en_vrai": "Un assistant documentaire choisit cinq passages parmi cinquante résultats.",
+    "exemple": {
+      "langage": "python",
+      "code": "candidats = [('SQL', .9), ('CSS', .2), ('Index', .8)]\n# Scores supposés fournis par un modèle de classement.\nprint(sorted(candidats, key=lambda x: x[1], reverse=True)[:2])"
+    },
+    "liens": [
+      "recherche-hybride",
+      "embeddings"
+    ],
+    "quiz": {
+      "question": "Le reranking peut-il retrouver un document absent des candidats ?",
+      "choix": [
+        "Non",
+        "Uniquement avec CSS",
+        "Oui systématiquement",
+        "Uniquement en SQL"
+      ],
+      "reponse": 0,
+      "explication": "Non. Le reranking réévalue un ensemble de résultats candidats pour les classer selon leur pertinence."
+    }
+  },
+  {
+    "id": "distillation",
+    "titre": "Distillation de modèles",
+    "type": "framework-api",
+    "rarete": "legendaire",
+    "accroche": "Comment transférer une partie des capacités d'un gros modèle vers un plus petit ?",
+    "definition": "La distillation entraîne un modèle élève à reproduire des comportements d'un modèle enseignant.",
+    "en_profondeur": "Comment transférer une partie des capacités d'un gros modèle vers un plus petit ?\n\nComme un apprenti qui s'exerce à partir des démonstrations d'un expert.\n\nPrépare des exemples et obtiens les sorties de l'enseignant. Entraîne l'élève sur ces cibles. Évalue ensuite sa qualité sur des données séparées.\n\nUn petit modèle apprend à classer des demandes à partir de réponses d'un grand modèle.",
+    "compromis": "Peut réduire les coûts d'inférence, mais peut transmettre des erreurs et perdre des capacités.",
+    "pieges": [
+      "Évaluer sur les exemples d'entraînement",
+      "Ignorer les droits d'utilisation des sorties"
+    ],
+    "en_vrai": "Un petit modèle apprend à classer des demandes à partir de réponses d'un grand modèle.",
+    "exemple": {
+      "langage": "python",
+      "code": "# Illustration de cibles probabilistes d'un enseignant.\nimport torch\nimport torch.nn.functional as F\neleve = torch.tensor([[1., 0.]], requires_grad=True)\ncible = torch.tensor([[.8, .2]])\nperte = F.kl_div(eleve.log_softmax(-1), cible, reduction='batchmean')\nperte.backward()"
+    },
+    "liens": [
+      "transformers",
+      "quantification"
+    ],
+    "quiz": {
+      "question": "Quel modèle apprend pendant la distillation ?",
+      "choix": [
+        "Le navigateur",
+        "L'élève",
+        "L'enseignant obligatoirement",
+        "La base SQL"
+      ],
+      "reponse": 1,
+      "explication": "L'élève. La distillation entraîne un modèle élève à reproduire des comportements d'un modèle enseignant."
+    }
+  },
+  {
+    "id": "multi-agent",
+    "titre": "Systèmes multi-agents",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment répartir une tâche IA entre plusieurs rôles spécialisés ?",
+    "definition": "Un système multi-agents coordonne plusieurs agents capables de traiter des sous-tâches et d'échanger des résultats.",
+    "en_profondeur": "Comment répartir une tâche IA entre plusieurs rôles spécialisés ?\n\nComme une équipe où un rédacteur et un relecteur ont des responsabilités distinctes.\n\nDéfinis les rôles et les données échangées. Un coordinateur distribue les tâches et récupère les résultats. Fixe des limites et vérifie la sortie finale.\n\nUn assistant prépare une proposition puis la fait relire par un autre agent.",
+    "compromis": "Spécialisation possible, mais coût, erreurs et coordination augmentent.",
+    "pieges": [
+      "Laisser les agents discuter sans limite",
+      "Supposer que deux agents garantissent la vérité"
+    ],
+    "en_vrai": "Un assistant prépare une proposition puis la fait relire par un autre agent.",
+    "exemple": {
+      "langage": "python",
+      "code": "def workflow(demande, rediger, relire):\n    brouillon = rediger(demande)\n    return relire(brouillon)\n# Les deux fonctions peuvent appeler des modèles différents."
+    },
+    "liens": [
+      "agents-ia",
+      "evals-llm"
+    ],
+    "quiz": {
+      "question": "Pourquoi définir des limites de coordination ?",
+      "choix": [
+        "Remplacer les permissions",
+        "Supprimer tous les bugs",
+        "Entraîner le navigateur",
+        "Éviter les boucles et coûts incontrôlés"
+      ],
+      "reponse": 3,
+      "explication": "Éviter les boucles et coûts incontrôlés. Un système multi-agents coordonne plusieurs agents capables de traiter des sous-tâches et d'échanger des résultats."
+    }
+  },
+  {
+    "id": "docker-compose",
+    "titre": "Docker Compose",
+    "type": "architecture",
+    "rarete": "commune",
+    "accroche": "Comment démarrer ensemble une API et sa base ?",
+    "definition": "Docker Compose décrit plusieurs conteneurs et leurs relations dans un fichier de configuration.",
+    "en_profondeur": "Comment démarrer ensemble une API et sa base ?\n\nComme une liste de montage pour un meuble composé de plusieurs pièces.\n\nDéclare les services et leurs images dans compose.yaml. Lance docker compose up. Les services peuvent se joindre par leur nom sur le réseau créé.\n\nUn développeur démarre PostgreSQL et son API avec une seule commande.",
+    "compromis": "Reproductible en local, mais ne remplace pas un orchestrateur de production complexe.",
+    "pieges": [
+      "Mettre les secrets dans Git",
+      "Confondre démarrage et disponibilité réelle"
+    ],
+    "en_vrai": "Un développeur démarre PostgreSQL et son API avec une seule commande.",
+    "exemple": {
+      "langage": "yaml",
+      "code": "services:\n  db:\n    image: postgres:17\n    environment:\n      POSTGRES_PASSWORD: ${DB_PASSWORD:?required}\n    volumes:\n      - data:/var/lib/postgresql/data\nvolumes:\n  data:"
+    },
+    "liens": [
+      "docker-multi-stage",
+      "dev-containers"
+    ],
+    "quiz": {
+      "question": "Quelle commande démarre les services ?",
+      "choix": [
+        "SELECT 1",
+        "git pull",
+        "docker compose up",
+        "npm test"
+      ],
+      "reponse": 2,
+      "explication": "docker compose up. Docker Compose décrit plusieurs conteneurs et leurs relations dans un fichier de configuration."
+    }
+  },
+  {
+    "id": "kubernetes",
+    "titre": "Kubernetes",
+    "type": "architecture",
+    "rarete": "legendaire",
+    "accroche": "Comment maintenir plusieurs copies d'une application en fonctionnement ?",
+    "definition": "Kubernetes orchestre des conteneurs sur un ensemble de machines et rapproche leur état réel de l'état demandé.",
+    "en_profondeur": "Comment maintenir plusieurs copies d'une application en fonctionnement ?\n\nComme un responsable qui remplace un employé absent pour garder trois guichets ouverts.\n\nDéclare un Deployment avec une image et un nombre de copies. Kubernetes crée les pods nécessaires et les remplace si besoin. Un Service peut fournir une adresse stable.\n\nUne API continue de répondre lorsqu'une de ses copies s'arrête.",
+    "compromis": "Automatisation puissante, mais exploitation complexe pour un petit projet.",
+    "pieges": [
+      "Oublier les contrôles de disponibilité",
+      "Ne pas définir de limites de ressources"
+    ],
+    "en_vrai": "Une API continue de répondre lorsqu'une de ses copies s'arrête.",
+    "exemple": {
+      "langage": "bash",
+      "code": "kubectl create deployment web --image=nginx:1.28\nkubectl scale deployment web --replicas=3\nkubectl get pods"
+    },
+    "liens": [
+      "docker-multi-stage",
+      "deploiement-canari"
+    ],
+    "quiz": {
+      "question": "Que signifie replicas: 3 ?",
+      "choix": [
+        "Trois utilisateurs",
+        "Trois bases obligatoires",
+        "Trois copies souhaitées",
+        "Trois ports"
+      ],
+      "reponse": 2,
+      "explication": "Trois copies souhaitées. Kubernetes orchestre des conteneurs sur un ensemble de machines et rapproche leur état réel de l'état demandé."
+    }
+  },
+  {
+    "id": "terraform",
+    "titre": "Terraform",
+    "type": "architecture",
+    "rarete": "commune",
+    "accroche": "Comment reproduire une infrastructure sans cliquer dans une console cloud ?",
+    "definition": "Terraform décrit des ressources d'infrastructure dans des fichiers et calcule les changements nécessaires.",
+    "en_profondeur": "Comment reproduire une infrastructure sans cliquer dans une console cloud ?\n\nComme un plan de maison comparé au bâtiment existant.\n\nDéclare les ressources et leurs paramètres. Lance plan pour voir les changements. Applique le plan après vérification et conserve l'état de façon sécurisée.\n\nUne équipe crée les mêmes ressources dans ses environnements de test.",
+    "compromis": "Changements traçables, mais état et fournisseurs demandent de la maintenance.",
+    "pieges": [
+      "Publier un état contenant des secrets",
+      "Appliquer sans lire le plan"
+    ],
+    "en_vrai": "Une équipe crée les mêmes ressources dans ses environnements de test.",
+    "exemple": {
+      "langage": "text",
+      "code": "resource \"local_file\" \"demo\" {\n  filename = \"bonjour.txt\"\n  content = \"Bonjour\"\n}\n# Après configuration du fournisseur local : terraform plan"
+    },
+    "liens": [
+      "infra-as-code",
+      "gitops"
+    ],
+    "quiz": {
+      "question": "Que montre terraform plan ?",
+      "choix": [
+        "Les résultats des tests Java",
+        "Les mots de passe en clair obligatoirement",
+        "Le HTML final",
+        "Les changements prévus"
+      ],
+      "reponse": 3,
+      "explication": "Les changements prévus. Terraform décrit des ressources d'infrastructure dans des fichiers et calcule les changements nécessaires."
+    }
+  },
+  {
+    "id": "pulumi",
+    "titre": "Pulumi",
+    "type": "architecture",
+    "rarete": "commune",
+    "accroche": "Comment décrire son infrastructure avec un langage de programmation courant ?",
+    "definition": "Pulumi permet de déclarer des ressources cloud avec des langages comme TypeScript ou Python.",
+    "en_profondeur": "Comment décrire son infrastructure avec un langage de programmation courant ?\n\nComme écrire un plan de construction avec des fonctions réutilisables.\n\nInstalle le fournisseur adapté. Déclare les ressources dans le programme. Pulumi calcule les changements et les applique en conservant un état.\n\nUne équipe crée des ressources similaires pour plusieurs applications avec une fonction commune.",
+    "compromis": "Réutilisation du code, mais risque de logique inutilement complexe.",
+    "pieges": [
+      "Confondre valeurs disponibles immédiatement et sorties différées",
+      "Ignorer le plan"
+    ],
+    "en_vrai": "Une équipe crée des ressources similaires pour plusieurs applications avec une fonction commune.",
+    "exemple": {
+      "langage": "typescript",
+      "code": "import * as random from '@pulumi/random';\nconst suffixe = new random.RandomPet('nom');\nexport const nom = suffixe.id;"
+    },
+    "liens": [
+      "infra-as-code",
+      "gitops"
+    ],
+    "quiz": {
+      "question": "Quel langage peut servir à déclarer les ressources ?",
+      "choix": [
+        "Uniquement HTML",
+        "TypeScript",
+        "Uniquement CSS",
+        "Uniquement SQL"
+      ],
+      "reponse": 1,
+      "explication": "TypeScript. Pulumi permet de déclarer des ressources cloud avec des langages comme TypeScript ou Python."
+    }
+  },
+  {
+    "id": "nginx",
+    "titre": "Nginx",
+    "type": "architecture",
+    "rarete": "commune",
+    "accroche": "Comment servir un site statique et transmettre les demandes d'API ?",
+    "definition": "Nginx est un serveur web qui peut servir des fichiers et agir comme proxy inverse vers une application.",
+    "en_profondeur": "Comment servir un site statique et transmettre les demandes d'API ?\n\nComme un accueil qui donne directement les brochures et transmet les demandes complexes.\n\nDéfinis un bloc server. Une location sert les fichiers, une autre transmet les requêtes à l'application. Recharge la configuration après vérification.\n\nUn VPS héberge un site statique et une API Java derrière Nginx.",
+    "compromis": "Efficace et flexible, mais chemins et en-têtes doivent être correctement configurés.",
+    "pieges": [
+      "Recharger sans nginx -t",
+      "Exposer un service interne inutilement"
+    ],
+    "en_vrai": "Un VPS héberge un site statique et une API Java derrière Nginx.",
+    "exemple": {
+      "langage": "text",
+      "code": "server {\n  listen 80;\n  root /var/www/html;\n  location /api/ { proxy_pass http://127.0.0.1:8080; }\n}"
+    },
+    "liens": [
+      "bff",
+      "edge-functions"
+    ],
+    "quiz": {
+      "question": "Que fait proxy_pass ?",
+      "choix": [
+        "Compile Java",
+        "Transmet la requête à un autre serveur",
+        "Installe un navigateur",
+        "Crée une table"
+      ],
+      "reponse": 1,
+      "explication": "Transmet la requête à un autre serveur. Nginx est un serveur web qui peut servir des fichiers et agir comme proxy inverse vers une application."
+    }
+  },
+  {
+    "id": "coolify",
+    "titre": "Coolify",
+    "type": "architecture",
+    "rarete": "commune",
+    "accroche": "Comment déployer des applications sur son VPS sans tout configurer manuellement ?",
+    "definition": "Coolify est une plateforme auto-hébergeable qui automatise des déploiements d'applications et de services.",
+    "en_profondeur": "Comment déployer des applications sur son VPS sans tout configurer manuellement ?\n\nComme un gestionnaire d'immeuble qui prépare les logements et leurs accès.\n\nConnecte un dépôt et configure le type de déploiement. Coolify construit ou récupère l'image et lance le service. Configure le domaine et les variables nécessaires.\n\nUn développeur publie une API depuis son dépôt Git.",
+    "compromis": "Simplifie les déploiements, mais le VPS et les sauvegardes restent à administrer.",
+    "pieges": [
+      "Oublier les sauvegardes",
+      "Exposer l'interface d'administration sans protection"
+    ],
+    "en_vrai": "Un développeur publie une API depuis son dépôt Git.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Exemple de préparation d'un dépôt à connecter à Coolify\ngit add .\ngit commit -m \"Préparer le déploiement\"\ngit push"
+    },
+    "liens": [
+      "docker-multi-stage",
+      "github-actions"
+    ],
+    "quiz": {
+      "question": "Que reste-t-il à gérer en auto-hébergement ?",
+      "choix": [
+        "Rien du tout",
+        "La sécurité et les sauvegardes du serveur",
+        "Uniquement les noms de branches",
+        "Uniquement le CSS"
+      ],
+      "reponse": 1,
+      "explication": "La sécurité et les sauvegardes du serveur. Coolify est une plateforme auto-hébergeable qui automatise des déploiements d'applications et de services."
+    }
+  },
+  {
+    "id": "grafana",
+    "titre": "Grafana",
+    "type": "architecture",
+    "rarete": "commune",
+    "accroche": "Comment visualiser les mesures d'une application ?",
+    "definition": "Grafana construit des tableaux de bord à partir de sources de données telles que Prometheus.",
+    "en_profondeur": "Comment visualiser les mesures d'une application ?\n\nComme un tableau de bord de voiture qui rassemble plusieurs instruments.\n\nConnecte une source de données. Crée un panneau avec une requête et une unité. Regroupe les panneaux et configure des alertes utiles.\n\nUne équipe surveille le temps de réponse de son API.",
+    "compromis": "Visualisation centralisée, mais un graphique mal choisi peut induire en erreur.",
+    "pieges": [
+      "Confondre moyenne et percentile",
+      "Afficher des données sensibles publiquement"
+    ],
+    "en_vrai": "Une équipe surveille le temps de réponse de son API.",
+    "exemple": {
+      "langage": "text",
+      "code": "# Requête PromQL dans un panneau Grafana\nsum(rate(http_requests_total[5m]))"
+    },
+    "liens": [
+      "opentelemetry",
+      "flame-graph"
+    ],
+    "quiz": {
+      "question": "Grafana collecte-t-il obligatoirement lui-même toutes les mesures ?",
+      "choix": [
+        "Uniquement depuis Git",
+        "Oui toujours",
+        "Uniquement depuis CSS",
+        "Non, il peut interroger des sources externes"
+      ],
+      "reponse": 3,
+      "explication": "Non, il peut interroger des sources externes. Grafana construit des tableaux de bord à partir de sources de données telles que Prometheus."
+    }
+  },
+  {
+    "id": "prometheus",
+    "titre": "Prometheus",
+    "type": "architecture",
+    "rarete": "commune",
+    "accroche": "Comment suivre les erreurs et la charge d'un service au fil du temps ?",
+    "definition": "Prometheus collecte des mesures numériques horodatées et permet de les interroger avec PromQL.",
+    "en_profondeur": "Comment suivre les erreurs et la charge d'un service au fil du temps ?\n\nComme relever régulièrement les compteurs d'une usine.\n\nExpose des mesures dans l'application. Configure Prometheus pour les lire périodiquement. Interroge les séries et définis des règles d'alerte.\n\nUne API déclenche une alerte si son taux d'erreurs augmente.",
+    "compromis": "Très adapté aux métriques, mais trop de combinaisons d'étiquettes coûtent cher.",
+    "pieges": [
+      "Utiliser un identifiant utilisateur comme étiquette",
+      "Confondre compteur et jauge"
+    ],
+    "en_vrai": "Une API déclenche une alerte si son taux d'erreurs augmente.",
+    "exemple": {
+      "langage": "text",
+      "code": "# Nombre moyen de requêtes par seconde sur 5 minutes\nsum(rate(http_requests_total[5m]))"
+    },
+    "liens": [
+      "opentelemetry",
+      "limitation-debit"
+    ],
+    "quiz": {
+      "question": "À quoi sert rate sur un compteur ?",
+      "choix": [
+        "Effacer les mesures",
+        "Créer une image",
+        "Estimer sa vitesse d'augmentation",
+        "Changer le port"
+      ],
+      "reponse": 2,
+      "explication": "Estimer sa vitesse d'augmentation. Prometheus collecte des mesures numériques horodatées et permet de les interroger avec PromQL."
+    }
+  },
+  {
+    "id": "blue-green-deployment",
+    "titre": "Déploiement Blue-Green",
+    "type": "architecture",
+    "rarete": "commune",
+    "accroche": "Comment publier une nouvelle version avec un retour arrière rapide ?",
+    "definition": "Le déploiement Blue-Green maintient deux environnements et bascule le trafic vers la version prête.",
+    "en_profondeur": "Comment publier une nouvelle version avec un retour arrière rapide ?\n\nComme préparer une deuxième salle avant de déplacer les clients.\n\nDéploie la nouvelle version dans l'environnement inactif. Vérifie sa santé. Bascule le trafic et conserve temporairement l'ancienne version.\n\nUne boutique publie une mise à jour sans arrêter volontairement son service.",
+    "compromis": "Retour rapide du trafic, mais double infrastructure et migrations compatibles nécessaires.",
+    "pieges": [
+      "Supprimer immédiatement l'ancienne version",
+      "Faire une migration incompatible avec le retour arrière"
+    ],
+    "en_vrai": "Une boutique publie une mise à jour sans arrêter volontairement son service.",
+    "exemple": {
+      "langage": "text",
+      "code": "# Schéma de bascule\navant : trafic -> blue (v1)\ntest  : green (v2)\napres : trafic -> green (v2)"
+    },
+    "liens": [
+      "deploiement-canari",
+      "migrations-sans-coupure"
+    ],
+    "quiz": {
+      "question": "Pourquoi garder l'environnement précédent ?",
+      "choix": [
+        "Pour rendre SQL inutile",
+        "Pour pouvoir rebasculer le trafic",
+        "Pour doubler les utilisateurs",
+        "Pour supprimer les tests"
+      ],
+      "reponse": 1,
+      "explication": "Pour pouvoir rebasculer le trafic. Le déploiement Blue-Green maintient deux environnements et bascule le trafic vers la version prête."
+    }
+  },
+  {
+    "id": "opentofu",
+    "titre": "OpenTofu",
+    "type": "architecture",
+    "rarete": "commune",
+    "accroche": "Comment gérer une infrastructure avec un outil libre compatible avec le modèle Terraform ?",
+    "definition": "OpenTofu est un outil d'infrastructure déclarative issu d'une bifurcation de Terraform.",
+    "en_profondeur": "Comment gérer une infrastructure avec un outil libre compatible avec le modèle Terraform ?\n\nComme reprendre un plan de construction commun avec un autre atelier.\n\nDéclare les ressources dans des fichiers de configuration. Initialise les fournisseurs, examine le plan puis applique les changements. Vérifie la compatibilité lors d'une migration.\n\nUne équipe automatise ses environnements cloud avec un outil libre.",
+    "compromis": "Écosystème familier, mais les fonctionnalités des deux outils peuvent diverger.",
+    "pieges": [
+      "Supposer une compatibilité éternelle",
+      "Perdre ou publier le fichier d'état"
+    ],
+    "en_vrai": "Une équipe automatise ses environnements cloud avec un outil libre.",
+    "exemple": {
+      "langage": "bash",
+      "code": "tofu init\ntofu plan -out=plan.tfplan\n# Après examen du plan :\ntofu apply plan.tfplan"
+    },
+    "liens": [
+      "infra-as-code",
+      "gitops"
+    ],
+    "quiz": {
+      "question": "À quoi sert tofu plan ?",
+      "choix": [
+        "Compiler React",
+        "Créer un utilisateur SQL",
+        "Effacer Git",
+        "Prévisualiser les changements"
+      ],
+      "reponse": 3,
+      "explication": "Prévisualiser les changements. OpenTofu est un outil d'infrastructure déclarative issu d'une bifurcation de Terraform."
+    }
+  },
+  {
+    "id": "vitest",
+    "titre": "Vitest",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment tester rapidement du code JavaScript dans un projet Vite ?",
+    "definition": "Vitest est un outil de tests qui s'appuie sur l'écosystème Vite.",
+    "en_profondeur": "Comment tester rapidement du code JavaScript dans un projet Vite ?\n\nComme vérifier chaque pièce d'un vélo avant de l'assembler.\n\nÉcris une fonction et un fichier de test. Appelle la fonction avec une entrée connue et compare le résultat attendu. Lance Vitest pour détecter les échecs.\n\nUn projet frontend vérifie ses calculs de prix à chaque modification.",
+    "compromis": "Intégration rapide, mais un test unitaire ne remplace pas un test navigateur.",
+    "pieges": [
+      "Tester uniquement le cas idéal",
+      "Confondre environnement simulé et navigateur réel"
+    ],
+    "en_vrai": "Un projet frontend vérifie ses calculs de prix à chaque modification.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "import { test, expect } from 'vitest';\ntest('addition', () => {\n  expect(2 + 3).toBe(5);\n});"
+    },
+    "liens": [
+      "vite",
+      "property-based-testing"
+    ],
+    "quiz": {
+      "question": "Que vérifie expect(...).toBe(5) ?",
+      "choix": [
+        "Que Git est installé",
+        "Que le serveur démarre",
+        "Que CSS compile",
+        "Que la valeur correspond à 5"
+      ],
+      "reponse": 3,
+      "explication": "Que la valeur correspond à 5. Vitest est un outil de tests qui s'appuie sur l'écosystème Vite."
+    }
+  },
+  {
+    "id": "jest",
+    "titre": "Jest",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment automatiser les vérifications de fonctions JavaScript ?",
+    "definition": "Jest est un outil de tests JavaScript proposant des assertions et des fonctions factices.",
+    "en_profondeur": "Comment automatiser les vérifications de fonctions JavaScript ?\n\nComme une série de contrôles identiques à chaque sortie d'usine.\n\nDécris un scénario avec test. Exécute le code puis compare son résultat avec expect. Jest rapporte les scénarios réussis et échoués.\n\nUne application vérifie le calcul de remise après chaque commit.",
+    "compromis": "Outils intégrés, mais configuration parfois nécessaire pour les modules modernes.",
+    "pieges": [
+      "Tester les détails internes plutôt que le comportement",
+      "Ignorer les tests instables"
+    ],
+    "en_vrai": "Une application vérifie le calcul de remise après chaque commit.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "test('remise de 10 %', () => {\n  const prix = 100 * 0.9;\n  expect(prix).toBe(90);\n});"
+    },
+    "liens": [
+      "mutation-testing",
+      "property-based-testing"
+    ],
+    "quiz": {
+      "question": "À quoi sert une assertion ?",
+      "choix": [
+        "Créer une route",
+        "Modifier CSS",
+        "Déployer le site",
+        "Vérifier une propriété attendue"
+      ],
+      "reponse": 3,
+      "explication": "Vérifier une propriété attendue. Jest est un outil de tests JavaScript proposant des assertions et des fonctions factices."
+    }
+  },
+  {
+    "id": "pytest",
+    "titre": "Pytest",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment vérifier automatiquement des fonctions Python ?",
+    "definition": "Pytest découvre et exécute des tests Python, avec des assertions simples et des données de test réutilisables.",
+    "en_profondeur": "Comment vérifier automatiquement des fonctions Python ?\n\nComme un contrôleur qui répète une liste de vérifications.\n\nCrée un fichier test_*.py et des fonctions test_*. Utilise assert pour exprimer le résultat attendu. Lance pytest depuis le projet.\n\nUn algorithme de tri est vérifié sur plusieurs listes.",
+    "compromis": "Syntaxe simple, mais les tests doivent couvrir les erreurs et limites.",
+    "pieges": [
+      "Oublier les cas vides",
+      "Dépendre de l'ordre des tests"
+    ],
+    "en_vrai": "Un algorithme de tri est vérifié sur plusieurs listes.",
+    "exemple": {
+      "langage": "python",
+      "code": "def test_tri():\n    assert sorted([3, 1, 2]) == [1, 2, 3]\n\ndef test_vide():\n    assert sorted([]) == []"
+    },
+    "liens": [
+      "property-based-testing",
+      "mutation-testing"
+    ],
+    "quiz": {
+      "question": "Comment exprimer une vérification simple ?",
+      "choix": [
+        "Avec assert",
+        "Avec git push",
+        "Avec CSS",
+        "Avec SELECT"
+      ],
+      "reponse": 0,
+      "explication": "Avec assert. Pytest découvre et exécute des tests Python, avec des assertions simples et des données de test réutilisables."
+    }
+  },
+  {
+    "id": "junit5",
+    "titre": "JUnit 5",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment tester automatiquement une classe Java ?",
+    "definition": "JUnit 5 fournit une plateforme et des API pour écrire et exécuter des tests Java.",
+    "en_profondeur": "Comment tester automatiquement une classe Java ?\n\nComme un banc d'essai où chaque bouton vérifie une fonction précise.\n\nAjoute JUnit Jupiter aux dépendances. Annote une méthode avec @Test. Utilise une assertion pour comparer le résultat obtenu à celui attendu.\n\nUne boutique Java vérifie les règles de calcul de ses prix.",
+    "compromis": "Intégré aux outils Java, mais les tests doivent rester indépendants.",
+    "pieges": [
+      "Inverser attendu et obtenu dans les messages",
+      "Partager un état mutable entre tests"
+    ],
+    "en_vrai": "Une boutique Java vérifie les règles de calcul de ses prix.",
+    "exemple": {
+      "langage": "java",
+      "code": "import org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nclass PrixTest {\n  @Test void total() { assertEquals(30, 10 * 3); }\n}"
+    },
+    "liens": [
+      "testcontainers",
+      "mutation-testing"
+    ],
+    "quiz": {
+      "question": "Que signale @Test ?",
+      "choix": [
+        "Une méthode de test",
+        "Une route HTTP",
+        "Une variable globale",
+        "Une table SQL"
+      ],
+      "reponse": 0,
+      "explication": "Une méthode de test. JUnit 5 fournit une plateforme et des API pour écrire et exécuter des tests Java."
+    }
+  },
+  {
+    "id": "mocking",
+    "titre": "Mocking",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment tester un service sans envoyer de vrais emails ?",
+    "definition": "Un mock est un substitut contrôlé utilisé pour simuler une dépendance et vérifier ses interactions.",
+    "en_profondeur": "Comment tester un service sans envoyer de vrais emails ?\n\nComme un téléphone factice utilisé pendant une répétition.\n\nRemplace la dépendance réelle par un mock. Configure sa réponse si nécessaire. Exécute le service puis vérifie les appels attendus.\n\nUn test confirme qu'une commande déclenche un email sans contacter un serveur de messagerie.",
+    "compromis": "Tests rapides et isolés, mais trop de mocks éloignent du comportement réel.",
+    "pieges": [
+      "Simuler la classe testée elle-même",
+      "Vérifier chaque détail interne inutilement"
+    ],
+    "en_vrai": "Un test confirme qu'une commande déclenche un email sans contacter un serveur de messagerie.",
+    "exemple": {
+      "langage": "python",
+      "code": "from unittest.mock import Mock\nmail = Mock()\nmail.envoyer('Commande validée')\nmail.envoyer.assert_called_once_with('Commande validée')"
+    },
+    "liens": [
+      "contract-testing",
+      "testcontainers"
+    ],
+    "quiz": {
+      "question": "Pourquoi remplacer le service email ?",
+      "choix": [
+        "Créer une base",
+        "Éviter un envoi réel pendant le test",
+        "Accélérer le réseau réel",
+        "Supprimer les assertions"
+      ],
+      "reponse": 1,
+      "explication": "Éviter un envoi réel pendant le test. Un mock est un substitut contrôlé utilisé pour simuler une dépendance et vérifier ses interactions."
+    }
+  },
+  {
+    "id": "tdd",
+    "titre": "Test-Driven Development",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment développer une fonction en clarifiant d'abord son comportement ?",
+    "definition": "Le TDD consiste à écrire un test qui échoue, produire le code minimal qui le fait réussir, puis améliorer le code.",
+    "en_profondeur": "Comment développer une fonction en clarifiant d'abord son comportement ?\n\nComme écrire les critères d'un contrôle avant de fabriquer la pièce.\n\nÉcris un test pour un comportement absent. Vérifie son échec. Implémente le comportement, puis simplifie le code sans casser les tests.\n\nUn développeur ajoute progressivement les règles d'une remise commerciale.",
+    "compromis": "Clarifie les attentes, mais ne garantit ni une bonne conception ni une couverture complète.",
+    "pieges": [
+      "Écrire un test qui réussit déjà",
+      "Refactoriser sans relancer les tests"
+    ],
+    "en_vrai": "Un développeur ajoute progressivement les règles d'une remise commerciale.",
+    "exemple": {
+      "langage": "python",
+      "code": "# 1. Écrire ce test avant la fonction.\ndef test_remise():\n    assert remise(100) == 90\n# 2. Implémenter le minimum.\ndef remise(prix):\n    return prix * 0.9"
+    },
+    "liens": [
+      "property-based-testing",
+      "mutation-testing"
+    ],
+    "quiz": {
+      "question": "Quelle est la première étape du cycle ?",
+      "choix": [
+        "Un test qui échoue pour le comportement attendu",
+        "Optimiser sans mesure",
+        "Déployer en production",
+        "Supprimer les tests"
+      ],
+      "reponse": 0,
+      "explication": "Un test qui échoue pour le comportement attendu. Le TDD consiste à écrire un test qui échoue, produire le code minimal qui le fait réussir, puis améliorer le code."
+    }
+  },
+  {
+    "id": "snapshot-testing",
+    "titre": "Snapshot Testing",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment détecter un changement inattendu dans un résultat structuré ?",
+    "definition": "Un test snapshot compare un résultat actuel à une référence enregistrée auparavant.",
+    "en_profondeur": "Comment détecter un changement inattendu dans un résultat structuré ?\n\nComme comparer une photo récente à une photo de référence.\n\nGénère le résultat et enregistre la première référence. Aux exécutions suivantes, compare les deux. Examine les différences avant d'accepter une nouvelle référence.\n\nUn composant UI est vérifié à partir de sa structure rendue.",
+    "compromis": "Pratique pour les changements visibles, mais les références trop grandes deviennent difficiles à relire.",
+    "pieges": [
+      "Accepter automatiquement toutes les différences",
+      "Inclure des dates aléatoires"
+    ],
+    "en_vrai": "Un composant UI est vérifié à partir de sa structure rendue.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "import { test, expect } from 'vitest';\ntest('profil', () => {\n  expect({ nom: 'Ada', actif: true }).toMatchSnapshot();\n});"
+    },
+    "liens": [
+      "playwright",
+      "contract-testing"
+    ],
+    "quiz": {
+      "question": "Que faire si un snapshot change ?",
+      "choix": [
+        "Examiner la différence avant de l'accepter",
+        "Toujours l'accepter",
+        "Supprimer le test",
+        "Changer de langage"
+      ],
+      "reponse": 0,
+      "explication": "Examiner la différence avant de l'accepter. Un test snapshot compare un résultat actuel à une référence enregistrée auparavant."
+    }
+  },
+  {
+    "id": "k6",
+    "titre": "k6",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment vérifier qu'une API supporte plusieurs utilisateurs simultanés ?",
+    "definition": "k6 exécute des scénarios de charge et mesure notamment les temps de réponse et erreurs.",
+    "en_profondeur": "Comment vérifier qu'une API supporte plusieurs utilisateurs simultanés ?\n\nComme faire entrer plusieurs clients dans un magasin pour observer les files.\n\nDécris les demandes dans un script. Fixe un nombre d'utilisateurs virtuels et une durée. Analyse les mesures et les seuils de réussite.\n\nUne équipe teste une API de réservation dans un environnement autorisé avant sa mise en ligne.",
+    "compromis": "Mesures reproductibles, mais un scénario irréaliste donne de mauvaises conclusions.",
+    "pieges": [
+      "Tester un service sans autorisation",
+      "Observer seulement la moyenne"
+    ],
+    "en_vrai": "Une équipe teste une API de réservation dans un environnement autorisé avant sa mise en ligne.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "import http from 'k6/http';\nimport { check } from 'k6';\nexport const options = { vus: 5, duration: '10s' };\nexport default function () {\n  const r = http.get('http://localhost:8080/health');\n  check(r, { 'status 200': x => x.status === 200 });\n}"
+    },
+    "liens": [
+      "opentelemetry",
+      "core-web-vitals"
+    ],
+    "quiz": {
+      "question": "Que représente vus ?",
+      "choix": [
+        "Le nombre de tables",
+        "Le nombre de fichiers CSS",
+        "La version Java",
+        "Le nombre d'utilisateurs virtuels"
+      ],
+      "reponse": 3,
+      "explication": "Le nombre d'utilisateurs virtuels. k6 exécute des scénarios de charge et mesure notamment les temps de réponse et erreurs."
+    }
+  },
+  {
+    "id": "sonarqube",
+    "titre": "SonarQube",
+    "type": "framework-api",
+    "rarete": "commune",
+    "accroche": "Comment repérer des problèmes de qualité dans un dépôt ?",
+    "definition": "SonarQube analyse le code source et peut signaler des problèmes de fiabilité, sécurité et maintenabilité.",
+    "en_profondeur": "Comment repérer des problèmes de qualité dans un dépôt ?\n\nComme une inspection qui relève les défauts avant la livraison.\n\nConfigure l'analyse du projet. Lance le scanner dans ton environnement ou ta CI. Examine les problèmes et les critères de qualité avant de fusionner.\n\nUne équipe détecte des problèmes nouveaux dans une demande de fusion.",
+    "compromis": "Aide à la revue, mais les alertes ne remplacent pas le jugement humain.",
+    "pieges": [
+      "Corriger uniquement pour améliorer un score",
+      "Publier le jeton du scanner"
+    ],
+    "en_vrai": "Une équipe détecte des problèmes nouveaux dans une demande de fusion.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Scanner configuré pour le projet et le serveur SonarQube\nsonar-scanner -Dsonar.projectKey=devdeck"
+    },
+    "liens": [
+      "github-actions",
+      "supply-chain"
+    ],
+    "quiz": {
+      "question": "Que fournit principalement SonarQube ?",
+      "choix": [
+        "Une base vectorielle",
+        "Un compilateur CSS",
+        "Un serveur de jeu",
+        "Des résultats d'analyse du code"
+      ],
+      "reponse": 3,
+      "explication": "Des résultats d'analyse du code. SonarQube analyse le code source et peut signaler des problèmes de fiabilité, sécurité et maintenabilité."
+    }
+  },
+  {
+    "id": "biome",
+    "titre": "Biome",
+    "type": "compilation",
+    "rarete": "commune",
+    "accroche": "Comment formater et analyser un projet JavaScript avec un seul outil ?",
+    "definition": "Biome propose notamment un formateur et un analyseur de règles pour plusieurs formats web.",
+    "en_profondeur": "Comment formater et analyser un projet JavaScript avec un seul outil ?\n\nComme une règle de mise en page et un correcteur réunis.\n\nInstalle Biome dans le projet. Configure les règles et lance check pour examiner les fichiers. Applique les corrections souhaitées et relis les différences.\n\nUne équipe garde un style cohérent dans ses fichiers TypeScript.",
+    "compromis": "Rapide et intégré, mais certaines règles d'autres outils peuvent manquer.",
+    "pieges": [
+      "Appliquer des corrections risquées sans revue",
+      "Lancer plusieurs formateurs contradictoires"
+    ],
+    "en_vrai": "Une équipe garde un style cohérent dans ses fichiers TypeScript.",
+    "exemple": {
+      "langage": "bash",
+      "code": "npm install -D @biomejs/biome\nnpx biome init\nnpx biome check ."
+    },
+    "liens": [
+      "ruff",
+      "github-actions"
+    ],
+    "quiz": {
+      "question": "Quel rôle joue un formateur ?",
+      "choix": [
+        "Chiffrer les secrets",
+        "Uniformiser la présentation du code",
+        "Remplacer les tests",
+        "Créer une API"
+      ],
+      "reponse": 1,
+      "explication": "Uniformiser la présentation du code. Biome propose notamment un formateur et un analyseur de règles pour plusieurs formats web."
+    }
+  },
+  {
+    "id": "react-native",
+    "titre": "React Native",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment créer une application mobile avec React ?",
+    "definition": "React Native permet de construire des interfaces mobiles à partir de composants React reliés aux capacités natives.",
+    "en_profondeur": "Comment créer une application mobile avec React ?\n\nComme utiliser un plan commun pour fabriquer des meubles adaptés à deux ateliers.\n\nÉcris des composants avec View et Text. React Native traduit leur structure en interface mobile. Ajoute des modules natifs pour les fonctions spécifiques.\n\nUne application de navigation à bord affiche un plan et des boutons sur Android et iOS.",
+    "compromis": "Code partagé, mais certaines fonctions exigent du code spécifique à chaque plateforme.",
+    "pieges": [
+      "Utiliser directement des balises HTML",
+      "Ignorer les différences Android et iOS"
+    ],
+    "en_vrai": "Une application de navigation à bord affiche un plan et des boutons sur Android et iOS.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "import { View, Text } from 'react-native';\nexport default function App() {\n  return <View><Text>Bienvenue à bord</Text></View>;\n}"
+    },
+    "liens": [
+      "signals",
+      "react-compiler"
+    ],
+    "quiz": {
+      "question": "Quel composant affiche du texte ?",
+      "choix": [
+        "div",
+        "SELECT",
+        "main.exe",
+        "Text"
+      ],
+      "reponse": 3,
+      "explication": "Text. React Native permet de construire des interfaces mobiles à partir de composants React reliés aux capacités natives."
+    }
+  },
+  {
+    "id": "expo",
+    "titre": "Expo",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment démarrer une application React Native avec moins de configuration native ?",
+    "definition": "Expo fournit des outils et bibliothèques pour développer et construire des applications React Native.",
+    "en_profondeur": "Comment démarrer une application React Native avec moins de configuration native ?\n\nComme un kit de voyage contenant les accessoires les plus courants.\n\nCrée un projet Expo. Utilise ses bibliothèques pour accéder aux fonctions mobiles. Construis une version adaptée aux modules natifs utilisés.\n\nUne application scanne un QR code pour identifier un emplacement.",
+    "compromis": "Démarrage simple, mais certains modules nécessitent une version de développement personnalisée.",
+    "pieges": [
+      "Supposer que tout module fonctionne dans Expo Go",
+      "Oublier les permissions"
+    ],
+    "en_vrai": "Une application scanne un QR code pour identifier un emplacement.",
+    "exemple": {
+      "langage": "bash",
+      "code": "npx create-expo-app@latest mon-app\ncd mon-app\nnpx expo start"
+    },
+    "liens": [
+      "react-native",
+      "dev-containers"
+    ],
+    "quiz": {
+      "question": "Expo Go accepte-t-il tous les modules natifs personnalisés ?",
+      "choix": [
+        "Uniquement CSS",
+        "Uniquement SQL",
+        "Non",
+        "Oui toujours"
+      ],
+      "reponse": 2,
+      "explication": "Non. Expo fournit des outils et bibliothèques pour développer et construire des applications React Native."
+    }
+  },
+  {
+    "id": "flutter",
+    "titre": "Flutter",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment partager une interface entre Android et iOS avec Dart ?",
+    "definition": "Flutter est un kit de développement qui construit des interfaces à partir de widgets et possède son propre moteur de rendu.",
+    "en_profondeur": "Comment partager une interface entre Android et iOS avec Dart ?\n\nComme un décorateur qui utilise les mêmes outils dans plusieurs maisons.\n\nDécris l'interface avec des widgets imbriqués. Modifie l'état pour reconstruire les parties concernées. Compile l'application pour la plateforme cible.\n\nUne application de réservation affiche les mêmes cartes sur deux systèmes mobiles.",
+    "compromis": "Interface cohérente, mais intégration native et taille de l'application à considérer.",
+    "pieges": [
+      "Modifier un état sans notifier l'interface",
+      "Faire des calculs lourds dans build"
+    ],
+    "en_vrai": "Une application de réservation affiche les mêmes cartes sur deux systèmes mobiles.",
+    "exemple": {
+      "langage": "dart",
+      "code": "import 'package:flutter/material.dart';\nvoid main() => runApp(const MaterialApp(\n  home: Scaffold(body: Center(child: Text('Bonjour'))),\n));"
+    },
+    "liens": [
+      "virtual-dom",
+      "signals"
+    ],
+    "quiz": {
+      "question": "Quel langage utilise principalement Flutter ?",
+      "choix": [
+        "PHP",
+        "Bash",
+        "Dart",
+        "SQL"
+      ],
+      "reponse": 2,
+      "explication": "Dart. Flutter est un kit de développement qui construit des interfaces à partir de widgets et possède son propre moteur de rendu."
+    }
+  },
+  {
+    "id": "jetpack-compose",
+    "titre": "Jetpack Compose",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment créer une interface Android sans fichiers XML de mise en page ?",
+    "definition": "Jetpack Compose est un outil déclaratif Android qui décrit les interfaces avec des fonctions Kotlin.",
+    "en_profondeur": "Comment créer une interface Android sans fichiers XML de mise en page ?\n\nComme décrire le résultat souhaité plutôt que déplacer chaque objet à la main.\n\nÉcris une fonction annotée @Composable. Lis un état dans cette fonction. Quand cet état change, Compose peut recalculer les parties concernées.\n\nUn écran Android met à jour son compteur après chaque clic.",
+    "compromis": "Moins de code de liaison, mais il faut comprendre l'état et la recomposition.",
+    "pieges": [
+      "Effectuer des opérations coûteuses à chaque recomposition",
+      "Modifier un état non observable"
+    ],
+    "en_vrai": "Un écran Android met à jour son compteur après chaque clic.",
+    "exemple": {
+      "langage": "kotlin",
+      "code": "@Composable\nfun Compteur() {\n    var n by remember { mutableIntStateOf(0) }\n    Button(onClick = { n++ }) { Text(\"$n\") }\n}"
+    },
+    "liens": [
+      "signals",
+      "immutabilite"
+    ],
+    "quiz": {
+      "question": "Que déclenche un changement d'état observé ?",
+      "choix": [
+        "Une recomposition des parties concernées",
+        "Une migration SQL",
+        "Un redémarrage obligatoire",
+        "Une compilation du système"
+      ],
+      "reponse": 0,
+      "explication": "Une recomposition des parties concernées. Jetpack Compose est un outil déclaratif Android qui décrit les interfaces avec des fonctions Kotlin."
+    }
+  },
+  {
+    "id": "swiftui",
+    "titre": "SwiftUI",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment décrire une interface Apple directement en Swift ?",
+    "definition": "SwiftUI est un framework déclaratif pour construire des interfaces sur les plateformes Apple.",
+    "en_profondeur": "Comment décrire une interface Apple directement en Swift ?\n\nComme écrire la liste des éléments d'une vitrine plutôt que déplacer chaque objet manuellement.\n\nDéclare une structure conforme à View. Son body décrit l'interface. Une propriété @State permet de conserver un état local observable.\n\nUne application iPhone affiche un compteur de séances terminées.",
+    "compromis": "Code concis, mais certaines intégrations nécessitent UIKit ou AppKit.",
+    "pieges": [
+      "Stocker un état durable uniquement dans @State",
+      "Faire des effets de bord dans body"
+    ],
+    "en_vrai": "Une application iPhone affiche un compteur de séances terminées.",
+    "exemple": {
+      "langage": "swift",
+      "code": "import SwiftUI\nstruct Compteur: View {\n    @State private var n = 0\n    var body: some View {\n        Button(\"Total : \\(n)\") { n += 1 }\n    }\n}"
+    },
+    "liens": [
+      "signals",
+      "immutabilite"
+    ],
+    "quiz": {
+      "question": "À quoi sert @State ?",
+      "choix": [
+        "Compiler du Java",
+        "Conserver un état local observable",
+        "Définir une table",
+        "Créer un serveur"
+      ],
+      "reponse": 1,
+      "explication": "Conserver un état local observable. SwiftUI est un framework déclaratif pour construire des interfaces sur les plateformes Apple."
+    }
+  },
+  {
+    "id": "kotlin-multiplatform",
+    "titre": "Kotlin Multiplatform",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment partager la logique métier entre Android et iOS sans imposer la même interface ?",
+    "definition": "Kotlin Multiplatform permet de compiler du code Kotlin partagé pour plusieurs plateformes.",
+    "en_profondeur": "Comment partager la logique métier entre Android et iOS sans imposer la même interface ?\n\nComme partager une recette tout en utilisant les ustensiles de chaque cuisine.\n\nPlace la logique commune dans commonMain. Utilise des bibliothèques multiplateformes. Fournis des implémentations spécifiques quand une fonction dépend du système.\n\nUne application partage ses règles de réservation entre Android et iOS.",
+    "compromis": "Réduit la duplication, mais les intégrations spécifiques restent nécessaires.",
+    "pieges": [
+      "Importer une API Android dans commonMain",
+      "Supposer que toutes les bibliothèques JVM sont compatibles"
+    ],
+    "en_vrai": "Une application partage ses règles de réservation entre Android et iOS.",
+    "exemple": {
+      "langage": "kotlin",
+      "code": "// commonMain\ndata class Produit(val prix: Double)\nfun total(p: Produit, quantite: Int) = p.prix * quantite"
+    },
+    "liens": [
+      "architecture-hexagonale",
+      "async-await"
+    ],
+    "quiz": {
+      "question": "Où placer une logique indépendante de la plateforme ?",
+      "choix": [
+        "Un fichier CSS",
+        "androidMain uniquement",
+        "commonMain",
+        "Une table SQL"
+      ],
+      "reponse": 2,
+      "explication": "commonMain. Kotlin Multiplatform permet de compiler du code Kotlin partagé pour plusieurs plateformes."
+    }
+  },
+  {
+    "id": "capacitor",
+    "titre": "Capacitor",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment transformer une application web en application mobile installable ?",
+    "definition": "Capacitor intègre une application web dans un conteneur natif et expose des fonctions mobiles via des plugins.",
+    "en_profondeur": "Comment transformer une application web en application mobile installable ?\n\nComme placer une boutique web dans une enveloppe adaptée au téléphone.\n\nPrépare les fichiers web, configure Capacitor et ajoute une plateforme. Synchronise les fichiers puis construis l'application avec les outils natifs.\n\nUn site de fiches pédagogiques devient une application Android.",
+    "compromis": "Réutilise le web, mais performances et comportement diffèrent d'une interface entièrement native.",
+    "pieges": [
+      "Oublier de synchroniser les fichiers",
+      "Ignorer les permissions des plugins"
+    ],
+    "en_vrai": "Un site de fiches pédagogiques devient une application Android.",
+    "exemple": {
+      "langage": "bash",
+      "code": "npm install @capacitor/core @capacitor/android\nnpm install -D @capacitor/cli\nnpx cap init\nnpx cap add android\nnpx cap sync android"
+    },
+    "liens": [
+      "service-worker",
+      "tauri"
+    ],
+    "quiz": {
+      "question": "Quel contenu Capacitor intègre-t-il ?",
+      "choix": [
+        "Uniquement du SQL",
+        "Uniquement du Kotlin",
+        "Une application web",
+        "Un modèle IA obligatoirement"
+      ],
+      "reponse": 2,
+      "explication": "Une application web. Capacitor intègre une application web dans un conteneur natif et expose des fonctions mobiles via des plugins."
+    }
+  },
+  {
+    "id": "deep-linking",
+    "titre": "Deep Linking",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment ouvrir directement un écran précis depuis un lien ?",
+    "definition": "Un lien profond associe une adresse à une destination interne d'une application.",
+    "en_profondeur": "Comment ouvrir directement un écran précis depuis un lien ?\n\nComme une adresse qui indique directement le numéro de la salle.\n\nDéfinis les chemins acceptés et leur association avec les écrans. Configure les liens vérifiés du système. Valide les paramètres et les droits avant d'afficher la destination.\n\nUn lien de réservation ouvre la fiche correspondante dans l'application.",
+    "compromis": "Navigation pratique, mais les liens externes sont des entrées non fiables.",
+    "pieges": [
+      "Faire confiance aux paramètres",
+      "Oublier le comportement si l'application est absente"
+    ],
+    "en_vrai": "Un lien de réservation ouvre la fiche correspondante dans l'application.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "function destination(url) {\n  const u = new URL(url);\n  if (u.origin !== 'https://exemple.fr') return null;\n  const m = u.pathname.match(/^\\/reservation\\/(\\d+)$/);\n  return m ? { ecran: 'Reservation', id: m[1] } : null;\n}"
+    },
+    "liens": [
+      "bff",
+      "jwt"
+    ],
+    "quiz": {
+      "question": "Pourquoi vérifier les paramètres du lien ?",
+      "choix": [
+        "Ils créent un index",
+        "Ils sont toujours secrets",
+        "Ils compilent CSS",
+        "Ils peuvent être modifiés par un tiers"
+      ],
+      "reponse": 3,
+      "explication": "Ils peuvent être modifiés par un tiers. Un lien profond associe une adresse à une destination interne d'une application."
+    }
+  },
+  {
+    "id": "push-notifications",
+    "titre": "Notifications push",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment prévenir un utilisateur quand son application est fermée ?",
+    "definition": "Une notification push est un message envoyé via un service de notification vers un appareil ou navigateur inscrit.",
+    "en_profondeur": "Comment prévenir un utilisateur quand son application est fermée ?\n\nComme un facteur qui remet un avis même lorsque la boutique est fermée.\n\nDemande les permissions nécessaires et récupère un identifiant d'inscription. Le serveur envoie un message via le fournisseur. L'appareil peut afficher une notification selon ses réglages.\n\nUne application avertit qu'une réservation est confirmée.",
+    "compromis": "Utile pour les événements importants, mais livraison non garantie et permissions révocables.",
+    "pieges": [
+      "Envoyer des données sensibles dans le message",
+      "Ne pas supprimer les inscriptions expirées"
+    ],
+    "en_vrai": "Une application avertit qu'une réservation est confirmée.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "// Exemple web, dans un contexte HTTPS et après accord.\nconst reg = await navigator.serviceWorker.ready;\nconst sub = await reg.pushManager.getSubscription();\nconsole.log(sub?.endpoint);"
+    },
+    "liens": [
+      "service-worker",
+      "webhooks"
+    ],
+    "quiz": {
+      "question": "La livraison d'une notification est-elle garantie ?",
+      "choix": [
+        "Non",
+        "Seulement si le message est long",
+        "Oui toujours",
+        "Seulement en SQL"
+      ],
+      "reponse": 0,
+      "explication": "Non. Une notification push est un message envoyé via un service de notification vers un appareil ou navigateur inscrit."
+    }
+  },
+  {
+    "id": "offline-sync",
+    "titre": "Synchronisation hors ligne",
+    "type": "framework-api",
+    "rarete": "rare",
+    "accroche": "Comment enregistrer une modification sans connexion puis l'envoyer plus tard ?",
+    "definition": "La synchronisation hors ligne conserve localement les changements et les transmet lorsque le service redevient accessible.",
+    "en_profondeur": "Comment enregistrer une modification sans connexion puis l'envoyer plus tard ?\n\nComme garder des lettres dans une boîte de départ jusqu'au passage du facteur.\n\nEnregistre la modification et une opération en attente dans un stockage durable. Réessaie lors du retour de la connexion. Traite les conflits et retire l'opération après confirmation.\n\nUne application de terrain enregistre des observations sans réseau.",
+    "compromis": "Expérience continue, mais conflits et reprises doivent être conçus.",
+    "pieges": [
+      "Effacer une opération avant confirmation",
+      "Répéter une écriture non idempotente"
+    ],
+    "en_vrai": "Une application de terrain enregistre des observations sans réseau.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "async function synchroniser(file, envoyer, retirer) {\n  for (const op of await file()) {\n    await envoyer(op); // Le serveur déduplique avec op.id.\n    await retirer(op.id);\n  }\n}"
+    },
+    "liens": [
+      "local-first",
+      "cles-idempotence"
+    ],
+    "quiz": {
+      "question": "Quand retirer une opération en attente ?",
+      "choix": [
+        "Avant son envoi",
+        "Après confirmation de son traitement",
+        "Au premier échec",
+        "Dès l'ouverture de l'application"
+      ],
+      "reponse": 1,
+      "explication": "Après confirmation de son traitement. La synchronisation hors ligne conserve localement les changements et les transmet lorsque le service redevient accessible."
+    }
+  },
+  {
+    "id": "ecs",
+    "titre": "Entity Component System",
+    "type": "structure-de-donnees",
+    "rarete": "rare",
+    "accroche": "Comment organiser des milliers d'objets de jeu sans une immense hiérarchie de classes ?",
+    "definition": "Un ECS représente les entités par des identifiants, leurs données par des composants et leurs traitements par des systèmes.",
+    "en_profondeur": "Comment organiser des milliers d'objets de jeu sans une immense hiérarchie de classes ?\n\nComme des fiches de joueurs auxquelles on ajoute des étiquettes selon leurs capacités.\n\nCrée une entité et associe-lui des composants de position et vitesse. Un système parcourt les entités qui possèdent ces données. Il met à jour leur position.\n\nUn jeu de hordes déplace les zombies avec un système commun.",
+    "compromis": "Composition flexible et optimisation possible, mais architecture moins intuitive au départ.",
+    "pieges": [
+      "Mettre toute la logique dans les composants",
+      "Multiplier les recherches coûteuses"
+    ],
+    "en_vrai": "Un jeu de hordes déplace les zombies avec un système commun.",
+    "exemple": {
+      "langage": "python",
+      "code": "positions = {1: [0, 0], 2: [5, 0]}\nvitesses = {1: 2, 2: -1}\ndt = 0.1\nfor e in positions.keys() & vitesses.keys():\n    positions[e][0] += vitesses[e] * dt"
+    },
+    "liens": [
+      "architecture-hexagonale",
+      "immutabilite"
+    ],
+    "quiz": {
+      "question": "Que contient typiquement un composant ?",
+      "choix": [
+        "Un serveur web",
+        "Une base SQL entière",
+        "Tous les systèmes du jeu",
+        "Des données associées à une entité"
+      ],
+      "reponse": 3,
+      "explication": "Des données associées à une entité. Un ECS représente les entités par des identifiants, leurs données par des composants et leurs traitements par des systèmes."
+    }
+  },
+  {
+    "id": "state-machine",
+    "titre": "Machine à états",
+    "type": "architecture",
+    "rarete": "commune",
+    "accroche": "Comment éviter qu'un personnage attaque et soit mort en même temps ?",
+    "definition": "Une machine à états décrit des états possibles et les transitions autorisées entre eux.",
+    "en_profondeur": "Comment éviter qu'un personnage attaque et soit mort en même temps ?\n\nComme un feu de circulation qui ne peut passer que par certaines couleurs.\n\nDéfinis les états et les événements. Pour chaque couple, indique la transition autorisée. Ignore ou refuse les événements incompatibles.\n\nUn boss alterne entre attente, attaque et récupération.",
+    "compromis": "Comportement prévisible, mais le nombre d'états peut devenir important.",
+    "pieges": [
+      "Autoriser toutes les transitions",
+      "Multiplier les booléens contradictoires"
+    ],
+    "en_vrai": "Un boss alterne entre attente, attaque et récupération.",
+    "exemple": {
+      "langage": "python",
+      "code": "transitions = {('repos', 'attaque'): 'attaque', ('attaque', 'fin'): 'repos'}\netat = 'repos'\netat = transitions.get((etat, 'attaque'), etat)\nprint(etat)"
+    },
+    "liens": [
+      "execution-durable",
+      "unions-discriminees"
+    ],
+    "quiz": {
+      "question": "Que décrit une transition ?",
+      "choix": [
+        "Un index SQL",
+        "Une texture",
+        "Un passage autorisé entre états",
+        "Un shader"
+      ],
+      "reponse": 2,
+      "explication": "Un passage autorisé entre états. Une machine à états décrit des états possibles et les transitions autorisées entre eux."
+    }
+  },
+  {
+    "id": "object-pooling",
+    "titre": "Object Pooling",
+    "type": "structure-de-donnees",
+    "rarete": "rare",
+    "accroche": "Comment éviter de créer et détruire sans cesse des projectiles ?",
+    "definition": "Un pool d'objets conserve des objets réutilisables pour éviter certaines allocations répétées.",
+    "en_profondeur": "Comment éviter de créer et détruire sans cesse des projectiles ?\n\nComme réutiliser des verres lavés au lieu d'en acheter à chaque service.\n\nPrépare une réserve d'objets. Lors d'un tir, récupère un objet libre et initialise-le. Quand il disparaît, désactive-le et rends-le au pool.\n\nUn jeu de tir réutilise ses balles et effets visuels.",
+    "compromis": "Peut réduire les pauses et allocations, mais conserve de la mémoire et exige une remise à zéro.",
+    "pieges": [
+      "Oublier de réinitialiser un projectile",
+      "Réutiliser un objet encore actif"
+    ],
+    "en_vrai": "Un jeu de tir réutilise ses balles et effets visuels.",
+    "exemple": {
+      "langage": "python",
+      "code": "libres = [{'x': 0} for _ in range(10)]\nballe = libres.pop()\nballe['x'] = 100\n# Après disparition :\nballe['x'] = 0\nlibres.append(balle)"
+    },
+    "liens": [
+      "memoisation",
+      "flame-graph"
+    ],
+    "quiz": {
+      "question": "Pourquoi remettre un objet à zéro ?",
+      "choix": [
+        "Changer le langage",
+        "Supprimer la mémoire",
+        "Éviter de conserver l'état de son usage précédent",
+        "Créer un index"
+      ],
+      "reponse": 2,
+      "explication": "Éviter de conserver l'état de son usage précédent. Un pool d'objets conserve des objets réutilisables pour éviter certaines allocations répétées."
+    }
+  },
+  {
+    "id": "procedural-generation",
+    "titre": "Génération procédurale",
+    "type": "architecture",
+    "rarete": "rare",
+    "accroche": "Comment créer beaucoup de niveaux sans les dessiner un par un ?",
+    "definition": "La génération procédurale produit du contenu à partir de règles et parfois de nombres pseudo-aléatoires.",
+    "en_profondeur": "Comment créer beaucoup de niveaux sans les dessiner un par un ?\n\nComme une recette qui permet de varier les ingrédients tout en respectant des proportions.\n\nChoisis une graine pour initialiser le hasard. Génère des éléments selon des contraintes. Vérifie que le résultat reste jouable et reproductible.\n\nUn jeu de grimpe génère des plateformes dont les distances restent franchissables.",
+    "compromis": "Variété et volume, mais la qualité exige des règles et des vérifications.",
+    "pieges": [
+      "Générer des sauts impossibles",
+      "Oublier de conserver la graine"
+    ],
+    "en_vrai": "Un jeu de grimpe génère des plateformes dont les distances restent franchissables.",
+    "exemple": {
+      "langage": "python",
+      "code": "import random\nrng = random.Random(42)\ny = 0\nfor _ in range(10):\n    y += rng.randint(2, 4)\n    print(rng.randint(-2, 2), y)"
+    },
+    "liens": [
+      "property-based-testing",
+      "immutabilite"
+    ],
+    "quiz": {
+      "question": "Pourquoi conserver la graine ?",
+      "choix": [
+        "Supprimer les collisions",
+        "Reproduire la même génération avec les mêmes règles",
+        "Créer un serveur",
+        "Garantir un niveau amusant"
+      ],
+      "reponse": 1,
+      "explication": "Reproduire la même génération avec les mêmes règles. La génération procédurale produit du contenu à partir de règles et parfois de nombres pseudo-aléatoires."
+    }
+  },
+  {
+    "id": "behavior-tree",
+    "titre": "Behavior Tree",
+    "type": "architecture",
+    "rarete": "rare",
+    "accroche": "Comment organiser les décisions d'un ennemi de jeu ?",
+    "definition": "Un arbre de comportement combine des conditions et actions dans des nœuds qui renvoient un état de réussite, échec ou exécution.",
+    "en_profondeur": "Comment organiser les décisions d'un ennemi de jeu ?\n\nComme une liste de décisions : si le client est là, le servir, sinon ranger.\n\nConstruis des séquences qui exigent plusieurs réussites et des sélecteurs qui essaient des alternatives. Évalue l'arbre régulièrement. Les actions longues peuvent rester en cours.\n\nUn ennemi attaque si le joueur est proche, sinon patrouille.",
+    "compromis": "Modulaire et lisible, mais les priorités et actions longues demandent de la rigueur.",
+    "pieges": [
+      "Réinitialiser une action longue à chaque image",
+      "Créer des conditions contradictoires"
+    ],
+    "en_vrai": "Un ennemi attaque si le joueur est proche, sinon patrouille.",
+    "exemple": {
+      "langage": "python",
+      "code": "# Sélecteur simplifié sans action longue.\ndef comportement(proche, attaquer, patrouiller):\n    if proche() and attaquer():\n        return True\n    return patrouiller()"
+    },
+    "liens": [
+      "state-machine",
+      "agents-ia"
+    ],
+    "quiz": {
+      "question": "Que fait un sélecteur simple ?",
+      "choix": [
+        "Crée une base",
+        "Essaie des alternatives jusqu'à une réussite",
+        "Exécute toutes les actions obligatoirement",
+        "Compile CSS"
+      ],
+      "reponse": 1,
+      "explication": "Essaie des alternatives jusqu'à une réussite. Un arbre de comportement combine des conditions et actions dans des nœuds qui renvoient un état de réussite, échec ou exécution."
+    }
+  },
+  {
+    "id": "navmesh",
+    "titre": "NavMesh",
+    "type": "architecture",
+    "rarete": "rare",
+    "accroche": "Comment permettre à un ennemi de contourner les obstacles ?",
+    "definition": "Un maillage de navigation représente les surfaces praticables d'un environnement pour calculer des chemins.",
+    "en_profondeur": "Comment permettre à un ennemi de contourner les obstacles ?\n\nComme une carte de rues qui exclut les bâtiments.\n\nConstruis le maillage à partir du décor et des dimensions de l'agent. Demande un chemin vers une cible. Fais suivre ce chemin à l'agent en gérant les obstacles mobiles.\n\nUn zombie contourne un mur pour atteindre le joueur.",
+    "compromis": "Chemins efficaces sur les surfaces prévues, mais changements du décor et déplacements spéciaux nécessitent des adaptations.",
+    "pieges": [
+      "Inclure des surfaces infranchissables",
+      "Confondre calcul de chemin et déplacement physique"
+    ],
+    "en_vrai": "Un zombie contourne un mur pour atteindre le joueur.",
+    "exemple": {
+      "langage": "text",
+      "code": "# Pseudo-code moteur de jeu\nchemin = navmesh.calculer(position, cible)\nsi chemin existe :\n    agent.suivre(chemin)"
+    },
+    "liens": [
+      "behavior-tree",
+      "state-machine"
+    ],
+    "quiz": {
+      "question": "Que représente un NavMesh ?",
+      "choix": [
+        "Les mots de passe",
+        "Les points de vie",
+        "Les textures du ciel",
+        "Les surfaces praticables"
+      ],
+      "reponse": 3,
+      "explication": "Les surfaces praticables. Un maillage de navigation représente les surfaces praticables d'un environnement pour calculer des chemins."
+    }
+  },
+  {
+    "id": "shaders",
+    "titre": "Shaders",
+    "type": "architecture",
+    "rarete": "rare",
+    "accroche": "Comment modifier l'apparence d'un objet sans changer sa texture ?",
+    "definition": "Un shader est un programme exécuté dans le pipeline graphique pour calculer notamment des positions ou des couleurs.",
+    "en_profondeur": "Comment modifier l'apparence d'un objet sans changer sa texture ?\n\nComme un filtre appliqué à chaque point d'une image.\n\nDéclare les données nécessaires et écris le calcul graphique. Le moteur transmet ces données au GPU. Le shader produit les valeurs utilisées pour le rendu.\n\nUn champignon lumineux change de couleur selon le temps.",
+    "compromis": "Effets visuels flexibles, mais calculs complexes peuvent coûter cher sur mobile.",
+    "pieges": [
+      "Faire trop de calculs par pixel",
+      "Confondre couleur et géométrie"
+    ],
+    "en_vrai": "Un champignon lumineux change de couleur selon le temps.",
+    "exemple": {
+      "langage": "text",
+      "code": "// Shader spatial Godot 4\nshader_type spatial;\nvoid fragment() {\n    ALBEDO = vec3(0.2, 0.8, 0.4);\n    EMISSION = ALBEDO * 0.5;\n}"
+    },
+    "liens": [
+      "webgpu",
+      "flame-graph"
+    ],
+    "quiz": {
+      "question": "Quel composant exécute généralement le shader ?",
+      "choix": [
+        "La base SQL",
+        "Le serveur de messagerie",
+        "Git",
+        "Le GPU"
+      ],
+      "reponse": 3,
+      "explication": "Le GPU. Un shader est un programme exécuté dans le pipeline graphique pour calculer notamment des positions ou des couleurs."
+    }
+  },
+  {
+    "id": "level-of-detail",
+    "titre": "Level of Detail",
+    "type": "architecture",
+    "rarete": "rare",
+    "accroche": "Comment afficher un grand monde 3D sans dessiner chaque objet avec tous ses détails ?",
+    "definition": "Le LOD utilise différentes représentations d'un objet selon son importance visuelle, souvent sa distance à la caméra.",
+    "en_profondeur": "Comment afficher un grand monde 3D sans dessiner chaque objet avec tous ses détails ?\n\nComme un arbre vu de loin dont on ne distingue plus chaque feuille.\n\nPrépare plusieurs modèles de complexité différente. Choisis le modèle selon la taille apparente ou la distance. Évite les changements trop visibles avec des transitions adaptées.\n\nUn paysage de jeu affiche des arbres simplifiés à l'horizon.",
+    "compromis": "Réduit le coût du rendu, mais demande des modèles supplémentaires et des seuils adaptés.",
+    "pieges": [
+      "Changer de modèle trop près de la caméra",
+      "Ignorer le coût mémoire des variantes"
+    ],
+    "en_vrai": "Un paysage de jeu affiche des arbres simplifiés à l'horizon.",
+    "exemple": {
+      "langage": "python",
+      "code": "def lod(distance):\n    if distance < 20: return 'detaille'\n    if distance < 80: return 'moyen'\n    return 'simple'"
+    },
+    "liens": [
+      "webgpu",
+      "flame-graph"
+    ],
+    "quiz": {
+      "question": "Pourquoi simplifier un objet éloigné ?",
+      "choix": [
+        "Il devient forcément invisible",
+        "Il n'a plus de collision",
+        "Il change de langage",
+        "Ses petits détails sont moins visibles"
+      ],
+      "reponse": 3,
+      "explication": "Ses petits détails sont moins visibles. Le LOD utilise différentes représentations d'un objet selon son importance visuelle, souvent sa distance à la caméra."
+    }
+  },
+  {
+    "id": "inverse-kinematics",
+    "titre": "Cinématique inverse",
+    "type": "architecture",
+    "rarete": "legendaire",
+    "accroche": "Comment placer précisément la main d'un personnage sur une poignée ?",
+    "definition": "La cinématique inverse calcule des orientations d'articulations à partir d'une position cible.",
+    "en_profondeur": "Comment placer précisément la main d'un personnage sur une poignée ?\n\nComme ajuster ton coude et ton épaule pour atteindre un objet.\n\nDéfinis une chaîne d'articulations et une cible. Un solveur calcule les rotations compatibles avec les longueurs et limites. Applique le résultat à l'animation.\n\nUn personnage pose ses pieds sur un sol irrégulier.",
+    "compromis": "Interactions plus naturelles, mais cibles impossibles et contraintes peuvent créer des mouvements étranges.",
+    "pieges": [
+      "Demander une cible hors de portée",
+      "Ignorer les limites articulaires"
+    ],
+    "en_vrai": "Un personnage pose ses pieds sur un sol irrégulier.",
+    "exemple": {
+      "langage": "python",
+      "code": "import math\n# Deux segments de longueur 1, cible à distance d.\nd = 1.5\nangle_coude = math.acos(max(-1, min(1, (d*d - 2)/2)))\nprint(math.degrees(angle_coude))"
+    },
+    "liens": [
+      "shaders",
+      "state-machine"
+    ],
+    "quiz": {
+      "question": "Que fournit-on au solveur de cinématique inverse ?",
+      "choix": [
+        "Une position cible",
+        "Un mot de passe",
+        "Une requête SQL",
+        "Un fichier CSS"
+      ],
+      "reponse": 0,
+      "explication": "Une position cible. La cinématique inverse calcule des orientations d'articulations à partir d'une position cible."
+    }
+  },
+  {
+    "id": "delta-time",
+    "titre": "Delta Time",
+    "type": "algorithme",
+    "rarete": "commune",
+    "accroche": "Comment faire avancer un personnage à la même vitesse sur des machines différentes ?",
+    "definition": "Le delta time est le temps écoulé entre deux mises à jour successives.",
+    "en_profondeur": "Comment faire avancer un personnage à la même vitesse sur des machines différentes ?\n\nComme calculer une distance à partir de la vitesse et de la durée du trajet.\n\nExprime la vitesse en unités par seconde. Multiplie-la par le temps écoulé à chaque mise à jour. Pour la physique, préfère le pas fixe prévu par le moteur.\n\nUn personnage avance de cinq mètres par seconde à 30 ou 60 images par seconde.",
+    "compromis": "Mouvement indépendant du nombre d'images, mais de grands écarts peuvent rendre une simulation instable.",
+    "pieges": [
+      "Utiliser des millisecondes comme des secondes",
+      "Multiplier deux fois par delta"
+    ],
+    "en_vrai": "Un personnage avance de cinq mètres par seconde à 30 ou 60 images par seconde.",
+    "exemple": {
+      "langage": "python",
+      "code": "position = 0\nvitesse = 5\nfor dt in [0.02, 0.03, 0.01]:\n    position += vitesse * dt\nprint(position)"
+    },
+    "liens": [
+      "state-machine",
+      "flame-graph"
+    ],
+    "quiz": {
+      "question": "Pourquoi multiplier la vitesse par delta ?",
+      "choix": [
+        "Pour changer la texture",
+        "Pour obtenir la distance parcourue pendant la mise à jour",
+        "Pour créer une table",
+        "Pour augmenter le nombre d'images"
+      ],
+      "reponse": 1,
+      "explication": "Pour obtenir la distance parcourue pendant la mise à jour. Le delta time est le temps écoulé entre deux mises à jour successives."
+    }
+  },
+  {
+    "id": "argon2id",
+    "titre": "Argon2id",
+    "type": "securite",
+    "rarete": "rare",
+    "accroche": "Comment conserver des mots de passe sans les stocker en clair ?",
+    "definition": "Argon2id est une fonction de dérivation de clé adaptée au hachage de mots de passe, avec un coût mémoire et calcul configurable.",
+    "en_profondeur": "Comment conserver des mots de passe sans les stocker en clair ?\n\nComme conserver une empreinte difficile à reproduire plutôt que la clé originale.\n\nUtilise une bibliothèque reconnue qui génère un sel aléatoire. Enregistre le résultat encodé et ses paramètres. À la connexion, vérifie le mot de passe avec la bibliothèque.\n\nUn site conserve les empreintes des mots de passe de ses utilisateurs.",
+    "compromis": "Résiste mieux aux essais massifs que les hachages rapides, mais les paramètres doivent être adaptés au serveur.",
+    "pieges": [
+      "Utiliser SHA-256 seul pour les mots de passe",
+      "Réutiliser un sel fixe"
+    ],
+    "en_vrai": "Un site conserve les empreintes des mots de passe de ses utilisateurs.",
+    "exemple": {
+      "langage": "python",
+      "code": "from argon2 import PasswordHasher\nph = PasswordHasher()\nempreinte = ph.hash('exemple-uniquement')\nprint(ph.verify(empreinte, 'exemple-uniquement'))"
+    },
+    "liens": [
+      "passkeys",
+      "gestion-secrets"
+    ],
+    "quiz": {
+      "question": "Pourquoi Argon2id utilise-t-il de la mémoire ?",
+      "choix": [
+        "Rendre le mot de passe lisible",
+        "Rendre les essais massifs plus coûteux",
+        "Créer une session HTTP",
+        "Accélérer toutes les connexions"
+      ],
+      "reponse": 1,
+      "explication": "Rendre les essais massifs plus coûteux. Argon2id est une fonction de dérivation de clé adaptée au hachage de mots de passe, avec un coût mémoire et calcul configurable."
+    }
+  },
+  {
+    "id": "cors",
+    "titre": "CORS",
+    "type": "securite",
+    "rarete": "commune",
+    "accroche": "Comment autoriser un site web à lire les réponses d'une API située sur une autre origine ?",
+    "definition": "CORS est un mécanisme HTTP par lequel un serveur indique au navigateur quelles origines peuvent lire certaines réponses.",
+    "en_profondeur": "Comment autoriser un site web à lire les réponses d'une API située sur une autre origine ?\n\nComme un accueil qui autorise la remise de dossiers à des visiteurs identifiés.\n\nLe navigateur envoie l'origine de la page. Le serveur renvoie les en-têtes CORS appropriés. Pour certaines demandes, le navigateur effectue d'abord une vérification OPTIONS.\n\nUn frontend hébergé séparément appelle une API avec une origine explicitement autorisée.",
+    "compromis": "Contrôle la lecture par les navigateurs, mais ne remplace ni authentification ni autorisation.",
+    "pieges": [
+      "Autoriser toutes les origines sans raison",
+      "Croire que CORS bloque tous les clients HTTP"
+    ],
+    "en_vrai": "Un frontend hébergé séparément appelle une API avec une origine explicitement autorisée.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "// En-tête d'une réponse pour une origine autorisée.\nconst headers = { 'Access-Control-Allow-Origin': 'https://app.example' };\nconst r = new Response('OK', { headers });"
+    },
+    "liens": [
+      "csrf",
+      "csp"
+    ],
+    "quiz": {
+      "question": "CORS remplace-t-il l'authentification ?",
+      "choix": [
+        "Non",
+        "Uniquement pour SQL",
+        "Oui toujours",
+        "Uniquement sur mobile"
+      ],
+      "reponse": 0,
+      "explication": "Non. CORS est un mécanisme HTTP par lequel un serveur indique au navigateur quelles origines peuvent lire certaines réponses."
+    }
+  },
+  {
+    "id": "sql-injection",
+    "titre": "Injection SQL",
+    "type": "securite",
+    "rarete": "commune",
+    "accroche": "Comment empêcher une saisie utilisateur de devenir une instruction SQL ?",
+    "definition": "Une injection SQL survient lorsque des données non fiables modifient la structure d'une requête SQL.",
+    "en_profondeur": "Comment empêcher une saisie utilisateur de devenir une instruction SQL ?\n\nComme un formulaire dont une réponse pourrait modifier les règles du formulaire lui-même.\n\nÉcris la requête avec des paramètres réservés aux valeurs. Transmets les données séparément au pilote. Limite également les droits du compte de base.\n\nUn formulaire de recherche utilise une requête paramétrée pour le nom du produit.",
+    "compromis": "Protection simple pour les valeurs, mais les noms de colonnes dynamiques exigent une liste autorisée.",
+    "pieges": [
+      "Concaténer directement les saisies",
+      "Croire que masquer les erreurs suffit"
+    ],
+    "en_vrai": "Un formulaire de recherche utilise une requête paramétrée pour le nom du produit.",
+    "exemple": {
+      "langage": "python",
+      "code": "import sqlite3\ndb = sqlite3.connect(':memory:')\ndb.execute('CREATE TABLE produits (nom TEXT)')\nnom = input('Nom : ')\nprint(db.execute('SELECT * FROM produits WHERE nom = ?', (nom,)).fetchall())"
+    },
+    "liens": [
+      "zod",
+      "row-level-security"
+    ],
+    "quiz": {
+      "question": "Quelle technique sépare les valeurs du code SQL ?",
+      "choix": [
+        "Les requêtes paramétrées",
+        "La compression",
+        "La concaténation de chaînes",
+        "Le CSS"
+      ],
+      "reponse": 0,
+      "explication": "Les requêtes paramétrées. Une injection SQL survient lorsque des données non fiables modifient la structure d'une requête SQL."
+    }
+  },
+  {
+    "id": "rbac",
+    "titre": "RBAC",
+    "type": "securite",
+    "rarete": "rare",
+    "accroche": "Comment donner des droits différents aux administrateurs et aux utilisateurs ?",
+    "definition": "Le contrôle d'accès par rôles associe des permissions à des rôles attribués aux utilisateurs.",
+    "en_profondeur": "Comment donner des droits différents aux administrateurs et aux utilisateurs ?\n\nComme des badges de travail qui ouvrent certaines portes.\n\nDéfinis les permissions et regroupe-les en rôles. Attribue les rôles aux comptes. Vérifie les permissions côté serveur pour chaque opération protégée.\n\nUn gestionnaire peut modifier le catalogue tandis qu'un client peut seulement le consulter.",
+    "compromis": "Simple à administrer, mais trop de rôles peuvent devenir difficiles à gérer.",
+    "pieges": [
+      "Vérifier uniquement l'affichage du bouton",
+      "Attribuer un rôle administrateur par défaut"
+    ],
+    "en_vrai": "Un gestionnaire peut modifier le catalogue tandis qu'un client peut seulement le consulter.",
+    "exemple": {
+      "langage": "python",
+      "code": "droits = {'client': {'lire'}, 'admin': {'lire', 'modifier'}}\ndef autorise(role, action):\n    return action in droits.get(role, set())\nprint(autorise('client', 'modifier'))"
+    },
+    "liens": [
+      "row-level-security",
+      "jwt"
+    ],
+    "quiz": {
+      "question": "Où vérifier une permission sensible ?",
+      "choix": [
+        "Uniquement dans le navigateur",
+        "Dans le nom du fichier",
+        "Sur le serveur",
+        "Uniquement dans le CSS"
+      ],
+      "reponse": 2,
+      "explication": "Sur le serveur. Le contrôle d'accès par rôles associe des permissions à des rôles attribués aux utilisateurs."
+    }
+  },
+  {
+    "id": "abac",
+    "titre": "ABAC",
+    "type": "securite",
+    "rarete": "rare",
+    "accroche": "Comment autoriser une action selon le contexte plutôt que le seul rôle ?",
+    "definition": "Le contrôle d'accès par attributs évalue des règles portant sur l'utilisateur, la ressource, l'action et parfois l'environnement.",
+    "en_profondeur": "Comment autoriser une action selon le contexte plutôt que le seul rôle ?\n\nComme une entrée autorisée seulement aux employés du bon service pendant leur créneau.\n\nRécupère les attributs fiables. Évalue une politique explicite. Refuse par défaut si aucune règle n'autorise l'action.\n\nUn employé consulte uniquement les dossiers de son département.",
+    "compromis": "Règles fines, mais leur combinaison peut devenir complexe à auditer.",
+    "pieges": [
+      "Faire confiance aux attributs fournis par le client",
+      "Oublier le refus par défaut"
+    ],
+    "en_vrai": "Un employé consulte uniquement les dossiers de son département.",
+    "exemple": {
+      "langage": "python",
+      "code": "def autorise(user, dossier):\n    return user['actif'] and user['service'] == dossier['service']"
+    },
+    "liens": [
+      "rbac",
+      "row-level-security"
+    ],
+    "quiz": {
+      "question": "Sur quoi ABAC fonde-t-il une décision ?",
+      "choix": [
+        "Le langage utilisé",
+        "La taille du fichier",
+        "Des attributs et des règles",
+        "Uniquement un mot de passe"
+      ],
+      "reponse": 2,
+      "explication": "Des attributs et des règles. Le contrôle d'accès par attributs évalue des règles portant sur l'utilisateur, la ressource, l'action et parfois l'environnement."
+    }
+  },
+  {
+    "id": "sbom",
+    "titre": "SBOM",
+    "type": "securite",
+    "rarete": "rare",
+    "accroche": "Comment savoir quelles bibliothèques composent une application livrée ?",
+    "definition": "Une SBOM est un inventaire structuré des composants logiciels et de leurs versions.",
+    "en_profondeur": "Comment savoir quelles bibliothèques composent une application livrée ?\n\nComme la liste des ingrédients d'un produit alimentaire.\n\nGénère l'inventaire à partir de l'artefact ou des dépendances résolues. Conserve-le avec la version livrée. Compare les composants aux avis de sécurité.\n\nUne équipe retrouve rapidement les versions touchées par une vulnérabilité publiée.",
+    "compromis": "Améliore la visibilité, mais un inventaire incomplet ou périmé peut tromper.",
+    "pieges": [
+      "Générer seulement la liste des dépendances directes",
+      "Confondre inventaire et preuve d'absence de vulnérabilité"
+    ],
+    "en_vrai": "Une équipe retrouve rapidement les versions touchées par une vulnérabilité publiée.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Avec Syft installé : inventaire du dossier courant.\nsyft dir:. -o cyclonedx-json > sbom.json"
+    },
+    "liens": [
+      "supply-chain",
+      "docker-multi-stage"
+    ],
+    "quiz": {
+      "question": "Que décrit une SBOM ?",
+      "choix": [
+        "Les mots de passe",
+        "Les couleurs CSS",
+        "Les composants logiciels et leurs versions",
+        "Les utilisateurs connectés"
+      ],
+      "reponse": 2,
+      "explication": "Les composants logiciels et leurs versions. Une SBOM est un inventaire structuré des composants logiciels et de leurs versions."
+    }
+  },
+  {
+    "id": "sigstore",
+    "titre": "Sigstore",
+    "type": "securite",
+    "rarete": "legendaire",
+    "accroche": "Comment vérifier la provenance d'un artefact logiciel ?",
+    "definition": "Sigstore fournit des outils de signature et de vérification d'artefacts, notamment avec des identités et des journaux de transparence.",
+    "en_profondeur": "Comment vérifier la provenance d'un artefact logiciel ?\n\nComme un cachet vérifiable associé à l'identité de l'expéditeur.\n\nSigne l'artefact avec Cosign et une identité autorisée. Conserve les informations de signature. À la réception, vérifie la signature et l'identité attendue.\n\nUne équipe vérifie une image de conteneur avant son déploiement.",
+    "compromis": "Renforce la provenance, mais une signature ne prouve pas que le code est sans faille.",
+    "pieges": [
+      "Accepter n'importe quelle identité signataire",
+      "Vérifier seulement le nom de l'image"
+    ],
+    "en_vrai": "Une équipe vérifie une image de conteneur avant son déploiement.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Exemple avec une clé publique de confiance et un digest réel.\ncosign verify --key cosign.pub \"$IMAGE_DIGEST\""
+    },
+    "liens": [
+      "supply-chain",
+      "sbom"
+    ],
+    "quiz": {
+      "question": "Une signature valide prouve-t-elle l'absence de bugs ?",
+      "choix": [
+        "Oui toujours",
+        "Non",
+        "Seulement pour Java",
+        "Seulement pour Docker"
+      ],
+      "reponse": 1,
+      "explication": "Non. Sigstore fournit des outils de signature et de vérification d'artefacts, notamment avec des identités et des journaux de transparence."
+    }
+  },
+  {
+    "id": "sast",
+    "titre": "SAST",
+    "type": "securite",
+    "rarete": "rare",
+    "accroche": "Comment détecter certains défauts de sécurité sans lancer l'application ?",
+    "definition": "Le SAST analyse le code source ou une représentation compilée pour rechercher des constructions potentiellement dangereuses.",
+    "en_profondeur": "Comment détecter certains défauts de sécurité sans lancer l'application ?\n\nComme examiner le plan électrique avant de mettre le bâtiment sous tension.\n\nChoisis des règles adaptées au langage. Analyse le dépôt. Examine les alertes et corrige les problèmes confirmés avant la livraison.\n\nUne équipe repère une construction SQL dangereuse pendant une revue.",
+    "compromis": "Détection précoce, mais faux positifs et défauts non détectés restent possibles.",
+    "pieges": [
+      "Traiter toutes les alertes comme des preuves",
+      "Ignorer le contexte d'exécution"
+    ],
+    "en_vrai": "Une équipe repère une construction SQL dangereuse pendant une revue.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Avec Semgrep installé :\nsemgrep scan --config auto ."
+    },
+    "liens": [
+      "supply-chain",
+      "sql-injection"
+    ],
+    "quiz": {
+      "question": "Le SAST exige-t-il une application en fonctionnement ?",
+      "choix": [
+        "Oui toujours",
+        "Seulement pour Python",
+        "Seulement pour CSS",
+        "Non"
+      ],
+      "reponse": 3,
+      "explication": "Non. Le SAST analyse le code source ou une représentation compilée pour rechercher des constructions potentiellement dangereuses."
+    }
+  },
+  {
+    "id": "dast",
+    "titre": "DAST",
+    "type": "securite",
+    "rarete": "rare",
+    "accroche": "Comment rechercher des problèmes de sécurité dans une application en fonctionnement ?",
+    "definition": "Le DAST observe les réponses d'une application exécutée en lui envoyant des demandes de test.",
+    "en_profondeur": "Comment rechercher des problèmes de sécurité dans une application en fonctionnement ?\n\nComme inspecter un bâtiment terminé en essayant ses accès autorisés.\n\nPrépare un environnement de test autorisé. Configure les parcours et comptes nécessaires. Analyse les résultats et confirme les problèmes avant correction.\n\nUne équipe examine les en-têtes de sécurité d'une application de préproduction.",
+    "compromis": "Observe le comportement réel, mais la couverture dépend des parcours et les tests peuvent modifier des données.",
+    "pieges": [
+      "Tester une cible sans autorisation",
+      "Utiliser des données de production sans précaution"
+    ],
+    "en_vrai": "Une équipe examine les en-têtes de sécurité d'une application de préproduction.",
+    "exemple": {
+      "langage": "bash",
+      "code": "# Vérification passive d'en-têtes sur son propre serveur local.\ncurl -I http://localhost:8080/"
+    },
+    "liens": [
+      "sast",
+      "csp"
+    ],
+    "quiz": {
+      "question": "Quelle différence principale avec SAST ?",
+      "choix": [
+        "DAST compile CSS",
+        "DAST remplace les permissions",
+        "DAST examine une application en fonctionnement",
+        "DAST ne regarde que le code source"
+      ],
+      "reponse": 2,
+      "explication": "DAST examine une application en fonctionnement. Le DAST observe les réponses d'une application exécutée en lui envoyant des demandes de test."
+    }
+  },
+  {
+    "id": "oidc",
+    "titre": "OpenID Connect",
+    "type": "securite",
+    "rarete": "rare",
+    "accroche": "Comment permettre à une application de connaître l'identité d'un utilisateur connecté chez un fournisseur ?",
+    "definition": "OpenID Connect ajoute une couche d'identité à OAuth 2.0 et définit notamment un jeton d'identité.",
+    "en_profondeur": "Comment permettre à une application de connaître l'identité d'un utilisateur connecté chez un fournisseur ?\n\nComme présenter une attestation d'identité délivrée par un organisme reconnu.\n\nRedirige l'utilisateur vers le fournisseur avec une bibliothèque adaptée. Après connexion, échange le code selon le flux prévu. Vérifie le jeton d'identité et crée la session.\n\nUn site permet de se connecter avec un compte d'entreprise.",
+    "compromis": "Évite de gérer directement certains mots de passe, mais la validation des jetons est essentielle.",
+    "pieges": [
+      "Confondre jeton d'accès et jeton d'identité",
+      "Ne pas vérifier émetteur et destinataire"
+    ],
+    "en_vrai": "Un site permet de se connecter avec un compte d'entreprise.",
+    "exemple": {
+      "langage": "text",
+      "code": "# Informations à vérifier dans un ID token signé :\niss : fournisseur attendu\naud : identifiant du client\nexp : expiration\nnonce : valeur de la demande si utilisée"
+    },
+    "liens": [
+      "jwt",
+      "pkce"
+    ],
+    "quiz": {
+      "question": "Quel jeton décrit l'identité dans OIDC ?",
+      "choix": [
+        "Un index SQL",
+        "ID token",
+        "Un cookie quelconque",
+        "Une feuille CSS"
+      ],
+      "reponse": 1,
+      "explication": "ID token. OpenID Connect ajoute une couche d'identité à OAuth 2.0 et définit notamment un jeton d'identité."
+    }
+  },
+  {
+    "id": "clean-architecture",
+    "titre": "Clean Architecture",
+    "type": "architecture",
+    "rarete": "epique",
+    "accroche": "Comment éviter que les règles métier dépendent d'un framework ?",
+    "definition": "La Clean Architecture organise le code en couches dont les dépendances pointent vers les règles métier internes.",
+    "en_profondeur": "Comment éviter que les règles métier dépendent d'un framework ?\n\nComme un moteur qui reste utilisable même si l'on change la carrosserie.\n\nÉcris les entités et cas d'utilisation sans dépendance au framework. Définis les interfaces nécessaires. Les adaptateurs externes implémentent ces interfaces et appellent les cas d'utilisation.\n\nUne application de réservation change de base sans réécrire ses règles de disponibilité.",
+    "compromis": "Facilite les changements et tests, mais trop de couches peuvent alourdir un petit projet.",
+    "pieges": [
+      "Importer le framework dans le métier",
+      "Créer des interfaces sans besoin réel"
+    ],
+    "en_vrai": "Une application de réservation change de base sans réécrire ses règles de disponibilité.",
+    "exemple": {
+      "langage": "python",
+      "code": "def reserver(stock, quantite):\n    if quantite <= 0 or quantite > stock:\n        raise ValueError('Quantité invalide')\n    return stock - quantite\n# Cette règle ne dépend ni de HTTP ni de SQL."
+    },
+    "liens": [
+      "architecture-hexagonale",
+      "dependency-injection"
+    ],
+    "quiz": {
+      "question": "Vers où pointent les dépendances du code ?",
+      "choix": [
+        "Vers les tests uniquement",
+        "Vers les règles internes",
+        "Vers CSS",
+        "Vers la base obligatoirement"
+      ],
+      "reponse": 1,
+      "explication": "Vers les règles internes. La Clean Architecture organise le code en couches dont les dépendances pointent vers les règles métier internes."
+    }
+  },
+  {
+    "id": "domain-driven-design",
+    "titre": "Domain-Driven Design",
+    "type": "architecture",
+    "rarete": "epique",
+    "accroche": "Comment construire un logiciel qui reflète les règles réelles d'un métier ?",
+    "definition": "Le DDD organise la conception autour d'un modèle métier et d'un vocabulaire partagé avec les experts du domaine.",
+    "en_profondeur": "Comment construire un logiciel qui reflète les règles réelles d'un métier ?\n\nComme dessiner une carte avec les personnes qui connaissent réellement le terrain.\n\nIdentifie les concepts et règles du métier. Délimite les contextes où les mots ont un sens précis. Modélise les comportements et invariants importants.\n\nDans une réservation, une cabine disponible et une cabine attribuée ont des règles différentes.",
+    "compromis": "Utile pour les métiers complexes, mais excessif pour une simple page CRUD.",
+    "pieges": [
+      "Confondre modèle métier et schéma SQL",
+      "Employer le même mot pour des concepts incompatibles"
+    ],
+    "en_vrai": "Dans une réservation, une cabine disponible et une cabine attribuée ont des règles différentes.",
+    "exemple": {
+      "langage": "java",
+      "code": "record Reservation(int places) {\n  Reservation {\n    if (places <= 0) throw new IllegalArgumentException();\n  }\n}"
+    },
+    "liens": [
+      "clean-architecture",
+      "monolithe-modulaire"
+    ],
+    "quiz": {
+      "question": "Pourquoi partager un vocabulaire avec les experts ?",
+      "choix": [
+        "Éviter toute base SQL",
+        "Accélérer CSS",
+        "Supprimer tous les tests",
+        "Aligner le code sur les concepts métier"
+      ],
+      "reponse": 3,
+      "explication": "Aligner le code sur les concepts métier. Le DDD organise la conception autour d'un modèle métier et d'un vocabulaire partagé avec les experts du domaine."
+    }
+  },
+  {
+    "id": "backpressure",
+    "titre": "Backpressure",
+    "type": "distribue",
+    "rarete": "legendaire",
+    "accroche": "Comment empêcher un producteur de données de submerger un consommateur lent ?",
+    "definition": "La backpressure est un mécanisme permettant au consommateur de limiter le rythme de production ou de réception.",
+    "en_profondeur": "Comment empêcher un producteur de données de submerger un consommateur lent ?\n\nComme un restaurant qui limite les commandes quand la cuisine est saturée.\n\nUtilise une file bornée ou un protocole de demande. Quand la capacité est atteinte, ralentis le producteur ou applique une politique explicite. Reprends quand le consommateur libère de la place.\n\nUn traitement d'images limite le nombre de tâches en attente.",
+    "compromis": "Protège la mémoire, mais peut augmenter l'attente ou nécessiter des refus.",
+    "pieges": [
+      "Utiliser une file sans limite",
+      "Bloquer un thread critique sans précaution"
+    ],
+    "en_vrai": "Un traitement d'images limite le nombre de tâches en attente.",
+    "exemple": {
+      "langage": "python",
+      "code": "import asyncio\nasync def produire(file):\n    for i in range(10):\n        await file.put(i)  # Attend si la file est pleine.\nfile = asyncio.Queue(maxsize=3)"
+    },
+    "liens": [
+      "async-await",
+      "limitation-debit"
+    ],
+    "quiz": {
+      "question": "Pourquoi borner une file ?",
+      "choix": [
+        "Créer une table",
+        "Garantir zéro attente",
+        "Éviter une accumulation incontrôlée",
+        "Supprimer le consommateur"
+      ],
+      "reponse": 2,
+      "explication": "Éviter une accumulation incontrôlée. La backpressure est un mécanisme permettant au consommateur de limiter le rythme de production ou de réception."
+    }
+  },
+  {
+    "id": "cache-aside",
+    "titre": "Cache-aside",
+    "type": "architecture",
+    "rarete": "epique",
+    "accroche": "Comment utiliser un cache sans en faire la source principale des données ?",
+    "definition": "Cache-aside consiste à lire le cache d'abord, puis la source et à remplir le cache en cas d'absence.",
+    "en_profondeur": "Comment utiliser un cache sans en faire la source principale des données ?\n\nComme chercher une fiche dans un tiroir rapide avant d'aller aux archives.\n\nCherche la clé dans le cache. Si elle manque, lis la base et stocke temporairement la valeur. Après une écriture, invalide ou actualise la clé selon la stratégie choisie.\n\nUne boutique garde ses fiches produits fréquemment consultées.",
+    "compromis": "Réduit les lectures de la base, mais des données périmées peuvent être servies.",
+    "pieges": [
+      "Ne jamais invalider après modification",
+      "Laisser plusieurs requêtes recharger simultanément une clé coûteuse"
+    ],
+    "en_vrai": "Une boutique garde ses fiches produits fréquemment consultées.",
+    "exemple": {
+      "langage": "python",
+      "code": "cache = {}\ndef lire(id, base):\n    if id not in cache:\n        cache[id] = base[id]\n    return cache[id]\n# En production : expiration et invalidation nécessaires."
+    },
+    "liens": [
+      "redis",
+      "cache-stampede"
+    ],
+    "quiz": {
+      "question": "Que faire lors d'un cache miss ?",
+      "choix": [
+        "Lire la source puis remplir le cache",
+        "Supprimer la base",
+        "Changer de langage",
+        "Retourner toujours une erreur"
+      ],
+      "reponse": 0,
+      "explication": "Lire la source puis remplir le cache. Cache-aside consiste à lire le cache d'abord, puis la source et à remplir le cache en cas d'absence."
+    }
+  },
+  {
+    "id": "message-queue",
+    "titre": "Message Queue",
+    "type": "distribue",
+    "rarete": "epique",
+    "accroche": "Comment traiter une tâche longue sans bloquer une requête utilisateur ?",
+    "definition": "Une file de messages permet de transmettre des tâches à des consommateurs qui les traitent séparément.",
+    "en_profondeur": "Comment traiter une tâche longue sans bloquer une requête utilisateur ?\n\nComme déposer des commandes dans une boîte que la cuisine vide à son rythme.\n\nLe producteur publie un message. Un consommateur le reçoit et effectue le travail. Il confirme le traitement selon les garanties du système.\n\nUne application envoie des emails de confirmation après avoir répondu au client.",
+    "compromis": "Découple les traitements, mais reprises et doublons doivent être gérés.",
+    "pieges": [
+      "Confirmer avant le traitement durable",
+      "Supposer une livraison exactement une fois"
+    ],
+    "en_vrai": "Une application envoie des emails de confirmation après avoir répondu au client.",
+    "exemple": {
+      "langage": "python",
+      "code": "from queue import Queue\nfile = Queue()\nfile.put({'type': 'email', 'id': 42})\ntache = file.get()\nprint(tache)\nfile.task_done()"
+    },
+    "liens": [
+      "outbox-pattern",
+      "cles-idempotence"
+    ],
+    "quiz": {
+      "question": "Pourquoi confirmer après traitement ?",
+      "choix": [
+        "Pour permettre une reprise si le traitement échoue",
+        "Pour créer un utilisateur",
+        "Pour compiler CSS",
+        "Pour rendre le message invisible avant usage"
+      ],
+      "reponse": 0,
+      "explication": "Pour permettre une reprise si le traitement échoue. Une file de messages permet de transmettre des tâches à des consommateurs qui les traitent séparément."
+    }
+  },
+  {
+    "id": "pub-sub",
+    "titre": "Publish/Subscribe",
+    "type": "distribue",
+    "rarete": "epique",
+    "accroche": "Comment informer plusieurs composants d'un événement sans les connaître individuellement ?",
+    "definition": "Le modèle publication-abonnement transmet les événements d'un sujet aux abonnés intéressés.",
+    "en_profondeur": "Comment informer plusieurs composants d'un événement sans les connaître individuellement ?\n\nComme une newsletter envoyée à toutes les personnes inscrites.\n\nLes consommateurs s'abonnent à un sujet. Le producteur publie un événement sur ce sujet. Le système le distribue selon ses garanties de livraison.\n\nUne commande confirmée déclenche une notification et une mise à jour des statistiques.",
+    "compromis": "Découplage utile, mais ordre, doublons et persistance dépendent du système.",
+    "pieges": [
+      "Supposer que tous les abonnés ont reçu le message",
+      "Mettre des données sensibles dans un sujet trop large"
+    ],
+    "en_vrai": "Une commande confirmée déclenche une notification et une mise à jour des statistiques.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "const abonnes = [];\nabonnes.push(e => console.log('Email', e.id));\nabonnes.push(e => console.log('Stats', e.id));\nfor (const f of abonnes) f({ id: 42 });"
+    },
+    "liens": [
+      "kafka-log",
+      "webhooks"
+    ],
+    "quiz": {
+      "question": "Le producteur doit-il connaître chaque abonné ?",
+      "choix": [
+        "Seulement en Java",
+        "Non",
+        "Oui toujours",
+        "Seulement avec SQL"
+      ],
+      "reponse": 1,
+      "explication": "Non. Le modèle publication-abonnement transmet les événements d'un sujet aux abonnés intéressés."
+    }
+  },
+  {
+    "id": "bulkhead-pattern",
+    "titre": "Bulkhead Pattern",
+    "type": "distribue",
+    "rarete": "legendaire",
+    "accroche": "Comment éviter qu'une fonctionnalité en panne bloque toute une application ?",
+    "definition": "Le pattern Bulkhead isole les ressources de différentes fonctions pour limiter la propagation d'une saturation.",
+    "en_profondeur": "Comment éviter qu'une fonctionnalité en panne bloque toute une application ?\n\nComme les compartiments étanches d'un navire.\n\nSépare les capacités de traitement des fonctions critiques et secondaires. Fixe des limites propres à chacune. Refuse ou reporte le travail lorsque sa capacité est épuisée.\n\nUne génération de rapports lente ne consomme pas toutes les ressources des réservations.",
+    "compromis": "Réduit les pannes en cascade, mais peut laisser des ressources inutilisées.",
+    "pieges": [
+      "Partager quand même le même goulot critique",
+      "Choisir des limites sans mesurer la charge"
+    ],
+    "en_vrai": "Une génération de rapports lente ne consomme pas toutes les ressources des réservations.",
+    "exemple": {
+      "langage": "python",
+      "code": "import asyncio\nrapports = asyncio.Semaphore(2)\nreservations = asyncio.Semaphore(10)\nasync def rapport(traiter):\n    async with rapports:\n        return await traiter()"
+    },
+    "liens": [
+      "circuit-breaker",
+      "backpressure"
+    ],
+    "quiz": {
+      "question": "Quel est le but de l'isolation ?",
+      "choix": [
+        "Supprimer les erreurs",
+        "Partager toutes les ressources",
+        "Accélérer chaque requête garantie",
+        "Limiter la propagation d'une saturation"
+      ],
+      "reponse": 3,
+      "explication": "Limiter la propagation d'une saturation. Le pattern Bulkhead isole les ressources de différentes fonctions pour limiter la propagation d'une saturation."
+    }
+  },
+  {
+    "id": "lazy-loading",
+    "titre": "Lazy Loading",
+    "type": "algorithme",
+    "rarete": "commune",
+    "accroche": "Comment éviter de charger immédiatement les éléments dont l'utilisateur n'a pas besoin ?",
+    "definition": "Le chargement différé reporte le chargement d'une ressource jusqu'à un moment où elle devient utile.",
+    "en_profondeur": "Comment éviter de charger immédiatement les éléments dont l'utilisateur n'a pas besoin ?\n\nComme ouvrir un carton seulement lorsque tu as besoin de son contenu.\n\nIdentifie les ressources non critiques. Déclenche leur chargement à l'approche de l'affichage ou lors d'une action. Prévois un état de chargement et d'erreur.\n\nUne galerie charge les images situées plus bas lorsque le visiteur défile.",
+    "compromis": "Réduit le travail initial, mais peut créer une attente au moment de l'utilisation.",
+    "pieges": [
+      "Différer l'image principale visible immédiatement",
+      "Ne pas réserver la place de l'image"
+    ],
+    "en_vrai": "Une galerie charge les images situées plus bas lorsque le visiteur défile.",
+    "exemple": {
+      "langage": "html",
+      "code": "<img src=\"photo.jpg\" loading=\"lazy\" width=\"640\" height=\"480\" alt=\"Paysage\">"
+    },
+    "liens": [
+      "code-splitting",
+      "core-web-vitals"
+    ],
+    "quiz": {
+      "question": "Quand charger une ressource différée ?",
+      "choix": [
+        "Toujours avant tout le reste",
+        "Uniquement après fermeture",
+        "Jamais",
+        "Quand elle devient utile"
+      ],
+      "reponse": 3,
+      "explication": "Quand elle devient utile. Le chargement différé reporte le chargement d'une ressource jusqu'à un moment où elle devient utile."
+    }
+  },
+  {
+    "id": "debouncing",
+    "titre": "Debouncing",
+    "type": "algorithme",
+    "rarete": "commune",
+    "accroche": "Comment éviter une requête à chaque lettre saisie dans une recherche ?",
+    "definition": "Le debounce reporte une action jusqu'à ce qu'une période sans nouvel événement se soit écoulée.",
+    "en_profondeur": "Comment éviter une requête à chaque lettre saisie dans une recherche ?\n\nComme attendre que quelqu'un ait fini sa phrase avant de répondre.\n\nÀ chaque événement, annule le minuteur précédent et démarre-en un nouveau. Si aucun événement n'arrive avant son expiration, exécute l'action.\n\nUn champ de recherche attend 300 ms après la dernière frappe avant d'interroger l'API.",
+    "compromis": "Réduit les appels inutiles, mais ajoute un délai et peut reporter indéfiniment une action.",
+    "pieges": [
+      "Créer un nouveau debounce à chaque frappe",
+      "Oublier d'annuler les anciens résultats asynchrones"
+    ],
+    "en_vrai": "Un champ de recherche attend 300 ms après la dernière frappe avant d'interroger l'API.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "function debounce(fn, ms) {\n  let t;\n  return (...args) => {\n    clearTimeout(t);\n    t = setTimeout(() => fn(...args), ms);\n  };\n}\nconst chercher = debounce(console.log, 300);"
+    },
+    "liens": [
+      "limitation-debit",
+      "async-await"
+    ],
+    "quiz": {
+      "question": "Quand l'action est-elle exécutée dans cet exemple ?",
+      "choix": [
+        "Une fois par image",
+        "À chaque événement immédiatement",
+        "Après une période sans nouvel événement",
+        "Jamais"
+      ],
+      "reponse": 2,
+      "explication": "Après une période sans nouvel événement. Le debounce reporte une action jusqu'à ce qu'une période sans nouvel événement se soit écoulée."
+    }
+  },
+  {
+    "id": "throttling",
+    "titre": "Throttling",
+    "type": "algorithme",
+    "rarete": "commune",
+    "accroche": "Comment limiter la fréquence d'un traitement pendant un défilement continu ?",
+    "definition": "Le throttle limite le nombre d'exécutions d'une action dans une période donnée.",
+    "en_profondeur": "Comment limiter la fréquence d'un traitement pendant un défilement continu ?\n\nComme un guichet qui accepte au maximum une demande toutes les secondes.\n\nConserve la date de la dernière exécution. Lors d'un événement, compare le temps écoulé à l'intervalle choisi. Exécute seulement si l'intervalle est dépassé.\n\nUn gestionnaire de défilement met à jour une mesure au plus dix fois par seconde.",
+    "compromis": "Réduit la charge pendant les événements fréquents, mais peut ignorer la dernière valeur selon l'implémentation.",
+    "pieges": [
+      "Confondre throttle et debounce",
+      "Utiliser un intervalle trop long pour une interaction"
+    ],
+    "en_vrai": "Un gestionnaire de défilement met à jour une mesure au plus dix fois par seconde.",
+    "exemple": {
+      "langage": "javascript",
+      "code": "function throttle(fn, ms) {\n  let dernier = -Infinity;\n  return (...args) => {\n    const maintenant = performance.now();\n    if (maintenant - dernier < ms) return;\n    dernier = maintenant;\n    fn(...args);\n  };\n}"
+    },
+    "liens": [
+      "debouncing",
+      "limitation-debit"
+    ],
+    "quiz": {
+      "question": "Que limite le throttle ?",
+      "choix": [
+        "Le nombre de tables",
+        "La taille du code",
+        "La longueur des textes",
+        "La fréquence des exécutions"
+      ],
+      "reponse": 3,
+      "explication": "La fréquence des exécutions. Le throttle limite le nombre d'exécutions d'une action dans une période donnée."
+    }
   }
 ]
